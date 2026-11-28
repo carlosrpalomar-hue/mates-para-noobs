@@ -1,0 +1,16 @@
+# Dependencias (se regeneran con `npm install`)
+node_modules/
+
+# Resultado de `npm run build` (Netlify lo genera solo)
+dist/
+
+# Claves y configuración privada: NUNCA subir a GitHub
+.env
+.env.*
+.netlify/
+
+# Archivos del sistema y del editor
+.DS_Store
+Thumbs.db
+.vscode/
+*.log

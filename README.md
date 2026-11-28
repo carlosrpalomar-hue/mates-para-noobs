@@ -29,7 +29,7 @@ Todo está en **`src/data/videos.js`**. Copia una línea de `VIDEO_DATABASE` y c
 
 1. Guarda el PDF en la carpeta **`public/`** (nombre sin espacios ni tildes, p. ej. `ficha_igualacion.pdf`).
 2. En el vídeo correspondiente de `videos.js` añade `pdfUrl: '/ficha_igualacion.pdf'`.
-3. Opcional: `pdfTitle`, `pdfLevel`, `pdfDesc`, `pdfInfo` para personalizar cómo sale en el buscador de fichas.
+3. **`pdfTitle`** (siempre): título claro de la ficha, distinto al del vídeo. **`pdfDesc`** (siempre): de qué va la ficha (no la descripción del vídeo; es la columna "Descripción Ficha PDF" del Excel). Opcionales: `pdfLevel`, `pdfInfo`. Si falta `pdfTitle` se usa el del vídeo sin emojis; si falta `pdfDesc` la ficha sale sin descripción.
 
 La sección **Fichas PDF** se rellena sola con todos los vídeos que tengan `pdfUrl`.
 Si una ficha no tiene vídeo, añádela a `EXTRA_WORKSHEETS` (mismo archivo).
