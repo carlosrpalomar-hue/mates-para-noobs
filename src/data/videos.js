@@ -40,16 +40,16 @@ export const VIDEO_DATABASE = [
   { id: 'EbBWnuwRbjQ', title: 'Sistema de INECUACIONES con una incógnita', category: 'algebra', categoryLabel: 'Ecuaciones y Sistemas', level: '4º ESO / 1º Bach', desc: 'Resuelve cada inecuación por separado y encuentra la intersección de intervalos.' },
 
   // Polinomios y Ruffini
-  { id: 'W_l-vQRMDJc', title: 'Suma y Resta de Polinomios (Ejemplos paso a paso)', category: 'polinomios', categoryLabel: 'Polinomios y Factorización', level: '2º/3º ESO', desc: 'Agrupa monomios semejantes y vigila los cambios de signo al restar polinomios.' },
-  { id: 'UzduFGyiT1A', title: 'Factoriza POLINOMIOS PASO A PASO', category: 'polinomios', categoryLabel: 'Polinomios y Factorización', level: '3º/4º ESO & Bach', desc: 'Combina Ruffini, factor común y la ecuación de segundo grado para factorizar al máximo.' },
-  { id: 'rKDo7OQE3R4', title: 'Aprende la REGLA DE RUFFINI (División de Polinomios FÁCIL)', category: 'polinomios', categoryLabel: 'Polinomios y Factorización', level: '3º/4º ESO', desc: 'Explicación clara para dividir polinomios entre (x - a) y encontrar raíces.' },
-  { id: 'MHUhz92k1oM', title: 'Suma, Resta y Multiplicación de Polinomios', category: 'polinomios', categoryLabel: 'Polinomios y Factorización', level: '2º/3º ESO', desc: 'Domina las operaciones fundamentales de álgebra básica desde cero.' },
-  { id: 'D1Fp0NyiUfE', title: 'Cómo SACAR FACTOR COMÚN paso a paso', category: 'polinomios', categoryLabel: 'Polinomios y Factorización', level: '1º/2º ESO', desc: 'El primer paso fundamental antes de cualquier factorización.' },
-  { id: 'kbBrVff8_QM', title: 'Domina los MONOMIOS en minutos', category: 'polinomios', categoryLabel: 'Polinomios y Factorización', level: '1º ESO', desc: 'Coeficiente, parte literal y grado explicados con ejemplos muy sencillos.' },
-  { id: 'tc7GnqHhPZw', title: 'Cuadrado de una suma, diferencia y suma por diferencia', category: 'polinomios', categoryLabel: 'Polinomios y Factorización', level: '2º/3º ESO', desc: 'Las tres identidades notables explicadas sin líos para no equivocarte en el examen.' },
+  { id: 'W_l-vQRMDJc', title: 'Suma y Resta de Polinomios (Ejemplos paso a paso)', category: 'polinomios', categoryLabel: 'Polinomios y Álgebra', level: '2º/3º ESO', desc: 'Agrupa monomios semejantes y vigila los cambios de signo al restar polinomios.' },
+  { id: 'UzduFGyiT1A', title: 'Factoriza POLINOMIOS PASO A PASO', category: 'polinomios', categoryLabel: 'Polinomios y Álgebra', level: '3º/4º ESO & Bach', desc: 'Combina Ruffini, factor común y la ecuación de segundo grado para factorizar al máximo.' },
+  { id: 'rKDo7OQE3R4', title: 'Aprende la REGLA DE RUFFINI (División de Polinomios FÁCIL)', category: 'polinomios', categoryLabel: 'Polinomios y Álgebra', level: '3º/4º ESO', desc: 'Explicación clara para dividir polinomios entre (x - a) y encontrar raíces.' },
+  { id: 'MHUhz92k1oM', title: 'Suma, Resta y Multiplicación de Polinomios', category: 'polinomios', categoryLabel: 'Polinomios y Álgebra', level: '2º/3º ESO', desc: 'Domina las operaciones fundamentales de álgebra básica desde cero.' },
+  { id: 'D1Fp0NyiUfE', title: 'Cómo SACAR FACTOR COMÚN paso a paso', category: 'polinomios', categoryLabel: 'Polinomios y Álgebra', level: '1º/2º ESO', desc: 'El primer paso fundamental antes de cualquier factorización.' },
+  { id: 'kbBrVff8_QM', title: 'Domina los MONOMIOS en minutos', category: 'polinomios', categoryLabel: 'Polinomios y Álgebra', level: '1º ESO', desc: 'Coeficiente, parte literal y grado explicados con ejemplos muy sencillos.' },
+  { id: 'tc7GnqHhPZw', title: 'Cuadrado de una suma, diferencia y suma por diferencia', category: 'polinomios', categoryLabel: 'Polinomios y Álgebra', level: '2º/3º ESO', desc: 'Las tres identidades notables explicadas sin líos para no equivocarte en el examen.' },
 
   // Fracciones Algebraicas
-  { id: '1U8-Euhk01g', title: 'Aprende a TACHAR DENOMINADORES en ecuaciones algebraicas', category: 'fracciones', categoryLabel: 'Fracciones Algebraicas', level: '4º ESO / 1º Bach', desc: 'Cuándo se pueden eliminar denominadores y cómo calcular el mcm correctamente.', pdfUrl: '/ficha_fracciones.pdf', pdfTitle: 'Comparación y Ordenación de Fracciones', pdfLevel: '1º/2º ESO', pdfInfo: '15 ejercicios · 3 niveles + soluciones', pdfDesc: 'Igual denominador, igual numerador y reducción a común denominador mediante m.c.m. con negativos.' },
+  { id: '1U8-Euhk01g', title: 'Aprende a TACHAR DENOMINADORES en ecuaciones algebraicas', category: 'fracciones', categoryLabel: 'Fracciones Algebraicas', level: '4º ESO / 1º Bach', desc: 'Cuándo se pueden eliminar denominadores y cómo calcular el mcm correctamente.' },
   { id: 'g_ct5e6VXQM', title: '¿Qué son las FRACCIONES ALGEBRAICAS? Simplificar y Factorizar', category: 'fracciones', categoryLabel: 'Fracciones Algebraicas', level: '4º ESO', desc: 'Paso a paso para simplificar numeradores y denominadores factorizando.' },
   { id: '70ryMnvvz8Q', title: 'Fracciones Algebraicas con DISTINTO DENOMINADOR', category: 'fracciones', categoryLabel: 'Fracciones Algebraicas', level: '4º ESO / 1º Bach', desc: 'Suma y resta reduciendo a común denominador mediante el mcm.' },
   { id: 'DrXIjEvdQ4A', title: 'Cómo sacar el COMÚN DENOMINADOR de 3 fracciones algebraicas', category: 'fracciones', categoryLabel: 'Fracciones Algebraicas', level: '4º ESO', desc: 'Método práctico del Mínimo Común Múltiplo de polinomios.' },
@@ -105,7 +105,16 @@ export const FEATURED_IDS = [
 // Si tienes una ficha que no va ligada a ningún vídeo, añádela aquí:
 //   { title, level, category, desc, info, pdfUrl: '/ficha_x.pdf', date: '2025-01-31' }
 // ─────────────────────────────────────────────────────────────────────────────
-export const EXTRA_WORKSHEETS = [];
+export const EXTRA_WORKSHEETS = [
+  {
+    title: 'Comparación y Ordenación de Fracciones',
+    level: '1º/2º ESO',
+    category: 'aritmetica',
+    desc: 'Igual denominador, igual numerador y reducción a común denominador mediante m.c.m. con negativos.',
+    info: '15 ejercicios · 3 niveles + soluciones',
+    pdfUrl: '/ficha_fracciones.pdf',
+  },
+];
 
 // ───────────────────────────── Utilidades de orden ────────────────────────────
 
