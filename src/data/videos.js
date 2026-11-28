@@ -1,96 +1,109 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// BASE DE DATOS DE VÍDEOS Y FICHAS
-//
-// Para añadir un vídeo nuevo, copia una línea y cambia sus campos:
-//   id            → el código del vídeo de YouTube (lo que va tras ?v=)
-//   category      → uno de los ids de CATEGORIES (abajo)
-//   level         → curso(s) al que va dirigido
-//   date          → (recomendado) fecha de publicación 'AAAA-MM-DD'. Con ella la
-//                   pestaña "Más recientes" ordena sola. Sin fecha, el vídeo
-//                   aparece después de los que sí la tienen.
-//
-// Para añadirle una ficha PDF:
-//   1. Guarda el PDF en la carpeta /public (nombre sin espacios ni tildes).
-//   2. Añade al vídeo:  pdfUrl: '/ficha_nombre.pdf'
-//   3. (opcional) pdfTitle, pdfLevel, pdfDesc, pdfInfo para personalizar cómo
-//      se ve la ficha en el buscador de fichas. Si no los pones, usa los del vídeo.
-//   La sección "Fichas PDF" se rellena sola con los vídeos que tengan pdfUrl.
+// BASE DE DATOS DE VÍDEOS Y FICHAS (Sincronizada con Catálogo v3: 75 vídeos + 4 fichas)
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const CATEGORIES = [
-  { id: 'aritmetica', label: 'Aritmética' },
+  { id: 'aritmetica', label: 'Aritmética y Números' },
   { id: 'polinomios', label: 'Polinomios y Álgebra' },
   { id: 'algebra', label: 'Ecuaciones y Sistemas' },
   { id: 'sucesiones', label: 'Sucesiones y Progresiones' },
   { id: 'funciones', label: 'Funciones y Límites' },
-  { id: 'integrales', label: 'Integrales y Derivadas' },
   { id: 'geometria', label: 'Geometría y Vectores' },
   { id: 'matrices', label: 'Matrices y Determinantes' },
+  { id: 'integrales', label: 'Integrales y Derivadas' },
 ];
 
 export const VIDEO_DATABASE = [
-  { id: 'Es3P-R4V_MQ', title: 'Aprende el MÉTODO DE REDUCCIÓN para resolver sistemas de ecuaciones', category: 'algebra', categoryLabel: 'Ecuaciones y Sistemas', level: '3º/4º ESO', desc: 'Explicación paso a paso con ejemplos prácticos para no equivocarte con las multiplicaciones.', pdfUrl: '/ficha_reduccion.pdf', pdfTitle: 'Sistemas de Ecuaciones: Método de Reducción', pdfLevel: '3º/4º ESO', pdfInfo: '15 ejercicios · 3 niveles + soluciones', pdfDesc: 'Ficha en 3 niveles de dificultad progresiva con soluciones finales incluidas.' },
-  { id: 'R-sqTXj5prY', title: 'Método de IGUALACIÓN para Sistemas de Ecuaciones', category: 'algebra', categoryLabel: 'Ecuaciones y Sistemas', level: '3º/4º ESO', desc: 'Paso a paso con ejemplos resueltos para despejar la misma incógnita sin líos.' },
-  { id: 'Ez8XBPwnVe4', title: 'Método de SUSTITUCIÓN paso a paso (Sistemas con 2 incógnitas)', category: 'algebra', categoryLabel: 'Ecuaciones y Sistemas', level: '3º/4º ESO', desc: 'Aprende a aislar la incógnita más fácil y sustituirla correctamente.' },
-  { id: 'kCJBNMH-dk0', title: 'Aprende a RESOLVER un sistema de ecuaciones con el MÉTODO GRÁFICO', category: 'algebra', categoryLabel: 'Ecuaciones y Sistemas', level: '3º/4º ESO', desc: 'Dibuja las dos rectas en los ejes cartesianos y encuentra el punto de corte.' },
-  { id: 'HWNA5ZTEFPM', title: 'SISTEMAS de ECUACIONES 2x2 COMPLEJOS', category: 'algebra', categoryLabel: 'Ecuaciones y Sistemas', level: '4º ESO / 1º Bach', desc: 'Sustitución, igualación y reducción en sistemas con paréntesis y fracciones.' },
-  { id: 'LDHTn0H0R90', title: 'Ecuaciones BICUADRADAS Paso a Paso', category: 'algebra', categoryLabel: 'Ecuaciones y Sistemas', level: '4º ESO', desc: '¿Por qué pueden tener hasta 4 soluciones? Cambio de variable x² = t explicada fácil.' },
-  { id: '-a5Zqm0Guzg', title: 'Cómo Resolver ECUACIONES con RAÍCES paso a paso', category: 'algebra', categoryLabel: 'Ecuaciones y Sistemas', level: '4º ESO / 1º Bach', desc: 'Aísla la raíz, eleva al cuadrado a ambos lados e incluye la comprobación obligatoria.' },
-  { id: 'vdbre01j-Zo', title: 'Ecuaciones de Segundo Grado (Fórmula General + Incompletas)', category: 'algebra', categoryLabel: 'Ecuaciones y Sistemas', level: '2º/3º ESO', desc: 'Aprende a aplicar la fórmula general y los trucos para incompletas.' },
-  { id: 'EbBWnuwRbjQ', title: 'Sistema de INECUACIONES con una incógnita', category: 'algebra', categoryLabel: 'Ecuaciones y Sistemas', level: '4º ESO / 1º Bach', desc: 'Resuelve cada inecuación por separado y encuentra la intersección de intervalos.' },
+  // Polinomios y Álgebra
+  { id: 'Vl18iwWiDy0', title: '📘 Aprende LENGUAJE ALGEBRAICO desde CERO ✍️ Expresiones básicas con letras y números 🔢', category: 'polinomios', categoryLabel: 'Polinomios y Álgebra', level: '1º/2º ESO', desc: 'Traduce enunciados cotidianos a expresiones algebraicas: dobles, mitades, pares, impares, consecutivos y edades.', pdfUrl: '/polinomios-01-lenguaje-algebraico.pdf', pdfInfo: 'Ejercicios + soluciones' },
+  { id: 'hSomd-VlEw0', title: '📘 ¿Qué es el VALOR NUMÉRICO? Aprende con 4 ejemplos paso a paso ✍️🔢', category: 'polinomios', categoryLabel: 'Polinomios y Álgebra', level: '1º/2º ESO', desc: 'Sustituye el valor de la incógnita en expresiones algebraicas con potencias, paréntesis y fracciones.', pdfUrl: '/polinomios-02-valor-numerico.pdf', pdfInfo: 'Ejercicios + soluciones' },
+  { id: 'kbBrVff8_QM', title: '🔍✨ ¡Domina los MONOMIOS en minutos! Coeficiente, Parte Literal y Grado explicados fácil 📚', category: 'polinomios', categoryLabel: 'Polinomios y Álgebra', level: '1º/2º ESO', desc: 'Identifica coeficiente, parte literal y grado de un monomio, y aprende a sumar, restar, multiplicar y dividirlos.', pdfUrl: '/polinomios-03-monomios-operaciones.pdf', pdfInfo: 'Ejercicios + soluciones' },
+  { id: 'W_l-vQRMDJc', title: 'Suma y Resta de Polinomios (Ejemplos paso a paso)', category: 'polinomios', categoryLabel: 'Polinomios y Álgebra', level: '2º/3º ESO', desc: 'Ordena polinomios y agrupa términos semejantes vigilando los cambios de signo en la resta.', pdfUrl: '/polinomios-04-suma-resta-polinomios.pdf', pdfInfo: 'Ejercicios + soluciones' },
+  { id: 'MHUhz92k1oM', title: '🧠 Aprende a SUMAR, RESTAR y MULTIPLICAR POLINOMIOS ✍️ Paso a paso desde cero 📚', category: 'polinomios', categoryLabel: 'Polinomios y Álgebra', level: '2º/3º ESO', desc: 'Domina las operaciones básicas con polinomios completos e incompletos, multiplicación y reducción final.', pdfUrl: '/polinomios-05-multiplicacion-polinomios.pdf', pdfInfo: 'Ejercicios + soluciones' },
+  { id: 'tc7GnqHhPZw', title: 'Cuadrado de una suma, diferencia y suma por diferencia', category: 'polinomios', categoryLabel: 'Polinomios y Álgebra', level: '2º/3º ESO', desc: 'Aplica las tres identidades notables paso a paso sin memorizar a ciegas y evita los fallos típicos.', pdfUrl: '/polinomios-06-identidades-notables.pdf', pdfInfo: 'Ejercicios + soluciones' },
+  { id: 'D1Fp0NyiUfE', title: '🧠 Cómo SACAR FACTOR COMÚN paso a paso ✍️ Factorización de polinomios con ejemplos fáciles ✅', category: 'polinomios', categoryLabel: 'Polinomios y Álgebra', level: '2º/3º ESO', desc: 'Extrae factores numéricos y literales repetidos en todos los monomios para simplificar expresiones algebraicas.', pdfUrl: '/polinomios-07-factor-comun.pdf', pdfInfo: 'Ejercicios + soluciones' },
+  { id: 'rKDo7OQE3R4', title: '📐 Aprende la REGLA DE RUFFINI ✍️ División de Polinomios FÁCIL y Paso a Paso 🧠', category: 'polinomios', categoryLabel: 'Polinomios y Álgebra', level: '3º/4º ESO', desc: 'Divide cualquier polinomio entre binomios (x - a) obteniendo el cociente y el resto de forma rápida.', pdfUrl: '/polinomios-08-regla-de-ruffini.pdf', pdfInfo: 'Ejercicios + soluciones' },
+  { id: 'UzduFGyiT1A', title: '🧠 Factoriza POLINOMIOS PASO A PASO ✍️ Ruffini, factor común y ecuación cuadrática 📐', category: 'polinomios', categoryLabel: 'Polinomios y Álgebra', level: '3º/4º ESO', desc: 'Combina factor común, regla de Ruffini y fórmula de segundo grado para descomponer cualquier polinomio.', pdfUrl: '/polinomios-09-factorizacion-polinomios.pdf', pdfInfo: 'Ejercicios + soluciones' },
+  { id: 'g_ct5e6VXQM', title: '¿Qué son las FRACCIONES ALGEBRAICAS? Simplificar y Factorizar', category: 'polinomios', categoryLabel: 'Polinomios y Álgebra', level: '3º/4º ESO', desc: 'Factoriza numerador y denominador mediante identidades notables y Ruffini para simplificar fracciones.', pdfUrl: '/polinomios-10-simplificar-fracciones-algebraicas.pdf', pdfInfo: 'Ejercicios + soluciones' },
+  { id: 'DrXIjEvdQ4A', title: 'Cómo sacar el COMÚN DENOMINADOR de 3 fracciones algebraicas', category: 'polinomios', categoryLabel: 'Polinomios y Álgebra', level: '3º/4º ESO', desc: 'Calcula el mínimo común múltiplo de varios polinomios paso a paso antes de sumar o restar fracciones.', pdfUrl: '/polinomios-11-comun-denominador-fracciones-algebraicas.pdf', pdfInfo: 'Ejercicios + soluciones' },
+  { id: '70ryMnvvz8Q', title: 'Fracciones Algebraicas con DISTINTO DENOMINADOR', category: 'polinomios', categoryLabel: 'Polinomios y Álgebra', level: '3º/4º ESO', desc: 'Suma y resta fracciones algebraicas complejas reduciendo a común denominador y simplificando el resultado.', pdfUrl: '/polinomios-12-suma-resta-fracciones-algebraicas.pdf', pdfInfo: 'Ejercicios + soluciones' },
+  { id: 'QrZhnRQplcI', title: 'Multiplica y Divide Fracciones Algebraicas', category: 'polinomios', categoryLabel: 'Polinomios y Álgebra', level: '3º/4º ESO', desc: 'Opera productos y cocientes de fracciones algebraicas factorizando antes para tachar factores comunes.', pdfUrl: '/polinomios-13-multiplicar-dividir-fracciones-algebraicas.pdf', pdfInfo: 'Ejercicios + soluciones' },
 
-  // Polinomios y Ruffini
-  { id: 'W_l-vQRMDJc', title: 'Suma y Resta de Polinomios (Ejemplos paso a paso)', category: 'polinomios', categoryLabel: 'Polinomios y Álgebra', level: '2º/3º ESO', desc: 'Agrupa monomios semejantes y vigila los cambios de signo al restar polinomios.' },
-  { id: 'UzduFGyiT1A', title: 'Factoriza POLINOMIOS PASO A PASO', category: 'polinomios', categoryLabel: 'Polinomios y Álgebra', level: '3º/4º ESO & Bach', desc: 'Combina Ruffini, factor común y la ecuación de segundo grado para factorizar al máximo.' },
-  { id: 'rKDo7OQE3R4', title: 'Aprende la REGLA DE RUFFINI (División de Polinomios FÁCIL)', category: 'polinomios', categoryLabel: 'Polinomios y Álgebra', level: '3º/4º ESO', desc: 'Explicación clara para dividir polinomios entre (x - a) y encontrar raíces.' },
-  { id: 'MHUhz92k1oM', title: 'Suma, Resta y Multiplicación de Polinomios', category: 'polinomios', categoryLabel: 'Polinomios y Álgebra', level: '2º/3º ESO', desc: 'Domina las operaciones fundamentales de álgebra básica desde cero.' },
-  { id: 'D1Fp0NyiUfE', title: 'Cómo SACAR FACTOR COMÚN paso a paso', category: 'polinomios', categoryLabel: 'Polinomios y Álgebra', level: '1º/2º ESO', desc: 'El primer paso fundamental antes de cualquier factorización.' },
-  { id: 'kbBrVff8_QM', title: 'Domina los MONOMIOS en minutos', category: 'polinomios', categoryLabel: 'Polinomios y Álgebra', level: '1º ESO', desc: 'Coeficiente, parte literal y grado explicados con ejemplos muy sencillos.' },
-  { id: 'tc7GnqHhPZw', title: 'Cuadrado de una suma, diferencia y suma por diferencia', category: 'polinomios', categoryLabel: 'Polinomios y Álgebra', level: '2º/3º ESO', desc: 'Las tres identidades notables explicadas sin líos para no equivocarte en el examen.' },
+  // Ecuaciones y Sistemas
+  { id: '1U8-Euhk01g', title: 'Aprende a TACHAR DENOMINADORES en ecuaciones algebraicas', category: 'algebra', categoryLabel: 'Ecuaciones y Sistemas', level: '3º/4º ESO', desc: 'Elimina denominadores multiplicando toda la ecuación por el m.c.m. sin perder ningún signo por el camino.', pdfUrl: '/algebra-01-ecuaciones-fracciones-algebraicas.pdf', pdfInfo: 'Ejercicios + soluciones' },
+  { id: '6R1102jn7LI', title: '📘 Ecuaciones con FRACCIONES y PARÉNTESIS ✖️ Paso a paso para NOOBS 🧠💥', category: 'algebra', categoryLabel: 'Ecuaciones y Sistemas', level: '2º/3º ESO', desc: 'Quita paréntesis, calcula el m.c.m. y vigila los signos menos delante de cada fracción.', pdfUrl: '/algebra-02-ecuaciones-primer-grado-parentesis-fracciones.pdf', pdfInfo: 'Ejercicios + soluciones' },
+  { id: 'vdbre01j-Zo', title: '🧠 Ecuaciones de Segundo Grado ✍️ Fórmula General + Incompletas EXPLICADAS FÁCIL 💡📐', category: 'algebra', categoryLabel: 'Ecuaciones y Sistemas', level: '2º/3º ESO', desc: 'Resuelve ecuaciones cuadráticas completas con el discriminante y todos los casos de ecuaciones incompletas.', pdfUrl: '/algebra-03-ecuaciones-segundo-grado.pdf', pdfInfo: 'Ejercicios + soluciones' },
+  { id: 'o5KQYJgooZY', title: '🧓👦 ¿Cuántos años tienen? RESUELVE este problema de EDADES paso a paso 🧠', category: 'algebra', categoryLabel: 'Ecuaciones y Sistemas', level: '2º/3º ESO', desc: 'Organiza pasado, presente y futuro en una tabla para plantear y resolver problemas de edades sin líos.', pdfUrl: '/algebra-04-problemas-edades-ecuaciones.pdf', pdfInfo: 'Ejercicios + soluciones' },
+  { id: 'CgHhSmgV5zQ', title: '🍷 El famoso PROBLEMA de las TINAJAS explicado PASO A PASO 🧠💡 | ¡No caigas en la trampa!', category: 'algebra', categoryLabel: 'Ecuaciones y Sistemas', level: '2º/3º ESO', desc: 'Plantea paso a paso el clásico problema de trasvase de litros entre recipientes mediante ecuaciones.', pdfUrl: '/algebra-05-problema-tinajas-ecuaciones.pdf', pdfInfo: 'Ejercicios + soluciones' },
+  { id: 'uWYtNo97U7k', title: '⛽ ¿CUÁNTO CABE en el DEPÓSITO? 🧠 Ecuación con fracciones explicada paso a paso ✍️', category: 'algebra', categoryLabel: 'Ecuaciones y Sistemas', level: '2º/3º ESO', desc: 'Traduce consumos fraccionarios sucesivos a una ecuación de primer grado para hallar la capacidad total.', pdfUrl: '/algebra-06-problemas-depositos-fracciones.pdf', pdfInfo: 'Ejercicios + soluciones' },
+  { id: 'pQbBWldcNE8', title: '🚰 ¿CUÁNTOS LITROS HABÍA EN EL DEPÓSITO? 🧠 Resuelve el problema paso a paso 💧📏', category: 'algebra', categoryLabel: 'Ecuaciones y Sistemas', level: '2º/3º ESO', desc: 'Resuelve problemas de fracciones del resto planteando la ecuación correcta desde el enunciado.', pdfUrl: '/algebra-07-problemas-fracciones-del-resto.pdf', pdfInfo: 'Ejercicios + soluciones' },
+  { id: 'TWRhZ4Erbzc', title: '✳ Diferencia sistemas de ecuaciones COMPATIBLES e INCOMPATIBLES 🏁 #SCD #SCI #SI', category: 'algebra', categoryLabel: 'Ecuaciones y Sistemas', level: '3º/4º ESO', desc: 'Clasifica sistemas 2x2 en SCD, SCI y SI según la proporcionalidad de sus coeficientes y su representación gráfica.', pdfUrl: '/algebra-08-clasificacion-sistemas-scd-sci-si.pdf', pdfInfo: 'Ejercicios + soluciones' },
+  { id: 'kCJBNMH-dk0', title: 'Aprende a RESOLVER un sistema de ecuaciones con el MÉTODO GRÁFICO', category: 'algebra', categoryLabel: 'Ecuaciones y Sistemas', level: '2º/3º ESO', desc: 'Construye tablas de valores, dibuja ambas rectas en el plano y encuentra su punto de intersección.', pdfUrl: '/algebra-09-sistemas-metodo-grafico.pdf', pdfInfo: 'Ejercicios + soluciones' },
+  { id: 'Ez8XBPwnVe4', title: 'Método de SUSTITUCIÓN paso a paso (Sistemas con 2 incógnitas)', category: 'algebra', categoryLabel: 'Ecuaciones y Sistemas', level: '2º/3º ESO', desc: 'Despeja la incógnita más sencilla en una ecuación y sustitúyela en la otra para resolver sistemas 2x2.', pdfUrl: '/algebra-10-sistemas-metodo-sustitucion.pdf', pdfInfo: 'Ejercicios + soluciones' },
+  { id: 'R-sqTXj5prY', title: 'Método de IGUALACIÓN para Sistemas de Ecuaciones', category: 'algebra', categoryLabel: 'Ecuaciones y Sistemas', level: '2º/3º ESO', desc: 'Despeja la misma incógnita en ambas ecuaciones e iguala las expresiones resultantes paso a paso.', pdfUrl: '/algebra-11-sistemas-metodo-igualacion.pdf', pdfInfo: 'Ejercicios + soluciones' },
+  { id: 'Es3P-R4V_MQ', title: 'Aprende el MÉTODO DE REDUCCIÓN para resolver sistemas de ecuaciones', category: 'algebra', categoryLabel: 'Ecuaciones y Sistemas', level: '2º/3º ESO', desc: 'Iguala coeficientes con signos opuestos y suma ecuaciones para eliminar una incógnita al instante.', pdfUrl: '/algebra-12-sistemas-metodo-reduccion.pdf', pdfInfo: 'Ejercicios + soluciones' },
+  { id: 'HWNA5ZTEFPM', title: 'SISTEMAS de ECUACIONES 2x2 COMPLEJOS', category: 'algebra', categoryLabel: 'Ecuaciones y Sistemas', level: '3º/4º ESO', desc: 'Resuelve sistemas con paréntesis, denominadores e identidades notables reduciéndolos primero a forma general.', pdfUrl: '/algebra-13-sistemas-ecuaciones-complejos.pdf', pdfInfo: 'Ejercicios + soluciones' },
+  { id: 'LDHTn0H0R90', title: 'Ecuaciones BICUADRADAS Paso a Paso', category: 'algebra', categoryLabel: 'Ecuaciones y Sistemas', level: '3º/4º ESO', desc: 'Aplica el cambio de variable z = x² para resolver ecuaciones de cuarto grado y deshaz el cambio al final.', pdfUrl: '/algebra-14-ecuaciones-bicuadradas.pdf', pdfInfo: 'Ejercicios + soluciones' },
+  { id: '-a5Zqm0Guzg', title: 'Cómo Resolver ECUACIONES con RAÍCES paso a paso', category: 'algebra', categoryLabel: 'Ecuaciones y Sistemas', level: '3º/4º ESO', desc: 'Aísla el radical, eleva al cuadrado ambos miembros y comprueba siempre las soluciones obtenidas.', pdfUrl: '/algebra-15-ecuaciones-irracionales-raices.pdf', pdfInfo: 'Ejercicios + soluciones' },
+  { id: 'XrTXjnmWwBQ', title: '🔍 Aprende INECUACIONES con 1 INCÓGNITA | paso a paso ✍️ | Gráficas, Intervalos y Ejemplos 🎓', category: 'algebra', categoryLabel: 'Ecuaciones y Sistemas', level: '4º ESO / 1º Bach', desc: 'Resuelve inecuaciones de primer y segundo grado expresando la solución en recta real, intervalo y desigualdad.', pdfUrl: '/algebra-16-inecuaciones-una-incognita.pdf', pdfInfo: 'Ejercicios + soluciones' },
+  { id: 'EbBWnuwRbjQ', title: 'Sistema de INECUACIONES con una incógnita || Resuelve paso a paso', category: 'algebra', categoryLabel: 'Ecuaciones y Sistemas', level: '4º ESO / 1º Bach', desc: 'Resuelve cada inecuación por separado y halla la intersección común sobre la recta real.', pdfUrl: '/algebra-17-sistemas-inecuaciones-una-incognita.pdf', pdfInfo: 'Ejercicios + soluciones' },
+  { id: 'aSmW-gHYpUU', title: '📉 Inecuaciones de Dos Incógnitas ✍️ Resuélvelas y Gráficas Fácil con Ejemplos 🧠📊', category: 'algebra', categoryLabel: 'Ecuaciones y Sistemas', level: '4º ESO / 1º Bach', desc: 'Representa la recta frontera en el plano y determina el semiplano solución mediante un punto de prueba.', pdfUrl: '/algebra-18-inecuaciones-dos-incognitas.pdf', pdfInfo: 'Ejercicios + soluciones' },
 
-  // Fracciones Algebraicas
-  { id: '1U8-Euhk01g', title: 'Aprende a TACHAR DENOMINADORES en ecuaciones algebraicas', category: 'fracciones', categoryLabel: 'Fracciones Algebraicas', level: '4º ESO / 1º Bach', desc: 'Cuándo se pueden eliminar denominadores y cómo calcular el mcm correctamente.' },
-  { id: 'g_ct5e6VXQM', title: '¿Qué son las FRACCIONES ALGEBRAICAS? Simplificar y Factorizar', category: 'fracciones', categoryLabel: 'Fracciones Algebraicas', level: '4º ESO', desc: 'Paso a paso para simplificar numeradores y denominadores factorizando.' },
-  { id: '70ryMnvvz8Q', title: 'Fracciones Algebraicas con DISTINTO DENOMINADOR', category: 'fracciones', categoryLabel: 'Fracciones Algebraicas', level: '4º ESO / 1º Bach', desc: 'Suma y resta reduciendo a común denominador mediante el mcm.' },
-  { id: 'DrXIjEvdQ4A', title: 'Cómo sacar el COMÚN DENOMINADOR de 3 fracciones algebraicas', category: 'fracciones', categoryLabel: 'Fracciones Algebraicas', level: '4º ESO', desc: 'Método práctico del Mínimo Común Múltiplo de polinomios.' },
-  { id: 'QrZhnRQplcI', title: 'Multiplica y Divide Fracciones Algebraicas', category: 'fracciones', categoryLabel: 'Fracciones Algebraicas', level: '4º ESO', desc: 'Multiplicación en línea y división en cruz simplificando antes de operar.' },
+  // Sucesiones y Progresiones
+  { id: 'UnhS3NvLpuA', title: '📌 DETERMINAR a1 en una PROGRESIÓN ARITMÉTICA 🔢 Aprende paso a paso con ejemplos ✍️💡', category: 'sucesiones', categoryLabel: 'Sucesiones y Progresiones', level: '3º ESO', desc: 'Identifica una progresión aritmética, calcula su diferencia d y obtén la expresión del término general aₙ.', pdfUrl: '/sucesiones-01-progresiones-aritmeticas-termino-general.pdf', pdfInfo: 'Ejercicios + soluciones' },
+  { id: '-bj4gqA-kzw', title: '📏 TÉRMINOS EQUIDISTANTES en una progresión ARITMÉTICA 📐 Aprende la propiedad y resuélvelo TODO 🧠', category: 'sucesiones', categoryLabel: 'Sucesiones y Progresiones', level: '3º ESO', desc: 'Aplica la propiedad de la suma de términos equidistantes a los extremos para hallar términos centrales o desconocidos.', pdfUrl: '/sucesiones-02-progresiones-aritmeticas-terminos-equidistantes.pdf', pdfInfo: 'Ejercicios + soluciones' },
+  { id: '7jPsag-ovKg', title: 'Las edades de 4 hermanos están en PROGRESIÓN ARITMÉTICA y suman 32 años 😏 [] SUCESIONES', category: 'sucesiones', categoryLabel: 'Sucesiones y Progresiones', level: '3º ESO', desc: 'Resuelve problemas aplicados de progresiones aritméticas usando el término general y la suma de n términos.', pdfUrl: '/sucesiones-03-problemas-progresiones-aritmeticas.pdf', pdfInfo: 'Ejercicios + soluciones' },
 
   // Funciones y Límites
-  { id: 'z420fcNnXmk', title: '¿ES CONTINUA ESTA FUNCIÓN? Comprobar continuidad con a y b', category: 'funciones', categoryLabel: 'Funciones y Límites', level: '1º/2º Bachillerato', desc: 'Halla los parámetros a y b calculando límites laterales en los puntos de corte.' },
-  { id: 'KqB0_yajXKw', title: '¿Qué es la CONTINUIDAD en una función? Tipos y definiciones', category: 'funciones', categoryLabel: 'Funciones y Límites', level: '1º/2º Bachillerato', desc: 'Discontinuidades evitables, de salto finito e infinito explicadas con gráficas.' },
-  { id: 'QAg9k30iQc0', title: 'LÍMITES para PRINCIPIANTES paso a paso', category: 'funciones', categoryLabel: 'Funciones y Límites', level: '1º Bachillerato', desc: 'Aprende a resolver límites directos e indeterminaciones básicas.' },
-  { id: 'CO4AOcUpttw', title: 'Desarrollar funciones VALOR ABSOLUTO a trozos', category: 'funciones', categoryLabel: 'Funciones y Límites', level: '1º/2º Bachillerato', desc: 'Descompón expresiones |f(x)| definiendo intervalos según los signos.' },
-  { id: 'OOC7tqWDfE0', title: 'Funciones por Partes (Aprende a Graficarlas)', category: 'funciones', categoryLabel: 'Funciones y Límites', level: '4º ESO / 1º Bach', desc: 'Dibuja cada tramo respetando los dominios definidos en la función.' },
-  { id: 'ymyjNGkkEjc', title: 'FUNCIONES CUADRÁTICAS desde CERO (Dibuja Parábolas)', category: 'funciones', categoryLabel: 'Funciones y Límites', level: '3º/4º ESO', desc: 'Calcula el vértice V(-b/2a, y), los puntos de corte con los ejes y el eje de simetría.' },
-
-  // Integrales y Derivadas
-  { id: 'CGjsNbeDmNg', title: 'Aprende INTEGRACIÓN por PARTES (Regla ALPES)', category: 'integrales', categoryLabel: 'Integrales y Derivadas', level: '2º Bachillerato', desc: 'Aplica ∫ u dv = u·v - ∫ v du eligiendo "u" con el truco infalible ALPES.' },
-  { id: 'WFUaZCSWgQw', title: 'Integral tipo Logaritmo Neperiano + Arcotangente', category: 'integrales', categoryLabel: 'Integrales y Derivadas', level: '2º Bachillerato', desc: 'Ejemplo completo resuelto paso a paso separando la fracción.' },
-  { id: '9rqFbSAFxik', title: 'Método de SUSTITUCIÓN para INTEGRALES con raíces', category: 'integrales', categoryLabel: 'Integrales y Derivadas', level: '2º Bachillerato', desc: 'Cambios de variable t² = f(x) para deshacerte de los radicales fácilmente.' },
-  { id: 'GyO3gkmdSgo', title: 'Aprende el MÉTODO de FRACCIONES SIMPLES paso a paso', category: 'integrales', categoryLabel: 'Integrales y Derivadas', level: '2º Bachillerato', desc: 'Descomposición A/(x-a) + B/(x-b) para integrar funciones racionales.' },
-  { id: 'cBcNqaGrZEA', title: 'Aprende la INTEGRAL de ARCOTANGENTE paso a paso', category: 'integrales', categoryLabel: 'Integrales y Derivadas', level: '2º Bachillerato', desc: 'Ajusta el numerador y completa el cuadrado en el denominador.' },
-  { id: 'uekp1d0rMBE', title: 'Derivadas vs Integrales (¿Qué relación tienen?)', category: 'integrales', categoryLabel: 'Integrales y Derivadas', level: '2º Bachillerato', desc: 'Concepto de primitiva y Teorema Fundamental del Cálculo explicado sin tecnicismos.' },
+  { id: 'YcJDT3Mu2hs', title: '🔍 FUNCIONES Matemáticas para NOOBS | DOMINIO y RANGO explicado con EJEMPLOS 🎯📈', category: 'funciones', categoryLabel: 'Funciones y Límites', level: '4º ESO / 1º Bach', desc: 'Calcula el dominio y recorrido en gráficas, fracciones algebraicas y raíces de índice par.', pdfUrl: '/funciones-01-dominio-y-recorrido-funciones.pdf', pdfInfo: 'Ejercicios + soluciones' },
+  { id: 'Ql4FhQ9mlgg', title: '📈 FUNCIONES LINEALES para NOOBS ✍️ Gráficas, Pendiente y Ecuaciones EXPLICADAS 💡', category: 'funciones', categoryLabel: 'Funciones y Límites', level: '3º/4º ESO', desc: 'Interpreta la pendiente m y la ordenada en el origen n para graficar y obtener ecuaciones de rectas.', pdfUrl: '/funciones-02-funciones-lineales.pdf', pdfInfo: 'Ejercicios + soluciones' },
+  { id: 'ymyjNGkkEjc', title: 'FUNCIONES CUADRÁTICAS desde CERO (Dibuja Parábolas)', category: 'funciones', categoryLabel: 'Funciones y Límites', level: '3º/4º ESO', desc: 'Calcula el vértice, el eje de simetría y los puntos de corte con los ejes para dibujar cualquier parábola.', pdfUrl: '/funciones-03-funciones-cuadraticas-parabolas.pdf', pdfInfo: 'Ejercicios + soluciones' },
+  { id: 'OOC7tqWDfE0', title: 'Funciones por Partes (Aprende a Graficarlas)', category: 'funciones', categoryLabel: 'Funciones y Límites', level: '4º ESO / 1º Bach', desc: 'Representa funciones definidas a trozos respetando los intervalos de definición y puntos abiertos o cerrados.', pdfUrl: '/funciones-04-funciones-definidas-a-trozos.pdf', pdfInfo: 'Ejercicios + soluciones' },
+  { id: 'CO4AOcUpttw', title: 'Desarrollar funciones VALOR ABSOLUTO a trozos', category: 'funciones', categoryLabel: 'Funciones y Límites', level: '1º Bachillerato', desc: 'Transforma funciones con valor absoluto en funciones definidas a trozos estudiando el signo del interior.', pdfUrl: '/funciones-05-funciones-valor-absoluto.pdf', pdfInfo: 'Ejercicios + soluciones' },
+  { id: 'QAg9k30iQc0', title: 'LÍMITES para PRINCIPIANTES paso a paso', category: 'funciones', categoryLabel: 'Funciones y Límites', level: '1º/2º Bachillerato', desc: 'Comprende el concepto intuitivo de límite, los límites laterales y cómo resolver las primeras indeterminaciones.', pdfUrl: '/funciones-06-limites-introduccion-indeterminaciones.pdf', pdfInfo: 'Ejercicios + soluciones' },
+  { id: 'KqB0_yajXKw', title: '¿Qué es la CONTINUIDAD en una función? Tipos y definiciones', category: 'funciones', categoryLabel: 'Funciones y Límites', level: '1º/2º Bachillerato', desc: 'Aprende las tres condiciones de continuidad en un punto y clasifica las discontinuidades evitables y de salto.', pdfUrl: '/funciones-07-continuidad-tipos-discontinuidad.pdf', pdfInfo: 'Ejercicios + soluciones' },
+  { id: 'z420fcNnXmk', title: '¿ES CONTINUA ESTA FUNCIÓN? Comprobar continuidad con a y b', category: 'funciones', categoryLabel: 'Funciones y Límites', level: '1º/2º Bachillerato', desc: 'Calcula los parámetros a y b para que una función definida a trozos sea continua en todo su dominio.', pdfUrl: '/funciones-08-continuidad-con-parametros.pdf', pdfInfo: 'Ejercicios + soluciones' },
+  { id: '9_0sRaREOPM', title: '📊 Análisis COMPLETO de una FUNCIÓN RACIONAL 🧠 Asíntotas, Extremos y Gráfica Final 📈', category: 'funciones', categoryLabel: 'Funciones y Límites', level: '1º/2º Bachillerato', desc: 'Simetría, asíntotas verticales y oblicuas, monotonía, máximos, mínimos y representación gráfica completa.', pdfUrl: '/funciones-09-analisis-completo-funcion-racional.pdf', pdfInfo: 'Ejercicios + soluciones' },
 
   // Geometría y Vectores
-  { id: 'a-Il4CTc0s4', title: 'Posición Relativa de Rectas (Secantes, Paralelas o Coincidentes)', category: 'geometria', categoryLabel: 'Geometría y Vectores', level: '4º ESO / 1º Bach', desc: 'Compara las pendientes m1 y m2 o los vectores directores para clasificar las rectas.' },
-  { id: 'YK-BV-Mr-9U', title: 'ESCRIBIR ecuaciones de rectas paralelas y perpendiculares', category: 'geometria', categoryLabel: 'Geometría y Vectores', level: '4º ESO / 1º Bach', desc: 'Usa la misma pendiente para paralelas y m2 = -1/m1 para perpendiculares.' },
-  { id: '-t3Y4w_ieHI', title: 'Todos los TIPOS de ECUACIONES DE LA RECTA', category: 'geometria', categoryLabel: 'Geometría y Vectores', level: '4º ESO / 1º Bach', desc: 'Vectorial, Paramétricas, Continua, General/Implícita y Explícita.' },
-  { id: 'oYpJuLAgBv4', title: 'Aprende VECTORES desde CERO', category: 'geometria', categoryLabel: 'Geometría y Vectores', level: '4º ESO', desc: 'Coordenadas de un vector AB = B - A, módulo, dirección y sentido.' },
-  { id: 'bxUhfZRh4R8', title: 'PUNTO MEDIO y PUNTO SIMÉTRICO de un segmento', category: 'geometria', categoryLabel: 'Geometría y Vectores', level: '4º ESO / 1º Bach', desc: 'Fórmulas directas con ejemplos prácticos para exámenes.' },
+  { id: 'oYpJuLAgBv4', title: 'Aprende VECTORES desde CERO', category: 'geometria', categoryLabel: 'Geometría y Vectores', level: '4º ESO / 1º Bach', desc: 'Calcula componentes a partir de dos puntos, módulo de un vector y operaciones básicas de suma y producto.', pdfUrl: '/geometria-01-vectores-desde-cero.pdf', pdfInfo: 'Ejercicios + soluciones' },
+  { id: 'bxUhfZRh4R8', title: 'PUNTO MEDIO y PUNTO SIMÉTRICO de un segmento', category: 'geometria', categoryLabel: 'Geometría y Vectores', level: '4º ESO / 1º Bach', desc: 'Halla las coordenadas del punto medio entre dos puntos y calcula el simétrico respecto a otro punto.', pdfUrl: '/geometria-02-punto-medio-y-simetrico.pdf', pdfInfo: 'Ejercicios + soluciones' },
+  { id: 'iuX-ZNvKt4c', title: '📍Cómo encontrar un punto en un segmento usando vectores 🧮 Paso a paso con ejemplo 🔥', category: 'geometria', categoryLabel: 'Geometría y Vectores', level: '4º ESO / 1º Bach', desc: 'Divide un segmento en partes proporcionales aplicando operaciones con vectores paso a paso.', pdfUrl: '/geometria-03-division-segmento-vectores.pdf', pdfInfo: 'Ejercicios + soluciones' },
+  { id: 'zrJxp96eFmQ', title: '📐 ¿Están ALINEADOS? Aprende a comprobar la COLINEALIDAD de 3 puntos paso a paso 🔍🧠', category: 'geometria', categoryLabel: 'Geometría y Vectores', level: '4º ESO / 1º Bach', desc: 'Comprueba si tres puntos están en la misma recta o calcula parámetros para que sean colineales.', pdfUrl: '/geometria-04-puntos-alineados-colinealidad.pdf', pdfInfo: 'Ejercicios + soluciones' },
+  { id: '-t3Y4w_ieHI', title: 'Todos los TIPOS de ECUACIONES DE LA RECTA', category: 'geometria', categoryLabel: 'Geometría y Vectores', level: '4º ESO / 1º Bach', desc: 'Pasa de una ecuación a otra: vectorial, paramétricas, continua, punto-pendiente, general y explícita.', pdfUrl: '/geometria-05-ecuaciones-de-la-recta.pdf', pdfInfo: 'Ejercicios + soluciones' },
+  { id: 'kOH3GnA1cxU', title: '🧭 Ecuaciones de la RECTA con 2 PUNTOS 🧮 Todas las formas explicadas paso a paso 🟰', category: 'geometria', categoryLabel: 'Geometría y Vectores', level: '4º ESO / 1º Bach', desc: 'Calcula el vector director a partir de dos puntos y obtén todas las ecuaciones de la recta paso a paso.', pdfUrl: '/geometria-06-ecuaciones-recta-dos-puntos.pdf', pdfInfo: 'Ejercicios + soluciones' },
+  { id: 'YK-BV-Mr-9U', title: 'ESCRIBIR ecuaciones de rectas paralelas y perpendiculares', category: 'geometria', categoryLabel: 'Geometría y Vectores', level: '4º ESO / 1º Bach', desc: 'Usa vectores directores, normales y pendientes inversas opuestas para construir rectas paralelas o perpendiculares.', pdfUrl: '/geometria-07-rectas-paralelas-y-perpendiculares.pdf', pdfInfo: 'Ejercicios + soluciones' },
+  { id: 'a-Il4CTc0s4', title: 'Posición Relativa de Rectas (Secantes, Paralelas o Coincidentes)', category: 'geometria', categoryLabel: 'Geometría y Vectores', level: '4º ESO / 1º Bach', desc: 'Determina si dos rectas se cortan, son paralelas o coinciden y calcula su punto de intersección.', pdfUrl: '/geometria-08-posicion-relativa-rectas-general.pdf', pdfInfo: 'Ejercicios + soluciones' },
+  { id: 'Gx8Mhkuztrs', title: '🔎 ¿PARALELAS, COINCIDENTES o SECANTES? | Rectas en el plano explicadas con EJEMPLOS 🧠📐', category: 'geometria', categoryLabel: 'Geometría y Vectores', level: '4º ESO / 1º Bach', desc: 'Compara los coeficientes de las ecuaciones generales para clasificar dos rectas y hallar su punto de corte.', pdfUrl: '/geometria-09-posicion-relativa-rectas-coeficientes.pdf', pdfInfo: 'Ejercicios + soluciones' },
+  { id: 'NEO69eLk-eI', title: '📐¿PARALELAS, SECANTES o COINCIDENTES? | Posición Relativa de Rectas ¡Fácil y Visual!🧠', category: 'geometria', categoryLabel: 'Geometría y Vectores', level: '4º ESO / 1º Bach', desc: 'Estudia la proporcionalidad de vectores directores en ecuaciones paramétricas, vectoriales o continuas.', pdfUrl: '/geometria-10-posicion-relativa-rectas-vectores.pdf', pdfInfo: 'Ejercicios + soluciones' },
 
   // Matrices y Determinantes
-  { id: 'XwALSVvaX0w', title: 'Determinantes desde CERO con Regla de Sarrus', category: 'matrices', categoryLabel: 'Matrices y Determinantes', level: '2º Bachillerato', desc: 'Cálculo de determinantes 1x1, 2x2 y 3x3 paso a paso.' },
-  { id: '2yqMeM-CXic', title: 'Cómo calcular la MATRIZ INVERSA paso a paso (A⁻¹ = Adj(A)ᵀ / |A|)', category: 'matrices', categoryLabel: 'Matrices y Determinantes', level: '2º Bachillerato', desc: 'Cálculo de determinantes, matriz adjunta y traspuesta para 2x2 y 3x3.' },
-  { id: 'cbCfHHSInb4', title: '¿CÓMO SABER el RANGO de una MATRIZ con PARÁMETROS?', category: 'matrices', categoryLabel: 'Matrices y Determinantes', level: '2º Bachillerato', desc: 'Discusión del rango igualando el determinante a cero según el parámetro k.' },
-  { id: 'HEB2Zc8B_KI', title: 'Cómo hallar la MATRIZ ENÉSIMA (Aⁿ)', category: 'matrices', categoryLabel: 'Matrices y Determinantes', level: '2º Bachillerato', desc: 'Calcula A², A³ y deduce la ley de inducción para Selectividad / PAU.' }
+  { id: 'CtvV7tqUBFU', title: 'MATRICES🖖Introducción🤙Conceptos básicos👍Clasificación de matrices', category: 'matrices', categoryLabel: 'Matrices y Determinantes', level: '2º Bachillerato', desc: 'Aprende qué es una matriz, su dimensión, cómo identificar sus elementos y los tipos principales de matrices.', pdfUrl: '/matrices-01-matrices-introduccion-clasificacion.pdf', pdfInfo: 'Ejercicios + soluciones' },
+  { id: 'ta4LF0q38m4', title: 'Operaciones con MATRICES 🧡 Suma, resta y multiplicación 🧡 Transpuesta de una MATRIZ', category: 'matrices', categoryLabel: 'Matrices y Determinantes', level: '2º Bachillerato', desc: 'Domina la suma, resta, producto por un escalar, producto de matrices y cálculo de la matriz transpuesta.' },
+  { id: '1OertQ9pmg0', title: 'como hacer la POTENCIA de una MATRIZ 🖖 Calcula Matriz CÍCLICA', category: 'matrices', categoryLabel: 'Matrices y Determinantes', level: '2º Bachillerato', desc: 'Calcula potencias sucesivas A², A³, A⁴ para detectar el ciclo y hallar potencias altas como A²⁰²⁴.' },
+  { id: 'HEB2Zc8B_KI', title: 'Cómo hallar la MATRIZ ENÉSIMA (Aⁿ)', category: 'matrices', categoryLabel: 'Matrices y Determinantes', level: '2º Bachillerato', desc: 'Deduce el patrón general de las potencias de una matriz para escribir la expresión de Aⁿ.' },
+  { id: 'XwALSVvaX0w', title: 'Determinantes desde CERO con Regla de Sarrus', category: 'matrices', categoryLabel: 'Matrices y Determinantes', level: '2º Bachillerato', desc: 'Calcula determinantes de orden 2 y orden 3 aplicando la Regla de Sarrus paso a paso.' },
+  { id: 'flkdmv3LQhE', title: '📐 Método Determinante 4x4 por Adjuntos 🧠 Desarrollo de un determinante por una fila o columna ✍️', category: 'matrices', categoryLabel: 'Matrices y Determinantes', level: '2º Bachillerato', desc: 'Elige la fila o columna con más ceros, aplica la regla de signos y desarrolla determinantes 4x4.' },
+  { id: 'v6UGokk2WRQ', title: '📊 ¿Cómo calcular el RANGO de una MATRIZ? 🧠 Ejemplos paso a paso con determinantes ✅', category: 'matrices', categoryLabel: 'Matrices y Determinantes', level: '2º Bachillerato', desc: 'Determina el rango de matrices rectangulares y cuadradas buscando menores no nulos.' },
+  { id: 'cbCfHHSInb4', title: '¿CÓMO SABER el RANGO de una MATRIZ con PARÁMETROS?', category: 'matrices', categoryLabel: 'Matrices y Determinantes', level: '2º Bachillerato', desc: 'Discute el rango de una matriz según los valores de un parámetro k igualando determinantes a cero.' },
+  { id: '2yqMeM-CXic', title: 'Cómo calcular la MATRIZ INVERSA paso a paso (A⁻¹ = Adj(A)ᵀ / |A|)', category: 'matrices', categoryLabel: 'Matrices y Determinantes', level: '2º Bachillerato', desc: 'Comprueba si existe inversa con el determinante, calcula la matriz adjunta, transponla y divide entre |A|.' },
+
+  // Integrales y Derivadas
+  { id: 'uekp1d0rMBE', title: '📈 Derivadas vs Integrales 🧠 ¿Qué relación tienen? Aprende las propiedades básicas ✍️', category: 'integrales', categoryLabel: 'Integrales y Derivadas', level: '2º Bachillerato', desc: 'Comprende la integral indefinida como operación inversa de la derivada, la constante C y la linealidad.' },
+  { id: 'C3Hm_GAjmS8', title: '📘 Aprende INTEGRALES TIPO POTENCIA ✍️ Reglas y Ejemplos Paso a Paso 🔥', category: 'integrales', categoryLabel: 'Integrales y Derivadas', level: '2º Bachillerato', desc: 'Calcula integrales de constantes, potencias xⁿ y funciones elevadas a un exponente con su derivada.' },
+  { id: 'oU2qPG1h0d8', title: '📘 Aprende a integrar 1/X ✍️ Integrales LOGARÍTMICAS paso a paso 🧠 Con regla de la cadena', category: 'integrales', categoryLabel: 'Integrales y Derivadas', level: '2º Bachillerato', desc: 'Integra funciones del tipo 1/x y f\'(x)/f(x) aplicando logaritmos neperianos en valor absoluto.' },
+  { id: 'iYjqSIr6mIA', title: '🚀 Aprende INTEGRALES EXPONENCIALES ✍️ Integral de eˣ y aˣ con ejemplos y ejercicios paso a paso', category: 'integrales', categoryLabel: 'Integrales y Derivadas', level: '2º Bachillerato', desc: 'Resuelve integrales inmediatas de base e y base a ajustando constantes para completar la derivada del exponente.' },
+  { id: 'AFcxIw3hwls', title: '📘 Aprende a integrar SENOS y COSENOS ✍️ Ejercicios paso a paso para NOOBS 🚀', category: 'integrales', categoryLabel: 'Integrales y Derivadas', level: '2º Bachillerato', desc: 'Domina las integrales inmediatas trigonométricas de seno y coseno con funciones compuestas.' },
+  { id: 'ujh3Nr1kY18', title: '🧠 Aprende Integrales tipo TANGENTE y COTANGENTE ✅ Paso a paso y con ejercicios 🎯', category: 'integrales', categoryLabel: 'Integrales y Derivadas', level: '2º Bachillerato', desc: 'Aplica las equivalencias trigonométricas de secante, cosecante, tangente y cotangente al cuadrado.' },
+  { id: 'ojgRDVgBQpA', title: '🧠 Aprende Integrales de Arcoseno y Arcocoseno ✍️ Con Ejemplos y Ejercicios ¡PASO A PASO!', category: 'integrales', categoryLabel: 'Integrales y Derivadas', level: '2º Bachillerato', desc: 'Identifica integrales inmediatas con raíz cuadrada en el denominador y ajusta la derivada del interior.' },
+  { id: 'cBcNqaGrZEA', title: 'Aprende la INTEGRAL de ARCOTANGENTE paso a paso', category: 'integrales', categoryLabel: 'Integrales y Derivadas', level: '2º Bachillerato', desc: 'Reconoce integrales del tipo f\'(x)/(1 + f(x)²) y ajusta constantes para obtener el arcotangente.' },
+  { id: 'jEmkJ06oqes', title: '🧠 Casos Especiales de ARCOTANGENTE 📐 Cómo Resolver Integrales Paso a Paso ✍️💡', category: 'integrales', categoryLabel: 'Integrales y Derivadas', level: '2º Bachillerato', desc: 'Completa cuadrados en denominadores irreducibles y ajusta constantes para integrar tipo arcotangente.' },
+  { id: 'WFUaZCSWgQw', title: 'Integral tipo Logaritmo Neperiano + Arcotangente', category: 'integrales', categoryLabel: 'Integrales y Derivadas', level: '2º Bachillerato', desc: 'Descompón integrales racionales con denominador irreducible en una parte logarítmica y otra arcotangente.' },
+  { id: '9rqFbSAFxik', title: 'Método de SUSTITUCIÓN para INTEGRALES con raíces', category: 'integrales', categoryLabel: 'Integrales y Derivadas', level: '2º Bachillerato', desc: 'Aplica cambios de variable adecuados para eliminar radicales, integrar con facilidad y deshacer el cambio.' },
+  { id: 'CGjsNbeDmNg', title: 'Aprende INTEGRACIÓN por PARTES (Regla ALPES)', category: 'integrales', categoryLabel: 'Integrales y Derivadas', level: '2º Bachillerato', desc: 'Elige u y dv con la regla ALPES y aplica la fórmula ∫u·dv = u·v - ∫v·du paso a paso.' },
+  { id: 'GyO3gkmdSgo', title: 'Aprende el MÉTODO de FRACCIONES SIMPLES paso a paso', category: 'integrales', categoryLabel: 'Integrales y Derivadas', level: '2º Bachillerato', desc: 'Factoriza el denominador, descompón la fracción racional en fracciones simples e integra cada sumando.' },
 ];
 
-// ─────────────────────────────────────────────────────────────────────────────
-// VÍDEOS DESTACADOS ("Más populares")
-// Lista de ids de YouTube, en el orden en que quieres que salgan.
-// ⚠️ PROVISIONAL: son ejemplos. Sustitúyelos por tus vídeos más vistos
-// (los ves en YouTube Studio → Contenido → ordenar por visualizaciones).
-// ─────────────────────────────────────────────────────────────────────────────
 export const FEATURED_IDS = [
   'Es3P-R4V_MQ', // Método de reducción
   'rKDo7OQE3R4', // Regla de Ruffini
@@ -100,26 +113,41 @@ export const FEATURED_IDS = [
   '2yqMeM-CXic', // Matriz inversa
 ];
 
-// ─────────────────────────────────────────────────────────────────────────────
-// FICHAS SIN VÍDEO ASOCIADO (opcional)
-// Si tienes una ficha que no va ligada a ningún vídeo, añádela aquí:
-//   { title, level, category, desc, info, pdfUrl: '/ficha_x.pdf', date: '2025-01-31' }
-// ─────────────────────────────────────────────────────────────────────────────
 export const EXTRA_WORKSHEETS = [
   {
-    title: 'Comparación y Ordenación de Fracciones',
+    title: 'Ecuaciones Exponenciales',
+    level: '4º ESO',
+    category: 'algebra',
+    desc: 'Resuelve ecuaciones con la incógnita en el exponente igualando bases mediante factorización prima, sacando factor común y aplicando cambio de variable t = aˣ.',
+    info: 'Ficha PDF · Ejercicios + soluciones',
+    pdfUrl: '/algebra-19-ecuaciones-exponenciales.pdf',
+  },
+  {
+    title: 'Ecuaciones Logarítmicas',
+    level: '4º ESO',
+    category: 'algebra',
+    desc: 'Resuelve ecuaciones con logaritmos aplicando la definición, las propiedades logarítmicas y el cambio de variable, comprobando la validez en el argumento.',
+    info: 'Ficha PDF · Ejercicios + soluciones',
+    pdfUrl: '/algebra-20-ecuaciones-logaritmicas.pdf',
+  },
+  {
+    title: 'Repaso General de Ecuaciones',
+    level: '4º ESO',
+    category: 'algebra',
+    desc: 'Practica la resolución combinada de ecuaciones de 1.º y 2.º grado, bicuadradas, racionales e irracionales comprobando la validez de las soluciones.',
+    info: 'Ficha PDF · Ejercicios + soluciones',
+    pdfUrl: '/algebra-21-repaso-general-ecuaciones.pdf',
+  },
+  {
+    title: 'Suma, Resta, Multiplicación y División de Fracciones',
     level: '1º/2º ESO',
     category: 'aritmetica',
-    desc: 'Igual denominador, igual numerador y reducción a común denominador mediante m.c.m. con negativos.',
-    info: '15 ejercicios · 3 niveles + soluciones',
-    pdfUrl: '/ficha_fracciones.pdf',
+    desc: 'Practica las cuatro operaciones básicas con fracciones aplicando el m.c.m., la jerarquía de operaciones con paréntesis y corchetes y la simplificación final.',
+    info: 'Ficha PDF · Ejercicios + soluciones',
+    pdfUrl: '/aritmetica-01-operaciones-con-fracciones.pdf',
   },
 ];
 
-// ───────────────────────────── Utilidades de orden ────────────────────────────
-
-// Orden por fecha (más reciente primero). Los que no tienen fecha van detrás,
-// conservando el orden en que aparecen en la lista.
 function sortByRecency(list) {
   return list
     .map((item, i) => ({ item, i }))
@@ -138,7 +166,6 @@ export const POPULAR_VIDEOS = FEATURED_IDS
   .map((id) => VIDEO_DATABASE.find((v) => v.id === id))
   .filter(Boolean);
 
-// Fichas = vídeos que tienen pdfUrl + fichas sueltas de EXTRA_WORKSHEETS
 const fromVideos = VIDEO_DATABASE.filter((v) => v.pdfUrl).map((v) => ({
   key: `v-${v.id}`,
   title: v.pdfTitle || v.title,
