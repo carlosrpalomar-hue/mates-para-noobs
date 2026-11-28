@@ -23,7 +23,7 @@ Todo está en **`src/data/videos.js`**. Copia una línea de `VIDEO_DATABASE` y c
 
 - `id`: el código de YouTube (lo que va tras `?v=`).
 - `category`: uno de los `id` de `CATEGORIES` (arriba del mismo archivo).
-- `date`: fecha de publicación (`AAAA-MM-DD`). Con ella la pestaña **Más recientes** se ordena sola.
+- `date`: fecha de publicación (`AAAA-MM-DD`). Con ella la pestaña **Más recientes** se ordena sola (la fecha no se muestra en la web).
 
 ## Cómo añadir una ficha PDF
 
@@ -34,9 +34,9 @@ Todo está en **`src/data/videos.js`**. Copia una línea de `VIDEO_DATABASE` y c
 La sección **Fichas PDF** se rellena sola con todos los vídeos que tengan `pdfUrl`.
 Si una ficha no tiene vídeo, añádela a `EXTRA_WORKSHEETS` (mismo archivo).
 
-## Vídeos "Más populares"
+## Vídeos "Destacados"
 
-La lista `FEATURED_IDS` (en `src/data/videos.js`) decide qué vídeos salen en la pestaña **Más populares**. Cámbiala cuando quieras.
+La lista `FEATURED_IDS` (en `src/data/videos.js`) decide qué vídeos salen en la pestaña **Destacados**. Pon ahí los ids de los vídeos que quieras resaltar (por ejemplo, los más vistos en YouTube Studio).
 
 ## Qué se ve al entrar y qué al buscar
 
