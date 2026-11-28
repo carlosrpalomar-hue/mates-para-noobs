@@ -4,9 +4,21 @@ import { renderLineWithInlineFormatting } from './MathText.jsx';
 
 // Sección de Chuletas de Fórmulas y Trucos
 export default function FormulaCheatSheet() {
-  const [activeTopic, setActiveTopic] = useState('ruffini');
+  const [activeTopic, setActiveTopic] = useState('aritmetica');
 
   const formulas = {
+    aritmetica: {
+      title: "Jerarquía de Operaciones y Fracciones",
+      level: "1º/2º ESO · Aritmética",
+      summary: "Orden obligatorio para operar números enteros y fracciones sin fallar en los signos.",
+      steps: [
+        "1º Paréntesis y corchetes (siempre de dentro hacia fuera).",
+        "2º Potencias y raíces.",
+        "3º Multiplicaciones y divisiones (de izquierda a derecha, aunque vayan seguidas).",
+        "4º Sumas y restas (en fracciones, reduce antes a común denominador con el m.c.m.)."
+      ],
+      examTip: "Un signo menos delante de un paréntesis o de una fracción cambia el signo de TODO lo que lleva detrás."
+    },
     ruffini: {
       title: "Regla de Ruffini (Factorizar Polinomios)",
       level: "3º/4º ESO & Bachillerato",
