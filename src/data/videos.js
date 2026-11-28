@@ -18,9 +18,10 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const CATEGORIES = [
+  { id: 'aritmetica', label: 'Aritmética' },
+  { id: 'polinomios', label: 'Polinomios y Álgebra' },
   { id: 'algebra', label: 'Ecuaciones y Sistemas' },
-  { id: 'polinomios', label: 'Polinomios y Ruffini' },
-  { id: 'fracciones', label: 'Fracciones Algebraicas' },
+  { id: 'sucesiones', label: 'Sucesiones y Progresiones' },
   { id: 'funciones', label: 'Funciones y Límites' },
   { id: 'integrales', label: 'Integrales y Derivadas' },
   { id: 'geometria', label: 'Geometría y Vectores' },
