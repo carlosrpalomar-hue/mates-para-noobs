@@ -5,12 +5,18 @@ import { matchesQuery, matchesCourse } from '../utils/search.js';
 import FilterBar, { ChipRow } from './FilterBar.jsx';
 import VideoCard from './VideoCard.jsx';
 
+// Nº de vídeos por tema (para los chips)
+const VIDEO_COUNTS = VIDEO_DATABASE.reduce((acc, v) => {
+  acc[v.category] = (acc[v.category] || 0) + 1;
+  return acc;
+}, {});
+
 const HOME_SIZE = 6;   // vídeos que se ven al entrar (populares / recientes)
 const PAGE_SIZE = 12;  // vídeos que se añaden cada vez que se pulsa "Mostrar más"
 
 // Vista inicial: solo destacados. Al buscar, filtrar o pulsar "Ver todos", lista paginada.
 export default function VideoGallery({ onSelectVideo }) {
-  const [tab, setTab] = useState('popular');
+  const [tab, setTab] = useState('recent');
   const [query, setQuery] = useState('');
   const [course, setCourse] = useState('all');
   const [category, setCategory] = useState('all');
@@ -67,23 +73,11 @@ export default function VideoGallery({ onSelectVideo }) {
           />
         </div>
 
-        <ChipRow category={category} onCategory={setCategory} allLabel="Todos los temas" />
+        <ChipRow category={category} onCategory={setCategory} allLabel="Todos los temas" counts={VIDEO_COUNTS} />
 
         {!listMode ? (
           <>
             <div className="flex items-center gap-2 mb-6" role="tablist" aria-label="Vídeos destacados">
-              <button
-                type="button"
-                role="tab"
-                aria-selected={tab === 'popular'}
-                onClick={() => setTab('popular')}
-                className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${
-                  tab === 'popular' ? 'bg-slate-800 text-white' : 'text-slate-400 hover:text-slate-200'
-                }`}
-              >
-                <Flame className="w-4 h-4 text-orange-400" />
-                Más populares
-              </button>
               <button
                 type="button"
                 role="tab"
@@ -95,6 +89,18 @@ export default function VideoGallery({ onSelectVideo }) {
               >
                 <Clock className="w-4 h-4 text-cyan-400" />
                 Más recientes
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={tab === 'popular'}
+                onClick={() => setTab('popular')}
+                className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${
+                  tab === 'popular' ? 'bg-slate-800 text-white' : 'text-slate-400 hover:text-slate-200'
+                }`}
+              >
+                <Flame className="w-4 h-4 text-orange-400" />
+                Destacados
               </button>
             </div>
 

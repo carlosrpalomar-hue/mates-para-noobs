@@ -4,6 +4,12 @@ import { WORKSHEETS } from '../data/videos.js';
 import { matchesQuery, matchesCourse } from '../utils/search.js';
 import FilterBar, { ChipRow } from './FilterBar.jsx';
 
+// Nº de fichas por tema (para los chips). Los temas sin fichas no aparecen.
+const WORKSHEET_COUNTS = WORKSHEETS.reduce((acc, w) => {
+  acc[w.category] = (acc[w.category] || 0) + 1;
+  return acc;
+}, {});
+
 const HOME_SIZE = 8;    // fichas que se ven al entrar
 const PAGE_SIZE = 20;   // fichas que se añaden con "Mostrar más"
 
@@ -144,7 +150,7 @@ export default function WorksheetSearch({ onSelectVideo }) {
           />
         </div>
 
-        <ChipRow category={category} onCategory={setCategory} allLabel="Todos los temas" />
+        <ChipRow category={category} onCategory={setCategory} allLabel="Todos los temas" counts={WORKSHEET_COUNTS} />
 
         {total === 0 ? (
           <div className="text-center py-16 bg-slate-950/60 rounded-3xl border border-slate-800">
@@ -154,7 +160,7 @@ export default function WorksheetSearch({ onSelectVideo }) {
           </div>
         ) : !listMode ? (
           <>
-            <p className="text-slate-400 text-xs sm:text-sm font-semibold mb-4">Últimas fichas</p>
+            <p className="text-slate-400 text-xs sm:text-sm font-semibold mb-4">Fichas de los vídeos más recientes</p>
             <WorksheetList items={homeItems} onSelectVideo={onSelectVideo} />
 
             {total > HOME_SIZE && (

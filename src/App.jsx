@@ -18,8 +18,8 @@ export default function App() {
       <main>
         <Hero />
         <VideoGallery onSelectVideo={setSelectedVideo} />
-        <FormulaCheatSheet />
         <WorksheetSearch onSelectVideo={setSelectedVideo} />
+        <FormulaCheatSheet />
         <ExamChallenge />
         <AboutProfe />
       </main>
