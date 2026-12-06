@@ -1,8 +1,11 @@
-import React, { useEffect } from 'react';
-import { X, BookOpen, Youtube, ExternalLink } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { X, BookOpen, Youtube, ExternalLink, ChevronDown } from 'lucide-react';
 
 // Modal reproductor con botón de descarga de PDF condicional
 export default function VideoModal({ video, onClose }) {
+  const [showOthers, setShowOthers] = useState(false);
+  const others = video.otherPdfs || [];
+
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') onClose();
@@ -16,7 +19,7 @@ export default function VideoModal({ video, onClose }) {
       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/90 backdrop-blur-md"
       onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
     >
-      <div className="relative w-full max-w-4xl bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden shadow-2xl flex flex-col">
+      <div className="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto bg-slate-900 border border-slate-800 rounded-3xl shadow-2xl flex flex-col">
         
         <div className="px-6 py-4 bg-slate-950 border-b border-slate-800 flex items-center justify-between">
           <div className="flex items-center gap-2">
@@ -66,6 +69,17 @@ export default function VideoModal({ video, onClose }) {
                 <span>Ejercicios (PDF)</span>
               </a>
             )}
+            {others.length > 0 && (
+              <button
+                type="button"
+                onClick={() => setShowOthers((v) => !v)}
+                aria-expanded={showOthers}
+                className="inline-flex items-center justify-center gap-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 px-5 py-2.5 rounded-xl text-xs font-bold text-slate-100 transition-colors w-full sm:w-auto"
+              >
+                <span>Otros cursos ({others.length})</span>
+                <ChevronDown className={`w-4 h-4 transition-transform ${showOthers ? 'rotate-180' : ''}`} />
+              </button>
+            )}
             <a 
               href={`https://www.youtube.com/watch?v=${video.id}`}
               target="_blank"
@@ -78,6 +92,28 @@ export default function VideoModal({ video, onClose }) {
             </a>
           </div>
         </div>
+
+        {showOthers && others.length > 0 && (
+          <ul className="px-6 pb-6 bg-slate-900 flex flex-col gap-2" aria-label="Fichas para otros cursos">
+            {others.map((o) => (
+              <li key={o.pdfUrl} className="flex items-center gap-3 p-3 rounded-xl bg-slate-950 border border-slate-800">
+                <span className="shrink-0 px-2.5 py-1 rounded-lg border text-xs font-mono font-bold text-cyan-300 bg-cyan-500/10 border-cyan-500/30">
+                  {o.pdfLevel}
+                </span>
+                <span className="min-w-0 flex-1 text-xs sm:text-sm text-slate-200 leading-snug">{o.pdfTitle}</span>
+                <a
+                  href={o.pdfUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-500 transition-colors"
+                >
+                  <BookOpen className="w-3.5 h-3.5" />
+                  <span>PDF</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
 
       </div>
     </div>

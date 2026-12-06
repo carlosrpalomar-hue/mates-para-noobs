@@ -40,7 +40,7 @@ export default function VideoCard({ video, onSelect }) {
         {video.pdfUrl && (
           <div className="absolute top-3 right-3 px-2.5 py-1 bg-indigo-600/90 backdrop-blur-md rounded-md text-[10px] font-mono font-bold text-white shadow-md flex items-center gap-1">
             <BookOpen className="w-3 h-3" />
-            <span>+ PDF</span>
+            <span>{video.otherPdfs?.length ? `+ ${1 + video.otherPdfs.length} PDF` : '+ PDF'}</span>
           </div>
         )}
       </div>

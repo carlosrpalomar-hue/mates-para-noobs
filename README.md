@@ -17,7 +17,7 @@ npm run build    # genera la carpeta dist/ para publicar
 Todo está en **`src/data/videos.js`**. Copia una línea de `VIDEO_DATABASE` y cambia sus campos:
 
 ```js
-{ id: 'ABC123xyz', title: '...', category: 'algebra', categoryLabel: 'Ecuaciones y Sistemas',
+{ id: 'ABC123xyz', title: '...', category: 'ecuaciones', categoryLabel: 'Ecuaciones y Sistemas',
   level: '3º/4º ESO', desc: '...', date: '2026-12-01' },
 ```
 
@@ -32,6 +32,26 @@ Todo está en **`src/data/videos.js`**. Copia una línea de `VIDEO_DATABASE` y c
 3. **`pdfTitle`** (siempre): título claro de la ficha, distinto al del vídeo. **`pdfDesc`** (siempre): de qué va la ficha (no la descripción del vídeo; es la columna "Descripción Ficha PDF" del Excel). Opcionales: `pdfLevel`, `pdfInfo`. Si falta `pdfTitle` se usa el del vídeo sin emojis; si falta `pdfDesc` la ficha sale sin descripción.
 
 La sección **Fichas PDF** se rellena sola con todos los vídeos que tengan `pdfUrl`.
+
+### Varias fichas para un mismo vídeo (otros cursos)
+
+`pdfUrl` es la ficha **principal** (el curso al que va dirigido el vídeo). Si el mismo vídeo sirve para otros cursos, añade `otherPdfs` al vídeo:
+
+```js
+otherPdfs: [
+  { pdfUrl: '/ecuaciones-03-ecuaciones-segundo-grado-4eso.pdf', pdfLevel: '4º ESO',
+    pdfTitle: '...', pdfDesc: '...', pdfInfo: 'Ejercicios + soluciones' },
+],
+```
+
+- En el reproductor aparece el botón **Otros cursos (N)** con esas fichas.
+- En la tarjeta del vídeo el distintivo pasa a "+ N PDF".
+- En el buscador de fichas cada una sale como ficha independiente, con su propio curso (`pdfLevel`).
+- En el Excel: una fila más con el mismo ID de vídeo justo debajo de la principal.
+
+## Convención de nombres de los PDF
+
+`categoria-NN-slug.pdf`, donde `categoria` es el `id` de `CATEGORIES` (aritmetica, algebra, ecuaciones, inecuaciones, sucesiones, funciones, geometria, matrices, integrales). Para otros cursos del mismo vídeo, añade el curso al final: `...-4eso.pdf`.
 Si una ficha no tiene vídeo, añádela a `EXTRA_WORKSHEETS` (mismo archivo).
 
 ## Vídeos "Destacados"
