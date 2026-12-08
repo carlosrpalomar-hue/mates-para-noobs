@@ -1,0 +1,11 @@
+// Configuración de Cloudflare (Workers con archivos estáticos).
+// Cloudflare compila con `npm run build` y publica con `npx wrangler deploy`:
+// sube la carpeta dist (la web y los PDF de public/) tal cual, sin código de servidor.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "mates-para-noobs",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist"
+  }
+}

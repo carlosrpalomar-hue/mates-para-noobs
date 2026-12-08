@@ -2,7 +2,7 @@
 
 Web de [Mates para Noobs](https://youtube.com/@matesparanoobs): vídeos de matemáticas de ESO y Bachillerato, chuletas, fichas en PDF y un test rápido.
 
-Hecha con React + Vite + Tailwind CSS. Se despliega en Netlify.
+Hecha con React + Vite + Tailwind CSS. Se publica en Cloudflare (Workers con archivos estáticos).
 
 ## Arrancar en tu ordenador
 
@@ -64,5 +64,5 @@ La web enseña solo 6 vídeos destacados (y las últimas fichas). Al buscar, ele
 
 ## Publicación
 
-- Netlify usa `netlify.toml`: comando `npm run build`, carpeta `dist`.
+- Cloudflare usa `wrangler.jsonc`: compila con `npm run build` y publica la carpeta `dist` con `npx wrangler deploy`. Cada subida a `main` se publica sola.
 - `index.html` lleva `noindex, nofollow` mientras la web no esté terminada. **Quítalo el día del lanzamiento** para que Google la indexe.
