@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { X, BookOpen, Youtube, ExternalLink, ChevronDown } from 'lucide-react';
+import ShareClassroom from './ShareClassroom.jsx';
 
 // Modal reproductor con botón de descarga de PDF condicional
 export default function VideoModal({ video, onClose }) {
@@ -90,6 +91,9 @@ export default function VideoModal({ video, onClose }) {
               <span>Ver en YouTube</span>
               <ExternalLink className="w-3.5 h-3.5" />
             </a>
+            {/* Se comparte la web con el vídeo abierto: Classroom no adjunta los enlaces de YouTube
+                que llegan por el botón de compartir, pero sí los enlaces normales. */}
+            <ShareClassroom url={`/?video=${video.id}`} title={video.title} />
           </div>
         </div>
 
