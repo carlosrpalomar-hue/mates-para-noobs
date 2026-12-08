@@ -3,6 +3,7 @@ import { BookOpen, Search, ChevronDown, Download, Play } from 'lucide-react';
 import { WORKSHEETS } from '../data/videos.js';
 import { matchesQuery, matchesCourse } from '../utils/search.js';
 import FilterBar, { ChipRow } from './FilterBar.jsx';
+import ShareClassroom from './ShareClassroom.jsx';
 
 // Nº de fichas por tema (para los chips). Los temas sin fichas no aparecen.
 const WORKSHEET_COUNTS = WORKSHEETS.reduce((acc, w) => {
@@ -65,6 +66,7 @@ function WorksheetRow({ ws, onSelectVideo }) {
           <Download className="w-3.5 h-3.5" />
           <span>PDF</span>
         </a>
+        <ShareClassroom url={ws.pdfUrl} title={ws.title} compact />
       </div>
     </li>
   );
