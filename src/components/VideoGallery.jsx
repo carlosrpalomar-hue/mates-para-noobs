@@ -131,7 +131,7 @@ export default function VideoGallery({ onSelectVideo }) {
             <div className="flex items-center justify-between mb-5 gap-4">
               <p className="text-slate-400 text-xs sm:text-sm font-semibold">
                 {results.length} {results.length === 1 ? 'vídeo' : 'vídeos'}
-                {isFiltering ? ' encontrados' : ''}
+                {isFiltering ? (results.length === 1 ? ' encontrado' : ' encontrados') : ''}
               </p>
               <button
                 type="button"

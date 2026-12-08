@@ -184,7 +184,7 @@ export default function WorksheetSearch({ onSelectVideo }) {
             <div className="flex items-center justify-between mb-4 gap-4">
               <p className="text-slate-400 text-xs sm:text-sm font-semibold">
                 {results.length} {results.length === 1 ? 'ficha' : 'fichas'}
-                {isFiltering ? ' encontradas' : ''}
+                {isFiltering ? (results.length === 1 ? ' encontrada' : ' encontradas') : ''}
               </p>
               <button
                 type="button"
