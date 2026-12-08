@@ -120,7 +120,7 @@ export default function FormulaCheatSheet() {
                 </span>
                 <div className="flex items-center gap-3 mt-2">
                   <img 
-                    src="https://i.postimg.cc/rFRP3pd8/Logo-circular.jpg" 
+                    src="/logo.jpg" 
                     alt="Logo" 
                     className="w-7 h-7 rounded-full border border-indigo-400/50 object-cover shrink-0"
                   />

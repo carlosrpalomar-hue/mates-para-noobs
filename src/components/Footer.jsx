@@ -9,7 +9,7 @@ export default function Footer() {
         
         <div className="flex items-center gap-3">
           <img 
-            src="https://i.postimg.cc/rFRP3pd8/Logo-circular.jpg" 
+            src="/logo.jpg" 
             alt="Logo Mates para Noobs" 
             className="w-8 h-8 rounded-full border border-indigo-400/50 object-cover"
           />

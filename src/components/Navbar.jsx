@@ -19,7 +19,7 @@ export default function Navbar() {
         
         <a href="#" className="flex items-center gap-3 group">
           <img 
-            src="https://i.postimg.cc/rFRP3pd8/Logo-circular.jpg" 
+            src="/logo.jpg" 
             alt="Logo Mates para Noobs" 
             className="w-11 h-11 rounded-full border-2 border-indigo-400/70 shadow-lg shadow-indigo-500/20 group-hover:scale-105 transition-transform shrink-0 object-cover"
           />
