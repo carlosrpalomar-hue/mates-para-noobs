@@ -11,7 +11,11 @@ const SITE = 'https://www.matesparanoobs.com';
 export default function ShareClassroom({ url, title, compact = false }) {
   const full = url.startsWith('/') ? SITE + url : url;
   // Formato documentado por Google: solo el parámetro url (Classroom saca el título de la propia página).
-  const href = `https://classroom.google.com/share?url=${encodeURIComponent(full)}`;
+  const compartir = `https://classroom.google.com/share?url=${encodeURIComponent(full)}`;
+  // Se pasa antes por el selector de cuentas de Google: si no, Classroom usa siempre la cuenta
+  // principal del navegador (a menudo la personal, sin clases) y al cambiar de cuenta se pierde
+  // lo que se iba a compartir. Así el profe elige la cuenta del centro con un clic.
+  const href = `https://accounts.google.com/AccountChooser?continue=${encodeURIComponent(compartir)}`;
 
   const base = 'inline-flex items-center justify-center font-bold text-slate-100 bg-slate-800 hover:bg-slate-700 border border-slate-700 transition-colors';
   const size = compact
