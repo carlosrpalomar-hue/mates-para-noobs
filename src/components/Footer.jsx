@@ -18,14 +18,17 @@ export default function Footer() {
           </span>
         </div>
 
-        <p className="text-slate-500 text-xs sm:text-sm font-medium text-center md:text-left">
-          Explicaciones de Matemáticas para la ESO y Bachillerato. Fichas con licencia{' '}
-          <a href="/aviso-legal" className="underline hover:text-slate-300">CC BY-NC-SA</a>.
-          {' · '}
-          <a href="/aviso-legal" className="underline hover:text-slate-300">Aviso legal</a>
-          {' · '}
-          <a href="/privacidad" className="underline hover:text-slate-300">Privacidad</a>
-        </p>
+        <div className="text-slate-500 text-xs sm:text-sm font-medium text-center md:text-left space-y-1">
+          <p>Explicaciones de Matemáticas para la ESO y Bachillerato.</p>
+          <p>
+            Fichas con licencia{' '}
+            <a href="/aviso-legal" className="underline hover:text-slate-300">CC BY-NC-SA</a>
+            {' · '}
+            <a href="/aviso-legal" className="underline hover:text-slate-300">Aviso legal</a>
+            {' · '}
+            <a href="/privacidad" className="underline hover:text-slate-300">Privacidad</a>
+          </p>
+        </div>
 
         <div className="flex items-center gap-5">
           <a 
