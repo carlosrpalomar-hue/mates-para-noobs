@@ -4,12 +4,12 @@
 //   POST /api/pedir     → guarda una petición de "Pide tu ficha" y te avisa por correo
 //   POST /api/baja      → da de baja de los avisos a quien trae su código
 //   POST /api/borrar    → borra todos los datos de quien trae su código
-//   /privacidad, /baja  → páginas de la web (se sirve index.html y React pinta la página)
+//   /privacidad, /baja, /aviso-legal → páginas de la web (se sirve index.html y React pinta la página)
 // Todo lo demás → 404.
 
 import { EmailMessage } from 'cloudflare:email';
 
-const PAGINAS = new Set(['/privacidad', '/baja']);
+const PAGINAS = new Set(['/privacidad', '/baja', '/aviso-legal']);
 const PERFILES = new Set(['', 'Alumno/a', 'Profesor/a', 'Familia']);
 const CURSOS = new Set(['1º ESO', '2º ESO', '3º ESO', '4º ESO', '1º Bachillerato', '2º Bachillerato']);
 const TEMAS = {
