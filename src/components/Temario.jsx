@@ -79,9 +79,9 @@ function Tema({ tema, onSelectVideo, conCurso, abierto }) {
   const resto = tema.fichas.length - visibles.length;
   return (
     <article className="bg-slate-950 border border-slate-800 rounded-2xl px-4 pt-4 pb-2">
-      <h3 className="flex items-baseline justify-between gap-3 text-white font-bold text-base">
+      <h3 className="flex items-baseline justify-between gap-3 pb-2 border-b border-cyan-500/30 text-cyan-300 font-black text-sm uppercase tracking-wider">
         <span>{tema.label}</span>
-        <span className="text-xs font-mono text-slate-500 shrink-0">
+        <span className="text-xs font-mono font-normal normal-case tracking-normal text-slate-500 shrink-0">
           {tema.fichas.length} {tema.fichas.length === 1 ? 'ficha' : 'fichas'}
         </span>
       </h3>
@@ -124,10 +124,10 @@ export default function Temario({ onSelectVideo }) {
   const total = temas.reduce((n, t) => n + t.fichas.length, 0);
 
   return (
-    <section id="temario" className="py-20 scroll-mt-16">
+    <section id="temario" className="pt-8 pb-20 scroll-mt-16">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-6">
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 bg-cyan-500/10 text-cyan-300 rounded-lg text-xs font-bold border border-cyan-500/20 mb-3">
               <Map className="w-4 h-4" />
@@ -165,8 +165,8 @@ export default function Temario({ onSelectVideo }) {
           </div>
         </div>
 
-        {/* Cursos: 3 por fila en el móvil, 6 en una fila en pantallas grandes */}
-        <div className="grid grid-cols-3 lg:grid-cols-6 gap-2 mb-8" role="group" aria-label="Elige tu curso">
+        {/* Cursos: pastillas pequeñas en una fila (en el móvil pasan a dos filas) */}
+        <div className="flex flex-wrap gap-2 mb-6" role="group" aria-label="Elige tu curso">
           {COURSES.map((c) => {
             const activo = !buscando && curso === c;
             return (
@@ -175,16 +175,14 @@ export default function Temario({ onSelectVideo }) {
                 type="button"
                 onClick={() => elegir(c)}
                 aria-pressed={activo}
-                className={`rounded-xl px-2 py-3 text-center transition-all border ${
+                className={`inline-flex items-baseline gap-1.5 rounded-full px-4 py-2 text-sm font-bold transition-all border ${
                   activo
                     ? 'bg-indigo-600 border-indigo-500 text-white shadow-lg shadow-indigo-600/20'
                     : 'bg-slate-900 border-slate-800 text-slate-300 hover:border-indigo-500/60 hover:text-white'
                 }`}
               >
-                <span className="block font-black text-base sm:text-lg leading-tight">{CORTO[c]}</span>
-                <span className={`block text-[11px] mt-0.5 ${activo ? 'text-indigo-200' : 'text-slate-500'}`}>
-                  {CUENTA[c]} fichas
-                </span>
+                {CORTO[c]}
+                <span className={`font-mono text-[11px] ${activo ? 'text-indigo-200' : 'text-slate-500'}`}>{CUENTA[c]}</span>
               </button>
             );
           })}
