@@ -1,0 +1,22 @@
+# Cabeceras de seguridad para los archivos de la web (Cloudflare las lee de aquí).
+# Las MISMAS cabeceras están repetidas en worker/index.js (CABECERAS) para las páginas
+# que sirve el servidor (/privacidad, /baja, /aviso-legal y /api). Si cambias una, cambia la otra.
+#
+# Content-Security-Policy = lista blanca de lo que la web puede cargar:
+#   - scripts: la propia web + antispam de Cloudflare (Turnstile)
+#   - imágenes: la propia web + miniaturas de YouTube
+#   - marcos: vídeos de YouTube (sin cookies) + antispam de Cloudflare
+# Si añades un servicio nuevo (p. ej. estadísticas), súmalo aquí o no funcionará.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://img.youtube.com https://i.ytimg.com; font-src 'self' data:; connect-src 'self' https://challenges.cloudflare.com; frame-src https://www.youtube-nocookie.com https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+
+# Las fichas PDF no llevan la lista blanca ni el bloqueo de marcos: así los visores de PDF
+# de los navegadores y las aulas virtuales (Classroom, Moodle…) pueden mostrarlas sin problemas.
+/*.pdf
+  ! Content-Security-Policy
+  ! X-Frame-Options

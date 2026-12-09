@@ -22,8 +22,37 @@ const MAX_TEXTO = 500;
 const REMITENTE = 'avisos@matesparanoobs.com';
 const DESTINO = 'matesparanoobs@gmail.com';
 
+// Cabeceras de seguridad: las MISMAS que public/_headers (que solo cubre los archivos).
+// Si cambias una, cambia la otra. Lista blanca (CSP): ver comentario en public/_headers.
+const CABECERAS = {
+  'Content-Security-Policy': "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://img.youtube.com https://i.ytimg.com; font-src 'self' data:; connect-src 'self' https://challenges.cloudflare.com; frame-src https://www.youtube-nocookie.com https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'",
+  'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'DENY',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=(), usb=()',
+};
+
+function conCabeceras(res) {
+  const r = new Response(res.body, res); // copia editable de la respuesta
+  for (const [k, v] of Object.entries(CABECERAS)) r.headers.set(k, v);
+  return r;
+}
+
 export default {
   async fetch(request, env) {
+    return conCabeceras(await atender(request, env));
+  },
+
+  // Tarea diaria (ver "triggers" en wrangler.jsonc): borra el correo de las peticiones
+  // con más de un año, como promete la política de privacidad. La petición se queda,
+  // pero sin correo. La lista de avisos para profesores no se toca.
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(limpiarCorreosAntiguos(env.DB));
+  },
+};
+
+async function atender(request, env) {
     const url = new URL(request.url);
     try {
       if (url.pathname.startsWith('/api/')) {
@@ -43,15 +72,7 @@ export default {
       console.error(err);
       return json({ ok: false, error: 'Error del servidor' }, 500);
     }
-  },
-
-  // Tarea diaria (ver "triggers" en wrangler.jsonc): borra el correo de las peticiones
-  // con más de un año, como promete la política de privacidad. La petición se queda,
-  // pero sin correo. La lista de avisos para profesores no se toca.
-  async scheduled(event, env, ctx) {
-    ctx.waitUntil(limpiarCorreosAntiguos(env.DB));
-  },
-};
+}
 
 async function limpiarCorreosAntiguos(db) {
   await prepararTablas(db);
