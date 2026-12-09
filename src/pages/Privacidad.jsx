@@ -50,7 +50,7 @@ export default function Privacidad() {
       </Apartado>
 
       <Apartado titulo="Cuánto tiempo los guardamos">
-        <p>El correo de una petición se borra cuando te avisamos de que tu ficha está lista, y como máximo al cabo de un año.</p>
+        <p>El correo de una petición se borra cuando te avisamos de que tu ficha está lista y, en cualquier caso, se borra automáticamente al cumplir un año.</p>
         <p>Los correos de la lista de avisos para profesores se guardan mientras sigas apuntado/a. Si te das de baja, solo guardamos la constancia de que no quieres recibir más correos, para no volver a escribirte por error.</p>
         <p>El texto de las peticiones, sin correo, puede guardarse para saber qué temas se piden más.</p>
       </Apartado>
@@ -58,8 +58,9 @@ export default function Privacidad() {
       <Apartado titulo="Quién más trata tus datos">
         <p>No cedemos tus datos a nadie. Para que la web funcione usamos estos servicios, que solo los tratan por encargo nuestro:</p>
         <ul className="list-disc pl-5 space-y-1">
-          <li><strong className="text-white">Cloudflare</strong>: aloja la web y la base de datos, comprueba que el formulario no lo envía un robot (Turnstile) y nos reenvía los avisos por correo.</li>
+          <li><strong className="text-white">Cloudflare</strong>: aloja la web y la base de datos y nos reenvía los avisos por correo. Además, al rellenar «Pide tu ficha», su comprobación antispam (Turnstile) analiza datos técnicos de tu conexión, como la dirección IP y el navegador, solo para distinguir personas de robots.</li>
           <li><strong className="text-white">Google (Gmail)</strong>: el buzón donde recibimos los avisos de las peticiones y desde el que respondemos.</li>
+          <li><strong className="text-white">Google (YouTube)</strong>: las miniaturas y los vídeos se cargan desde los servidores de YouTube, que por eso reciben datos técnicos de tu conexión, como la dirección IP.</li>
         </ul>
         <p>Algunos de estos servicios pueden tratar datos fuera de la Unión Europea, con las garantías que exige la ley (como el Marco de Privacidad de Datos UE-EE. UU. o cláusulas contractuales tipo).</p>
       </Apartado>

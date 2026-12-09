@@ -28,6 +28,8 @@
       "destination_address": "matesparanoobs@gmail.com"
     }
   ],
+  // Tarea diaria a las 4:00 (hora UTC): borra los correos de peticiones con más de un año.
+  "triggers": { "crons": ["0 4 * * *"] },
   "observability": { "enabled": true }
   // La clave secreta del antispam (TURNSTILE_SECRET) NO va aquí: se pone en el panel de
   // Cloudflare → Workers & Pages → mates-para-noobs → Settings → Variables and Secrets.

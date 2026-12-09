@@ -44,7 +44,23 @@ export default {
       return json({ ok: false, error: 'Error del servidor' }, 500);
     }
   },
+
+  // Tarea diaria (ver "triggers" en wrangler.jsonc): borra el correo de las peticiones
+  // con más de un año, como promete la política de privacidad. La petición se queda,
+  // pero sin correo. La lista de avisos para profesores no se toca.
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(limpiarCorreosAntiguos(env.DB));
+  },
 };
+
+async function limpiarCorreosAntiguos(db) {
+  await prepararTablas(db);
+  const haceUnAno = new Date(Date.now() - 365 * 24 * 60 * 60 * 1000).toISOString();
+  const r = await db.prepare(
+    'UPDATE peticiones SET email = NULL, codigo = NULL WHERE email IS NOT NULL AND fecha < ?'
+  ).bind(haceUnAno).run();
+  console.log(`Limpieza: ${r.meta.changes} correos de peticiones antiguas borrados`);
+}
 
 // ── Tablas (se crean solas la primera vez) ────────────────────────────────────
 let tablasListas = false;
