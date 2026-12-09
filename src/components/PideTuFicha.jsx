@@ -6,6 +6,7 @@ import { TURNSTILE_SITEKEY } from '../config.js';
 
 const PERFILES = ['Alumno/a', 'Profesor/a', 'Familia'];
 const MAX = 500;
+const MIN_TEXTO = 10;
 const TURNSTILE_JS = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
 
 // Carga el script del antispam de Cloudflare una sola vez, y solo cuando hace falta.
@@ -49,10 +50,18 @@ export default function PideTuFicha() {
   const conEmail = email.trim() !== '';
   const quiereNovedades = esProfe && novedades;
   const conAntispam = Boolean(TURNSTILE_SITEKEY);
-  const valido = curso && tema && texto.trim().length >= 10
-    && (!conEmail || permiso)
-    && (!quiereNovedades || conEmail)
-    && (!conAntispam || token);
+  // Lo que falta para poder enviar. El botón está siempre activo: al pulsarlo, si falta algo,
+  // se muestra esta lista (y se va actualizando sola mientras se completa).
+  const faltan = [
+    !curso && 'Elige el curso.',
+    !tema && 'Elige el tema.',
+    texto.trim().length < MIN_TEXTO && `Cuéntame un poco más qué necesitas (al menos ${MIN_TEXTO} letras).`,
+    conEmail && !permiso && 'Marca la casilla de permiso para que pueda usar tu correo.',
+    quiereNovedades && !conEmail && 'Escribe tu correo para recibir los avisos de material nuevo.',
+    conAntispam && !token && 'Espera a que el recuadro de Cloudflare dé el visto bueno (o púlsalo si te lo pide).',
+  ].filter(Boolean);
+  const valido = faltan.length === 0;
+  const [intentado, setIntentado] = useState(false);
 
   // El antispam no se carga al entrar en la web, sino cuando alguien empieza a rellenar el formulario.
   useEffect(() => {
@@ -81,7 +90,8 @@ export default function PideTuFicha() {
 
   const enviar = async (e) => {
     e.preventDefault();
-    if (!valido || enviando) return;
+    if (enviando) return;
+    if (!valido) { setIntentado(true); return; }
     setEnviando(true);
     setError('');
     try {
@@ -112,6 +122,7 @@ export default function PideTuFicha() {
   const otraPeticion = () => {
     setPerfil(''); setCurso(''); setTema(''); setTexto(''); setEmail(''); setPermiso(false); setNovedades(false);
     setError('');
+    setIntentado(false);
     setEnviado(false);
   };
 
@@ -237,7 +248,14 @@ export default function PideTuFicha() {
                     className={`${campo} resize-y`}
                     required
                   />
-                  <div className="text-right text-[11px] text-slate-500 mt-1">{texto.length}/{MAX}</div>
+                  <div className="flex justify-between gap-3 text-[11px] text-slate-500 mt-1">
+                    <span>
+                      {texto.trim().length < MIN_TEXTO
+                        ? `Cuéntame qué necesitas, al menos ${MIN_TEXTO} letras.`
+                        : '¡Perfecto!'}
+                    </span>
+                    <span>{texto.length}/{MAX}</span>
+                  </div>
                 </div>
 
                 <div>
@@ -308,9 +326,18 @@ export default function PideTuFicha() {
                   </p>
                 )}
 
+                {intentado && faltan.length > 0 && (
+                  <div role="alert" className="text-sm text-amber-200 bg-amber-500/10 border border-amber-500/40 rounded-xl px-4 py-3">
+                    <p className="font-bold mb-1">Antes de enviar, falta:</p>
+                    <ul className="list-disc pl-5 space-y-0.5">
+                      {faltan.map((f) => <li key={f}>{f}</li>)}
+                    </ul>
+                  </div>
+                )}
+
                 <button
                   type="submit"
-                  disabled={!valido || enviando}
+                  disabled={enviando}
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-500 disabled:bg-slate-800 disabled:text-slate-500 disabled:cursor-not-allowed transition-colors"
                 >
                   {enviando ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
