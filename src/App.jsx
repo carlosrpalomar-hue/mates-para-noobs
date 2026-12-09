@@ -5,6 +5,7 @@ import VideoGallery from './components/VideoGallery.jsx';
 import VideoModal from './components/VideoModal.jsx';
 import PideTuFicha from './components/PideTuFicha.jsx';
 import WorksheetSearch from './components/WorksheetSearch.jsx';
+import Temario from './components/Temario.jsx';
 import AboutProfe from './components/AboutProfe.jsx';
 import Footer from './components/Footer.jsx';
 import { VIDEO_DATABASE } from './data/videos.js';
@@ -32,6 +33,7 @@ export default function App() {
       <Navbar />
       <main>
         <Hero />
+        <Temario onSelectVideo={setSelectedVideo} />
         <VideoGallery onSelectVideo={setSelectedVideo} />
         <WorksheetSearch onSelectVideo={setSelectedVideo} />
         <PideTuFicha />
