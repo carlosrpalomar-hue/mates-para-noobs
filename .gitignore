@@ -1,13 +1,17 @@
 # Dependencias (se regeneran con `npm install`)
 node_modules/
 
-# Resultado de `npm run build` (Netlify lo genera solo)
+# Resultado de `npm run build` (Cloudflare lo genera solo)
 dist/
 
 # Claves y configuración privada: NUNCA subir a GitHub
 .env
 .env.*
 .netlify/
+.dev.vars
+
+# Simulador local de Cloudflare (base de datos y correos de prueba)
+.wrangler/
 
 # Archivos del sistema y del editor
 .DS_Store

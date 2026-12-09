@@ -8,8 +8,7 @@ export default function Navbar() {
   const links = [
     { label: 'Vídeos', href: '#videos' },
     { label: 'Fichas PDF', href: '#fichas' },
-    { label: 'Chuletas', href: '#formulas' },
-    { label: 'Test', href: '#test' },
+    { label: 'Pide tu ficha', href: '#pide' },
     { label: 'El Profe', href: '#profe' },
   ];
 

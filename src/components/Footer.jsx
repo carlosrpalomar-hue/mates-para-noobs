@@ -20,6 +20,8 @@ export default function Footer() {
 
         <p className="text-slate-500 text-xs sm:text-sm font-medium text-center md:text-left">
           Explicaciones de Matemáticas para la ESO y Bachillerato. Todos los derechos reservados.
+          {' · '}
+          <a href="/privacidad" className="underline hover:text-slate-300">Privacidad</a>
         </p>
 
         <div className="flex items-center gap-5">
