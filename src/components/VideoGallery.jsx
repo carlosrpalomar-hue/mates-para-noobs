@@ -15,7 +15,7 @@ const HOME_SIZE = 6;   // vídeos que se ven al entrar (populares / recientes)
 const PAGE_SIZE = 12;  // vídeos que se añaden cada vez que se pulsa "Mostrar más"
 
 // Vista inicial: solo destacados. Al buscar, filtrar o pulsar "Ver todos", lista paginada.
-export default function VideoGallery({ onSelectVideo }) {
+export default function VideoGallery({ onSelectVideo, filtro }) {
   const [tab, setTab] = useState('recent');
   const [query, setQuery] = useState('');
   const [course, setCourse] = useState('all');
@@ -25,6 +25,14 @@ export default function VideoGallery({ onSelectVideo }) {
 
   const isFiltering = query.trim() !== '' || course !== 'all' || category !== 'all';
   const listMode = isFiltering || showAll;
+
+  // Cuando el Temario manda un filtro, se aplica aquí.
+  useEffect(() => {
+    if (!filtro) return;
+    setQuery(filtro.query);
+    setCourse(filtro.course);
+    setCategory(filtro.category);
+  }, [filtro]);
 
   useEffect(() => {
     setVisible(PAGE_SIZE);

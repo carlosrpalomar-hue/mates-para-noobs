@@ -6,6 +6,7 @@ export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const links = [
+    { label: 'Temario', href: '#temario' },
     { label: 'Vídeos', href: '#videos' },
     { label: 'Fichas PDF', href: '#fichas' },
     { label: 'Pide tu ficha', href: '#pide' },

@@ -5,6 +5,7 @@ import VideoGallery from './components/VideoGallery.jsx';
 import VideoModal from './components/VideoModal.jsx';
 import PideTuFicha from './components/PideTuFicha.jsx';
 import WorksheetSearch from './components/WorksheetSearch.jsx';
+import Temario from './components/Temario.jsx';
 import AboutProfe from './components/AboutProfe.jsx';
 import Footer from './components/Footer.jsx';
 import { VIDEO_DATABASE } from './data/videos.js';
@@ -18,6 +19,14 @@ function videoFromUrl() {
 
 export default function App() {
   const [selectedVideo, setSelectedVideo] = useState(videoFromUrl);
+  // Filtro que manda el Temario a «Vídeos» y «Fichas PDF» (curso, tema y búsqueda).
+  const [filtro, setFiltro] = useState(null);
+
+  const filtrar = (f, destino) => {
+    setFiltro({ ...f, n: Date.now() });
+    // Espera a que se pinte la lista ya filtrada y baja a la sección.
+    setTimeout(() => document.getElementById(destino)?.scrollIntoView({ behavior: 'smooth' }), 50);
+  };
 
   const closeVideo = () => {
     setSelectedVideo(null);
@@ -32,8 +41,9 @@ export default function App() {
       <Navbar />
       <main>
         <Hero />
-        <VideoGallery onSelectVideo={setSelectedVideo} />
-        <WorksheetSearch onSelectVideo={setSelectedVideo} />
+        <Temario onFiltrar={filtrar} />
+        <VideoGallery onSelectVideo={setSelectedVideo} filtro={filtro} />
+        <WorksheetSearch onSelectVideo={setSelectedVideo} filtro={filtro} />
         <PideTuFicha />
         <AboutProfe />
       </main>

@@ -13,7 +13,7 @@ export default function Hero() {
   const videoCount = roundedCount(VIDEO_DATABASE.length);
 
   return (
-    <section className="relative pt-16 pb-20 sm:pt-24 sm:pb-28 overflow-hidden">
+    <section className="relative pt-16 pb-8 sm:pt-24 sm:pb-10 overflow-hidden">
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-indigo-600/15 blur-[160px] rounded-full pointer-events-none"></div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">

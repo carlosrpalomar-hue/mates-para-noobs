@@ -83,7 +83,7 @@ function WorksheetList({ items, onSelectVideo }) {
 }
 
 // Buscador de fichas PDF. Se rellena solo con los vídeos que tienen pdfUrl.
-export default function WorksheetSearch({ onSelectVideo }) {
+export default function WorksheetSearch({ onSelectVideo, filtro }) {
   const [query, setQuery] = useState('');
   const [course, setCourse] = useState('all');
   const [category, setCategory] = useState('all');
@@ -92,6 +92,14 @@ export default function WorksheetSearch({ onSelectVideo }) {
 
   const isFiltering = query.trim() !== '' || course !== 'all' || category !== 'all';
   const listMode = isFiltering || showAll;
+
+  // Cuando el Temario manda un filtro, se aplica aquí.
+  useEffect(() => {
+    if (!filtro) return;
+    setQuery(filtro.query);
+    setCourse(filtro.course);
+    setCategory(filtro.category);
+  }, [filtro]);
 
   useEffect(() => {
     setVisible(PAGE_SIZE);
