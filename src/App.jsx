@@ -3,9 +3,8 @@ import Navbar from './components/Navbar.jsx';
 import Hero from './components/Hero.jsx';
 import VideoGallery from './components/VideoGallery.jsx';
 import VideoModal from './components/VideoModal.jsx';
-import FormulaCheatSheet from './components/FormulaCheatSheet.jsx';
+import PideTuFicha from './components/PideTuFicha.jsx';
 import WorksheetSearch from './components/WorksheetSearch.jsx';
-import ExamChallenge from './components/ExamChallenge.jsx';
 import AboutProfe from './components/AboutProfe.jsx';
 import Footer from './components/Footer.jsx';
 import { VIDEO_DATABASE } from './data/videos.js';
@@ -35,8 +34,7 @@ export default function App() {
         <Hero />
         <VideoGallery onSelectVideo={setSelectedVideo} />
         <WorksheetSearch onSelectVideo={setSelectedVideo} />
-        <FormulaCheatSheet />
-        <ExamChallenge />
+        <PideTuFicha />
         <AboutProfe />
       </main>
       <Footer />
