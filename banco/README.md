@@ -21,6 +21,9 @@ No forma parte de la web todavía: la página `/generador` usará lo que salga d
 
   Si en un paso se hacen dos cosas a la vez, cada una va en su color.
 - `recetas/aritmetica_05.py` y `ficha_aritmetica_05.py`: la ficha «Operaciones combinadas con números enteros». Cada tipo de ejercicio es un esquema de la ficha que se rellena con números al azar.
+- `recetas/aritmetica_07.py` y `ficha_aritmetica_07.py`: la ficha «Múltiplos y divisores» (1.ª de divisibilidad).
+  - No usa motor de operaciones (`MOTOR = None`): la propia receta calcula y escribe cada ejercicio con `solucion()`.
+  - Las divisiones se dibujan como en el cuaderno con la macro `\galera`, que el script añade al preámbulo.
 - `recetas/aritmetica_06.py` y `ficha_aritmetica_06.py`: la ficha «Problemas con números enteros».
   - Los 18 problemas aprobados están en la receta y la ficha los lee de ahí.
   - Cada tipo es una plantilla de enunciado que se rellena con datos al azar y calcula su respuesta.

@@ -17,8 +17,10 @@ sys.stdout.reconfigure(encoding="utf-8")
 nombre = sys.argv[1]
 POR_TIPO = int(sys.argv[2]) if len(sys.argv) > 2 else 150
 R = importlib.import_module(f"recetas.{nombre}")
-M = importlib.import_module(getattr(R, "MOTOR", "motor_enteros"))   # cada ficha dice qué motor usa
-a_latex, enunciado_latex, leer, nota_latex, resolver = M.a_latex, M.enunciado_latex, M.leer, M.nota_latex, M.resolver
+MOTOR = getattr(R, "MOTOR", "motor_enteros")   # cada ficha dice qué motor usa (None: la receta se resuelve sola)
+if MOTOR:
+    M = importlib.import_module(MOTOR)
+    a_latex, enunciado_latex, leer, nota_latex, resolver = M.a_latex, M.enunciado_latex, M.leer, M.nota_latex, M.resolver
 
 
 def colores(lineas):
@@ -50,6 +52,8 @@ def ejercicio(receta, item):
 
 
 clave = lambda item: item["enunciado"] if isinstance(item, dict) else item
+if hasattr(R, "ejercicio"):      # fichas sin motor de operaciones (divisibilidad...): la receta resuelve y comprueba
+    ejercicio = R.ejercicio
 
 
 rng = random.Random(2026)
