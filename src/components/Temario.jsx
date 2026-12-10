@@ -16,8 +16,6 @@ const CORTO = {
   '1º Bachillerato': '1º Bach', '2º Bachillerato': '2º Bach',
 };
 const CLAVE = 'mpn-curso';  // el navegador recuerda el último curso elegido
-const POCAS = 8;            // por debajo de estas fichas, se invita a pedir más
-
 function cursoGuardado() {
   try {
     const c = localStorage.getItem(CLAVE);
@@ -42,7 +40,7 @@ const plural = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`;
 export default function Temario({ onFiltrar }) {
   const [curso, setCurso] = useState(cursoGuardado);
   const [busca, setBusca] = useState('');
-  const { temas, fichas } = MAPA[curso];
+  const { temas } = MAPA[curso];
 
   const elegir = (c) => {
     setCurso(c);
@@ -148,12 +146,10 @@ export default function Temario({ onFiltrar }) {
           })}
         </div>
 
-        {fichas < POCAS && (
-          <p className="text-slate-400 text-sm mt-5">
-            Estoy preparando más material de {curso}. ¿Te falta algún tema?{' '}
-            <a href="#pide" className="font-bold text-indigo-400 hover:text-indigo-300">Pídemelo aquí</a>.
-          </p>
-        )}
+        <p className="text-slate-400 text-sm mt-5">
+          Estoy preparando más material de {curso}. ¿Te falta alguna ficha o vídeo?{' '}
+          <a href="#pide" className="font-bold text-indigo-400 hover:text-indigo-300">Pídemelo aquí</a>.
+        </p>
 
       </div>
     </section>
