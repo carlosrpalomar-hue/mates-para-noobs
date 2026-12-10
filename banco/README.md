@@ -21,6 +21,9 @@ No forma parte de la web todavía: la página `/generador` usará lo que salga d
 
   Si en un paso se hacen dos cosas a la vez, cada una va en su color.
 - `recetas/aritmetica_05.py` y `ficha_aritmetica_05.py`: la ficha «Operaciones combinadas con números enteros». Cada tipo de ejercicio es un esquema de la ficha que se rellena con números al azar.
+- `recetas/aritmetica_13.py` y `ficha_aritmetica_13.py`: la ficha «Potencias de base natural» (1.ª de potencias).
+  - Se multiplica de izquierda a derecha, una línea por paso, con el resultado nuevo de cada paso en su color. Las notas van siempre al lado.
+  - La ficha lleva «=» y puntos para responder en ella; el banco no, porque eso es cosa de cómo se imprime.
 - `recetas/aritmetica_12.py` y `ficha_aritmetica_12.py`: la ficha «Problemas de mcm y mcd» (6.ª y última de divisibilidad).
   - Los 18 problemas aprobados viven en la receta. Cada uno lleva tipo (mcm o mcd), números, frase de planteamiento, paso extra opcional y respuesta.
   - Se resuelven con las funciones de aritmetica_10 y aritmetica_11, sin columnas de división (ya se practican en esas fichas).
