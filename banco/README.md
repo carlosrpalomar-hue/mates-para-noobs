@@ -21,6 +21,10 @@ No forma parte de la web todavía: la página `/generador` usará lo que salga d
 
   Si en un paso se hacen dos cosas a la vez, cada una va en su color.
 - `recetas/aritmetica_05.py` y `ficha_aritmetica_05.py`: la ficha «Operaciones combinadas con números enteros». Cada tipo de ejercicio es un esquema de la ficha que se rellena con números al azar.
+- `recetas/aritmetica_06.py` y `ficha_aritmetica_06.py`: la ficha «Problemas con números enteros».
+  - Los 18 problemas aprobados están en la receta y la ficha los lee de ahí.
+  - Cada tipo es una plantilla de enunciado que se rellena con datos al azar y calcula su respuesta.
+  - El motor resuelve la operación y se comprueba que da lo mismo que la respuesta.
 - `recetas/aritmetica_03.py`: los 12 tipos de ejercicio de la ficha «Sumas y restas de números enteros» (1º ESO). Cada tipo tiene su regla para inventar números, y la ficha aprobada está en `FICHA_APROBADA`.
 - `generar_banco.py`: crea `salida/<ficha>.json` con 150 variantes de cada tipo. La salida se puede volver a generar, así que no se guarda en git.
 - `ficha_aritmetica_03.py`: escribe el `.tex` de la ficha desde el banco. Sin semilla da la ficha aprobada; con semilla da una ficha nueva con el mismo esquema.

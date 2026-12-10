@@ -26,24 +26,30 @@ def colores(lineas):
     return M.pasos_con_color(lineas) if hasattr(M, "pasos_con_color") else list(range(len(lineas)))
 
 
-def ejercicio(receta, texto):
-    """Resuelve y comprueba un enunciado; None si no vale para esta receta."""
-    if R.forma(texto) not in receta["forma"]:
+def ejercicio(receta, item):
+    """Resuelve y comprueba un ejercicio; None si no vale para esta receta.
+    item: la operación (texto) o, en las fichas de problemas, un dict con enunciado, expr, plantea y respuesta."""
+    problema = item if isinstance(item, dict) else None
+    texto = problema["expr"] if problema else item
+    if "forma" in receta and R.forma(texto) not in receta["forma"]:
         return None
     try:
         extra = {"agrupar": receta["agrupar"]} if receta.get("agrupar") else {}
         lineas, res = resolver(leer(texto), **extra)
     except AssertionError:          # algún paso daría 0, una división no exacta u otra cosa no permitida
         return None
-    if not R.valido(receta, texto, lineas, res):
+    if not R.valido(receta, problema or texto, lineas, res):
         return None
     cs = colores(lineas)
-    return {
-        "enunciado": enunciado_latex(texto),
-        "resultado": res,
-        "pasos": [{"tex": a_latex(t, cs[k]), "nota": nota_latex(nt, cs[k]) if hasattr(M, "pasos_con_color") else nota_latex(nt)}
-                  for k, (t, nt) in enumerate(lineas)],
-    }
+    pasos = [{"tex": a_latex(t, cs[k]), "nota": nota_latex(nt, cs[k]) if hasattr(M, "pasos_con_color") else nota_latex(nt)}
+             for k, (t, nt) in enumerate(lineas)]
+    if problema:
+        return {"enunciado": problema["enunciado"], "plantea": problema["plantea"], "operacion": enunciado_latex(texto),
+                "resultado": res, "respuesta": problema["respuesta"], "pasos": pasos}
+    return {"enunciado": enunciado_latex(texto), "resultado": res, "pasos": pasos}
+
+
+clave = lambda item: item["enunciado"] if isinstance(item, dict) else item
 
 
 rng = random.Random(2026)
@@ -55,14 +61,14 @@ for receta in R.RECETAS:
         e = ejercicio(receta, texto)
         assert e, f"el ejercicio {i} de la ficha no cumple su receta {receta['id']}: {texto}"
         lista.append({**e, "ficha": True})
-        vistos.add(texto)
+        vistos.add(clave(texto))
     intentos = 0
     while len(lista) < POR_TIPO and intentos < 50000:
         intentos += 1
         texto = receta["crear"](rng)
-        if texto in vistos:
+        if clave(texto) in vistos:
             continue
-        vistos.add(texto)
+        vistos.add(clave(texto))
         e = ejercicio(receta, texto)
         if e:
             lista.append(e)
