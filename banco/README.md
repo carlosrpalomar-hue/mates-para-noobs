@@ -21,6 +21,10 @@ No forma parte de la web todavía: la página `/generador` usará lo que salga d
 
   Si en un paso se hacen dos cosas a la vez, cada una va en su color.
 - `recetas/aritmetica_05.py` y `ficha_aritmetica_05.py`: la ficha «Operaciones combinadas con números enteros». Cada tipo de ejercicio es un esquema de la ficha que se rellena con números al azar.
+- `recetas/aritmetica_12.py` y `ficha_aritmetica_12.py`: la ficha «Problemas de mcm y mcd» (6.ª y última de divisibilidad).
+  - Los 18 problemas aprobados viven en la receta. Cada uno lleva tipo (mcm o mcd), números, frase de planteamiento, paso extra opcional y respuesta.
+  - Se resuelven con las funciones de aritmetica_10 y aritmetica_11, sin columnas de división (ya se practican en esas fichas).
+  - 6 plantillas: coincidir y partes iguales (parejas pequeñas y grandes), mcm de tres con fecha, y mcd de tres con número de trozos.
 - `recetas/aritmetica_11.py` y `ficha_aritmetica_11.py`: la ficha «Máximo común divisor» (5.ª de divisibilidad).
   - Igual que el mcm, pero solo con los primos comunes y su menor exponente. Si no hay primos comunes, mcd = 1.
   - La línea del mcd va entera si cabe; si no, en dos (potencias y cuentas).
