@@ -53,7 +53,8 @@ def M(*partes):
 # ── Texto LaTeX ──
 def tex(n, top=True):
     if isinstance(n, P):
-        s = str(n.b) + (f"^{{{n.e}}}" if n.e != 1 else "")
+        base = f"\\left({n.b}\\right)" if n.b < 0 else str(n.b)   # base negativa siempre entre paréntesis (ficha 16)
+        s = base + (f"^{{{n.e}}}" if n.e != 1 else "")
         return f"{{\\color{{{n.c}}}{s}}}" if n.c else s
     if isinstance(n, S):
         out = ""

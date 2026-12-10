@@ -21,6 +21,9 @@ No forma parte de la web todavía: la página `/generador` usará lo que salga d
 
   Si en un paso se hacen dos cosas a la vez, cada una va en su color.
 - `recetas/aritmetica_05.py` y `ficha_aritmetica_05.py`: la ficha «Operaciones combinadas con números enteros». Cada tipo de ejercicio es un esquema de la ficha que se rellena con números al azar.
+- `recetas/aritmetica_16.py` y `ficha_aritmetica_16.py`: la ficha «Potencias de base negativa y propiedades» (4.ª y última de potencias de 1º).
+  - Usa el motor de aritmetica_14, que ahora escribe las bases negativas entre paréntesis (la ficha 14 sale igual).
+  - Tipos: calcula (regla de los signos paso a paso), opuesto (−2⁴: solo se eleva el 2) y prop (cadenas con corchetes y el valor final con su signo).
 - `recetas/aritmetica_15.py` y `ficha_aritmetica_15.py`: la ficha «Raíz cuadrada» (3.ª de potencias).
   - Raíz exacta de memoria («porque 7² = 49») o por tanteo: decenas, pista de la última cifra y número exacto.
   - Raíz entera: tanteo (decenas y el que acaba en 5), r² < n < (r+1)², resto y comprobación.
