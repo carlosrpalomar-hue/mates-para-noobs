@@ -21,6 +21,10 @@ No forma parte de la web todavía: la página `/generador` usará lo que salga d
 
   Si en un paso se hacen dos cosas a la vez, cada una va en su color.
 - `recetas/aritmetica_05.py` y `ficha_aritmetica_05.py`: la ficha «Operaciones combinadas con números enteros». Cada tipo de ejercicio es un esquema de la ficha que se rellena con números al azar.
+- `recetas/aritmetica_22.py` y `ficha_aritmetica_22.py`: la ficha «Problemas de porcentajes» (1º ESO).
+  - Los tres casos de la ficha 21 con enunciado: falta el resultado, falta la cantidad, falta el porcentaje.
+  - `PLANTILLAS` con un paso extra: `resta`/`suma` (lo que pagas, el IVA, lo que falta, la parte que se pregunta).
+  - El vistazo dibuja barras de porcentaje con cajas de color (sin TikZ, que el verificador no deja).
 - `recetas/aritmetica_21.py` y `ficha_aritmetica_21.py`: la ficha «Calcular porcentajes» (1º ESO).
   - Nivel 1: el % de una cantidad (p · N / 100). Nivel 2: p % de .... = v, falta la cantidad (v · 100 / p).
   - Nivel 3: ....% de N = v, falta el porcentaje (v · 100 / N).
