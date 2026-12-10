@@ -1,10 +1,16 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { MessageSquarePlus, Send, CheckCircle2, ChevronDown, ClipboardList, PenTool, Bell, Loader2 } from 'lucide-react';
+import { MessageSquarePlus, Send, CheckCircle2, ChevronDown, ClipboardList, PenTool, Bell, Loader2, FileText, PlayCircle, Layers } from 'lucide-react';
 import { CATEGORIES } from '../data/videos.js';
 import { COURSES } from '../utils/search.js';
 import { TURNSTILE_SITEKEY } from '../config.js';
 
 const PERFILES = ['Alumno/a', 'Profesor/a', 'Familia'];
+// Qué se pide. El valor viaja tal cual al servidor (worker/index.js, TIPOS).
+const TIPOS = [
+  { v: 'Ficha', icon: FileText },
+  { v: 'Vídeo', icon: PlayCircle },
+  { v: 'Las dos', icon: Layers },
+];
 const MAX = 500;
 const MIN_TEXTO = 10;
 const TURNSTILE_JS = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
@@ -26,9 +32,10 @@ function cargarTurnstile() {
   return turnstileCargando;
 }
 
-// "Pide tu ficha": cualquiera puede pedir una ficha de un tema concreto.
+// "Pide tu ficha o vídeo": cualquiera puede pedir una ficha o un vídeo de un tema concreto.
 // Se envía a /api/pedir (worker/index.js), que la guarda en la base de datos y avisa por correo.
 export default function PideTuFicha() {
+  const [tipo, setTipo] = useState('Ficha');
   const [perfil, setPerfil] = useState('');
   const [curso, setCurso] = useState('');
   const [tema, setTema] = useState('');
@@ -99,7 +106,7 @@ export default function PideTuFicha() {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({
-          perfil, curso, tema, texto, email: email.trim(), permiso, novedades: quiereNovedades,
+          tipo, perfil, curso, tema, texto, email: email.trim(), permiso, novedades: quiereNovedades,
           turnstile: token, web: trampaRef.current?.value || '',
         }),
       });
@@ -120,7 +127,7 @@ export default function PideTuFicha() {
   };
 
   const otraPeticion = () => {
-    setPerfil(''); setCurso(''); setTema(''); setTexto(''); setEmail(''); setPermiso(false); setNovedades(false);
+    setTipo('Ficha'); setPerfil(''); setCurso(''); setTema(''); setTexto(''); setEmail(''); setPermiso(false); setNovedades(false);
     setError('');
     setIntentado(false);
     setEnviado(false);
@@ -139,10 +146,10 @@ export default function PideTuFicha() {
             <span>Material a la carta</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-black text-white tracking-tight">
-            ¿No encuentras tu ficha? Pídemela
+            ¿No encuentras tu ficha o tu vídeo? Pídemelo
           </h2>
           <p className="text-slate-400 text-sm sm:text-base mt-2 max-w-2xl mx-auto">
-            Dime qué tema necesitas practicar y para qué curso. Las fichas más pedidas son las primeras que preparo.
+            Dime qué tema necesitas y para qué curso: una ficha para practicar o un vídeo nuevo para el canal. Lo más pedido es lo primero que preparo.
           </p>
         </div>
 
@@ -151,8 +158,8 @@ export default function PideTuFicha() {
           {/* Cómo funciona: una franja corta y destacada */}
           <ol className="grid grid-cols-1 sm:grid-cols-3 gap-2 p-2 rounded-2xl bg-indigo-600/15 border border-indigo-500/40">
             {[
-              { icon: ClipboardList, t: 'Pides la ficha' },
-              { icon: PenTool, t: 'La preparo' },
+              { icon: ClipboardList, t: 'Me pides ficha o vídeo' },
+              { icon: PenTool, t: 'Lo preparo' },
               { icon: Bell, t: 'Te aviso si dejas correo' },
             ].map(({ icon: Icon, t }, i) => (
               <li key={t} className="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-slate-950/40">
@@ -172,7 +179,9 @@ export default function PideTuFicha() {
                 <CheckCircle2 className="w-12 h-12 text-emerald-400 mx-auto mb-3" />
                 <h3 className="text-xl font-black text-white mb-1">¡Petición recibida!</h3>
                 <p className="text-slate-400 text-sm mb-6">
-                  Gracias. {conEmail ? 'Te escribiré cuando la ficha esté lista.' : 'Échale un ojo a la web de vez en cuando.'}
+                  Gracias. {conEmail
+                    ? `Te escribiré cuando ${{ Ficha: 'la ficha esté lista', 'Vídeo': 'el vídeo esté listo', 'Las dos': 'la ficha y el vídeo estén listos' }[tipo]}.`
+                    : 'Échale un ojo a la web y al canal de vez en cuando.'}
                   {quiereNovedades && ' Y te avisaré del material nuevo para profes.'}
                 </p>
                 <button
@@ -180,7 +189,7 @@ export default function PideTuFicha() {
                   onClick={otraPeticion}
                   className="text-sm font-bold text-indigo-400 hover:text-indigo-300"
                 >
-                  Pedir otra ficha
+                  Pedir otra cosa
                 </button>
               </div>
             ) : (
@@ -191,6 +200,28 @@ export default function PideTuFicha() {
                 className="space-y-5"
                 noValidate
               >
+                <fieldset>
+                  <legend className={etiqueta}>¿Qué quieres que prepare?</legend>
+                  <div className="grid grid-cols-3 gap-2">
+                    {TIPOS.map(({ v, icon: Icon }) => (
+                      <button
+                        key={v}
+                        type="button"
+                        aria-pressed={tipo === v}
+                        onClick={() => setTipo(v)}
+                        className={`inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2 sm:px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all ${
+                          tipo === v
+                            ? 'bg-indigo-600 text-white'
+                            : 'bg-slate-950 text-slate-400 hover:text-slate-200 border border-slate-800'
+                        }`}
+                      >
+                        <Icon className="w-4 h-4 shrink-0" />
+                        {v}
+                      </button>
+                    ))}
+                  </div>
+                </fieldset>
+
                 <fieldset>
                   <legend className={etiqueta}>Soy… <span className="font-normal text-slate-500">(opcional)</span></legend>
                   <div className="flex flex-wrap gap-2">
@@ -284,8 +315,8 @@ export default function PideTuFicha() {
                       />
                       <span>
                         {esProfe
-                          ? <>Acepto que se use mi correo para avisarme de esta ficha{quiereNovedades ? ' y de material nuevo para profesores' : ''}.</>
-                          : <>Tengo 14 años o más (o mi madre, padre o tutor me da permiso) y acepto que se use mi correo solo para avisarme de esta ficha.</>}
+                          ? <>Acepto que se use mi correo para avisarme cuando esté listo lo que pido{quiereNovedades ? ' y de material nuevo para profesores' : ''}.</>
+                          : <>Tengo 14 años o más (o mi madre, padre o tutor me da permiso) y acepto que se use mi correo solo para avisarme cuando esté listo lo que pido.</>}
                         {' '}<a href="/privacidad" target="_blank" rel="noreferrer" className="text-indigo-400 underline">Política de privacidad</a>.
                       </span>
                     </label>

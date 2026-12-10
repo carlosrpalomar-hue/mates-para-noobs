@@ -1,7 +1,7 @@
 // Servidor de la web en Cloudflare.
 // Los archivos de dist (la web y los PDF) los sirve Cloudflare directamente; este código
 // solo se ejecuta cuando la dirección pedida NO es un archivo:
-//   POST /api/pedir     → guarda una petición de "Pide tu ficha" y te avisa por correo
+//   POST /api/pedir     → guarda una petición de "Pide tu ficha o vídeo" y te avisa por correo
 //   POST /api/baja      → da de baja de los avisos a quien trae su código
 //   POST /api/borrar    → borra todos los datos de quien trae su código
 //   /privacidad, /baja, /aviso-legal → páginas de la web (se sirve index.html y React pinta la página)
@@ -11,6 +11,7 @@ import { EmailMessage } from 'cloudflare:email';
 
 const PAGINAS = new Set(['/privacidad', '/baja', '/aviso-legal']);
 const PERFILES = new Set(['', 'Alumno/a', 'Profesor/a', 'Familia']);
+const TIPOS = new Set(['Ficha', 'Vídeo', 'Las dos']);
 const CURSOS = new Set(['1º ESO', '2º ESO', '3º ESO', '4º ESO', '1º Bachillerato', '2º Bachillerato']);
 const TEMAS = {
   aritmetica: 'Aritmética y Números', algebra: 'Álgebra', ecuaciones: 'Ecuaciones y Sistemas',
@@ -101,6 +102,8 @@ async function prepararTablas(db) {
       de_baja INTEGER NOT NULL DEFAULT 0,
       fecha_baja TEXT)`),
   ]);
+  // Columna añadida después (ficha, vídeo o las dos). Si ya existe, SQLite da error y no pasa nada.
+  try { await db.prepare('ALTER TABLE peticiones ADD COLUMN tipo TEXT').run(); } catch { /* ya estaba */ }
   tablasListas = true;
 }
 
@@ -113,6 +116,7 @@ async function pedir(request, env) {
   if (d.web) return json({ ok: true });
 
   const perfil = str(d.perfil);
+  const tipo = str(d.tipo) || 'Ficha';
   const curso = str(d.curso);
   const tema = str(d.tema);
   const texto = str(d.texto).trim().slice(0, MAX_TEXTO);
@@ -120,7 +124,7 @@ async function pedir(request, env) {
   const permiso = d.permiso === true;
   const novedades = d.novedades === true && perfil === 'Profesor/a';
 
-  if (!PERFILES.has(perfil) || !CURSOS.has(curso) || !(tema in TEMAS) || texto.length < 10) {
+  if (!PERFILES.has(perfil) || !TIPOS.has(tipo) || !CURSOS.has(curso) || !(tema in TEMAS) || texto.length < 10) {
     return json({ ok: false, error: 'Faltan datos o no son válidos' }, 400);
   }
   if (email && (!correoValido(email) || !permiso)) {
@@ -135,8 +139,8 @@ async function pedir(request, env) {
   const ahora = new Date().toISOString();
   const codigo = email ? nuevoCodigo() : null;
   await env.DB.prepare(
-    'INSERT INTO peticiones (fecha, perfil, curso, tema, texto, email, codigo) VALUES (?, ?, ?, ?, ?, ?, ?)'
-  ).bind(ahora, perfil || null, curso, TEMAS[tema], texto, email || null, codigo).run();
+    'INSERT INTO peticiones (fecha, tipo, perfil, curso, tema, texto, email, codigo) VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
+  ).bind(ahora, tipo, perfil || null, curso, TEMAS[tema], texto, email || null, codigo).run();
 
   if (novedades) {
     // Si ya estaba, se reactiva (lo ha vuelto a pedir); si no, se da de alta con su código.
@@ -146,7 +150,7 @@ async function pedir(request, env) {
     ).bind(email, ahora, nuevoCodigo()).run();
   }
 
-  await avisarte(env, { perfil, curso, tema: TEMAS[tema], texto, email, novedades });
+  await avisarte(env, { tipo, perfil, curso, tema: TEMAS[tema], texto, email, novedades });
   return json({ ok: true });
 }
 
@@ -198,8 +202,10 @@ async function humano(request, env, token) {
 async function avisarte(env, p) {
   if (!env.AVISO) return;
   try {
-    const asunto = `📩 Nueva petición: ${p.curso} · ${p.tema}`;
+    const que = p.tipo === 'Las dos' ? 'ficha y vídeo' : p.tipo.toLowerCase();
+    const asunto = `📩 Piden ${que}: ${p.curso} · ${p.tema}`;
     const cuerpo = [
+      `Qué pide: ${p.tipo === 'Las dos' ? 'Ficha y vídeo' : p.tipo}`,
       `Curso: ${p.curso}`,
       `Tema: ${p.tema}`,
       `Quién: ${p.perfil || 'No lo dice'}`,
