@@ -21,6 +21,9 @@ No forma parte de la web todavía: la página `/generador` usará lo que salga d
 
   Si en un paso se hacen dos cosas a la vez, cada una va en su color.
 - `recetas/aritmetica_05.py` y `ficha_aritmetica_05.py`: la ficha «Operaciones combinadas con números enteros». Cada tipo de ejercicio es un esquema de la ficha que se rellena con números al azar.
+- `recetas/aritmetica_08.py` y `ficha_aritmetica_08.py`: la ficha «Criterios de divisibilidad y números primos» (2.ª de divisibilidad).
+  - También sin motor. Usa la macro `\galera` que trae el preámbulo de la ficha aritmetica-07.
+  - Para saber si es primo: criterios para 2, 3, 5 y 11, y división de cuaderno para 7, 13, 17...
 - `recetas/aritmetica_07.py` y `ficha_aritmetica_07.py`: la ficha «Múltiplos y divisores» (1.ª de divisibilidad).
   - No usa motor de operaciones (`MOTOR = None`): la propia receta calcula y escribe cada ejercicio con `solucion()`.
   - Las divisiones se dibujan como en el cuaderno con la macro `\galera`, que el script añade al preámbulo.
