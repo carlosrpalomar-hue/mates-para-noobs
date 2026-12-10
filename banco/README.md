@@ -21,6 +21,9 @@ No forma parte de la web todavía: la página `/generador` usará lo que salga d
 
   Si en un paso se hacen dos cosas a la vez, cada una va en su color.
 - `recetas/aritmetica_05.py` y `ficha_aritmetica_05.py`: la ficha «Operaciones combinadas con números enteros». Cada tipo de ejercicio es un esquema de la ficha que se rellena con números al azar.
+- `recetas/aritmetica_10.py` y `ficha_aritmetica_10.py`: la ficha «Mínimo común múltiplo» (4.ª de divisibilidad).
+  - Solo con factores primos, nunca listando múltiplos. La potencia elegida (primo y exponente) va en el color del primo y las demás en gris.
+  - Tipos: parejas pequeñas, parejas grandes, tres números, y cuatro o cinco números.
 - `recetas/aritmetica_09.py` y `ficha_aritmetica_09.py`: la ficha «Descomposición en factores primos» (3.ª de divisibilidad).
   - Columna de cocientes y factores primos, con el criterio de cada división en gris al lado, y cada primo de su color.
   - Solo hay 132 variantes: con números de tamaño razonable no hay más.
