@@ -21,6 +21,9 @@ No forma parte de la web todavía: la página `/generador` usará lo que salga d
 
   Si en un paso se hacen dos cosas a la vez, cada una va en su color.
 - `recetas/aritmetica_05.py` y `ficha_aritmetica_05.py`: la ficha «Operaciones combinadas con números enteros». Cada tipo de ejercicio es un esquema de la ficha que se rellena con números al azar.
+- `recetas/aritmetica_11.py` y `ficha_aritmetica_11.py`: la ficha «Máximo común divisor» (5.ª de divisibilidad).
+  - Igual que el mcm, pero solo con los primos comunes y su menor exponente. Si no hay primos comunes, mcd = 1.
+  - La línea del mcd va entera si cabe; si no, en dos (potencias y cuentas).
 - `recetas/aritmetica_10.py` y `ficha_aritmetica_10.py`: la ficha «Mínimo común múltiplo» (4.ª de divisibilidad).
   - Solo con factores primos, nunca listando múltiplos. La potencia elegida (primo y exponente) va en el color del primo y las demás en gris.
   - Tipos: parejas pequeñas, parejas grandes, tres números, y cuatro o cinco números.
