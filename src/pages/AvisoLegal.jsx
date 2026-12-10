@@ -54,7 +54,7 @@ export default function AvisoLegal() {
       </Apartado>
 
       <Apartado titulo="Tus datos">
-        <p>Cómo tratamos los datos que nos das en «Pide tu ficha» se explica en la <a href="/privacidad" className="text-indigo-400 underline">política de privacidad</a>.</p>
+        <p>Cómo tratamos los datos que nos das en «Pide tu ficha o vídeo» se explica en la <a href="/privacidad" className="text-indigo-400 underline">política de privacidad</a>.</p>
       </Apartado>
 
       <Apartado titulo="Legislación">

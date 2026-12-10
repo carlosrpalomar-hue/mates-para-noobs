@@ -65,7 +65,7 @@ export default function Baja() {
         <div className={caja}>
           <CheckCircle2 className="w-10 h-10 text-emerald-400 mx-auto mb-3" />
           <p className="text-white font-bold mb-1">Listo, ya no recibirás más avisos.</p>
-          <p className="text-slate-400 text-sm mb-8">Si cambias de idea, puedes volver a apuntarte desde «Pide tu ficha».</p>
+          <p className="text-slate-400 text-sm mb-8">Si cambias de idea, puedes volver a apuntarte desde «Pide tu ficha o vídeo».</p>
 
           <div className="border-t border-slate-800 pt-6">
             <p className="text-slate-400 text-sm mb-4">

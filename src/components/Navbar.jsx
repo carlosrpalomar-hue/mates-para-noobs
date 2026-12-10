@@ -9,7 +9,7 @@ export default function Navbar() {
     { label: 'Temario', href: '#temario' },
     { label: 'Vídeos', href: '#videos' },
     { label: 'Fichas PDF', href: '#fichas' },
-    { label: 'Pide tu ficha', href: '#pide' },
+    { label: 'Pide ficha o vídeo', href: '#pide' },
     { label: 'El Profe', href: '#profe' },
   ];
 
