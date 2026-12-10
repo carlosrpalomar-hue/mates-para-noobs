@@ -21,6 +21,10 @@ No forma parte de la web todavía: la página `/generador` usará lo que salga d
 
   Si en un paso se hacen dos cosas a la vez, cada una va en su color.
 - `recetas/aritmetica_05.py` y `ficha_aritmetica_05.py`: la ficha «Operaciones combinadas con números enteros». Cada tipo de ejercicio es un esquema de la ficha que se rellena con números al azar.
+- `recetas/aritmetica_21.py` y `ficha_aritmetica_21.py`: la ficha «Calcular porcentajes» (1º ESO).
+  - Nivel 1: el % de una cantidad (p · N / 100). Nivel 2: p % de .... = v, falta la cantidad (v · 100 / p).
+  - Nivel 3: ....% de N = v, falta el porcentaje (v · 100 / N).
+  - El repaso pone cada fórmula en fracción, con un color por magnitud: porcentaje azul, cantidad verde, resultado rojo.
 - `recetas/aritmetica_20.py` y `ficha_aritmetica_20.py`: la ficha «Problemas de proporcionalidad» (1º y 2º ESO), que mezcla las Nº 97 a 99.
   - Nivel 1: ¿directa, inversa o ninguna? Situaciones y tablas (primero el cociente; si no, el producto).
   - Problemas: la nota dice primero si es directa (verde) o inversa (azul); directa en cruz, inversa la misma fila.
