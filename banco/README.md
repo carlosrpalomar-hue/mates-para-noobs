@@ -21,6 +21,9 @@ No forma parte de la web todavía: la página `/generador` usará lo que salga d
 
   Si en un paso se hacen dos cosas a la vez, cada una va en su color.
 - `recetas/aritmetica_05.py` y `ficha_aritmetica_05.py`: la ficha «Operaciones combinadas con números enteros». Cada tipo de ejercicio es un esquema de la ficha que se rellena con números al azar.
+- `recetas/aritmetica_24.py` y `ficha_aritmetica_24.py`: la ficha «Reducir a común denominador y comparar fracciones» (1º ESO), 2.ª de las 5 de fracciones.
+  - `flechas()` dibuja el método del usuario sin TikZ: abajo, «: denominador» (azul, del m.c.m. al denominador); arriba, «· número» (verde, al nuevo numerador).
+  - Los ejercicios llevan solo las fracciones, sin huecos ni cuadros: se hacen en el cuaderno.
 - `recetas/aritmetica_23.py` y `ficha_aritmetica_23.py`: la ficha «Significado de las fracciones y fracciones equivalentes» (1º ESO), 1.ª de las 5 de fracciones.
   - Los dibujos (círculo, barra, rejilla) son TikZ; cada ejercicio con dibujo guarda también `dibujo` (forma, partes, coloreadas) para la web.
   - Los resultados salen con denominador de 12 como mucho: por eso los decimales de dos cifras son solo ,25 y ,75.
