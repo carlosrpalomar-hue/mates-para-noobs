@@ -21,6 +21,10 @@ No forma parte de la web todavía: la página `/generador` usará lo que salga d
 
   Si en un paso se hacen dos cosas a la vez, cada una va en su color.
 - `recetas/aritmetica_05.py` y `ficha_aritmetica_05.py`: la ficha «Operaciones combinadas con números enteros». Cada tipo de ejercicio es un esquema de la ficha que se rellena con números al azar.
+- `recetas/aritmetica_19.py` y `ficha_aritmetica_19.py`: la ficha «Regla de tres inversa» (1º y 2º ESO), solo inversa.
+  - Nivel 1: tablas, ¿el producto sale siempre igual? (con huecos). Niveles 2 y 3: problemas con el esquema de dos filas.
+  - En la inversa se multiplica la misma fila (azul) y se divide entre el otro (verde); la x puede ir a la izquierda (`buscar="arriba"`).
+  - Pasos extra: obreros que se van, personas que se unen, pasar horas a minutos.
 - `recetas/aritmetica_18.py` y `ficha_aritmetica_18.py`: la ficha «Regla de tres directa» (2.ª de proporcionalidad).
   - 18 plantillas de problema (`PLANTILLAS`) con tres datos; la x puede ir abajo a la derecha o a la izquierda (`buscar`).
   - Esquema en dos filas: los números en cruz en azul y el que divide en verde; nota «más..., más...: directa».
