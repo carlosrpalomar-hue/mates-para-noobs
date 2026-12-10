@@ -21,6 +21,10 @@ No forma parte de la web todavía: la página `/generador` usará lo que salga d
 
   Si en un paso se hacen dos cosas a la vez, cada una va en su color.
 - `recetas/aritmetica_05.py` y `ficha_aritmetica_05.py`: la ficha «Operaciones combinadas con números enteros». Cada tipo de ejercicio es un esquema de la ficha que se rellena con números al azar.
+- `recetas/aritmetica_14.py` y `ficha_aritmetica_14.py`: la ficha «Propiedades de las potencias» (2.ª de potencias).
+  - Lleva su propio motor pequeño: P (potencia), S (cadena de · y :) y G (paréntesis o corchete con exponente).
+  - Reduce un paso por línea, de dentro hacia fuera y de izquierda a derecha, con la propiedad al lado en el color del trozo nuevo.
+  - Si un grupo se queda con una sola potencia, se quita en ese mismo paso.
 - `recetas/aritmetica_13.py` y `ficha_aritmetica_13.py`: la ficha «Potencias de base natural» (1.ª de potencias).
   - Se multiplica de izquierda a derecha, una línea por paso, con el resultado nuevo de cada paso en su color. Las notas van siempre al lado.
   - La ficha lleva «=» y puntos para responder en ella; el banco no, porque eso es cosa de cómo se imprime.
