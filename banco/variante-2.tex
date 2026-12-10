@@ -1,0 +1,475 @@
+% =====================================================================
+%  MATES PARA NOOBS · PLANTILLA OFICIAL DE FICHA (LaTeX)
+%  Compilar con XeLaTeX (Overleaf: Menu > Compiler > XeLaTeX).
+%  Junto a este .tex deben estar las imágenes:
+%    marca-de-agua.png  (sello con fondo blanco o transparente)
+%    logo-circular.png  (logo circular en color para la cabecera)
+% =====================================================================
+%  PREÁMBULO FIJO: NO MODIFICAR NADA HASTA "ZONA EDITABLE"
+% =====================================================================
+\documentclass[10pt, a4paper]{article}
+\usepackage[a4paper, top=14mm, bottom=16mm, left=15mm, right=15mm]{geometry}
+\usepackage{fontspec}
+\usepackage[spanish, es-noshorthands]{babel}
+\setmainfont{Noto Sans}
+\usepackage{amsmath, amssymb}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{ccicons}   % iconos de la licencia Creative Commons del pie
+\usepackage{eso-pic}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+
+% --- Paleta oficial Mates para Noobs ---
+\definecolor{mpnNavy}{HTML}{1E3A8A}
+\definecolor{mpnBlue}{HTML}{1D4ED8}
+\definecolor{mpnIce}{HTML}{EFF6FF}
+\definecolor{mpnBorder}{HTML}{BFDBFE}
+\definecolor{mpnAmberBg}{HTML}{FEF3C7}
+\definecolor{mpnAmberBorder}{HTML}{F59E0B}
+\definecolor{mpnAmberText}{HTML}{92400E}
+\definecolor{mpnSlate}{HTML}{334155}
+\definecolor{mpnMuted}{HTML}{64748B}
+\definecolor{mpnRed}{HTML}{B91C1C}
+\definecolor{mpnGreen}{HTML}{15803D}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\columnsep}{8mm}
+
+% --- Datos de la ficha (se rellenan en la ZONA EDITABLE con \datosficha) ---
+\newcommand{\fichaBloque}{}
+\newcommand{\fichaCurso}{}
+\newcommand{\fichaTitulo}{}
+\newcommand{\fichaSubtitulo}{}
+% \datosficha{Bloque temático}{Curso}{Título}{Subtítulo}
+\newcommand{\datosficha}[4]{%
+  \renewcommand{\fichaBloque}{#1}%
+  \renewcommand{\fichaCurso}{#2}%
+  \renewcommand{\fichaTitulo}{#3}%
+  \renewcommand{\fichaSubtitulo}{#4}}
+
+% --- Pie de página en español ---
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\footrule}{{\color{mpnBorder}\hrule height \footrulewidth}\vspace{2pt}}
+\fancyfoot[L]{\scriptsize\color{mpnMuted}\textbf{Mates para Noobs} · \fichaBloque\ (\fichaCurso)}
+% Licencia de las fichas: CC BY-NC-SA 4.0 (ver matesparanoobs.com/aviso-legal)
+\fancyfoot[R]{\scriptsize\color{mpnMuted}\href{https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es}{\raisebox{-0.5pt}{\small\ccbyncsa}\ CC BY-NC-SA 4.0} · \href{https://www.matesparanoobs.com}{matesparanoobs.com} \quad Página \thepage\ de \pageref*{LastPage}}
+
+% --- Marca de agua centrada en TODAS las páginas ---
+\AddToShipoutPictureBG{%
+  \AtPageCenter{%
+    \makebox(0,0){\tikz\node[opacity=0.10, inner sep=0pt]
+      {\includegraphics[width=112mm]{marca-de-agua.png}};}%
+  }%
+}
+
+% --- Resultado final destacado: escribir siempre $\res{...}$ ---
+% (\ensuremath evita que la ficha deje de compilar si algún \res queda fuera de $...$)
+\newcommand{\res}[1]{\ensuremath{\boldsymbol{#1}}}
+
+% --- Símbolo del euro: escribir \euro (o € directamente) ---
+\providecommand{\euro}{€}
+
+% --- Cabecera oficial ---
+\newcommand{\cabecera}{%
+  \noindent
+  \begin{minipage}[c]{16mm}
+    \includegraphics[width=16mm, height=16mm, keepaspectratio]{logo-circular.png}
+  \end{minipage}\hspace{3mm}%
+  \begin{minipage}[c]{\dimexpr0.70\linewidth-19mm\relax}
+    {\scriptsize\bfseries\color{mpnBlue} MATES PARA NOOBS}\par\vspace{1pt}
+    {\Large\bfseries\color{mpnNavy}\raggedright\fichaTitulo\par}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.28\linewidth}\raggedleft
+    \colorbox{mpnIce}{\footnotesize\bfseries\color{mpnNavy}%
+      \begin{tabular}{@{}r@{}}\fichaBloque\\ {\color{mpnAmberText}\fichaCurso}\end{tabular}}
+  \end{minipage}\par
+  \vspace{3pt}
+  {\footnotesize\color{mpnSlate}\fichaSubtitulo\par}
+  \vspace{3pt}
+  {\color{mpnBlue}\rule{\linewidth}{1.2pt}}\par
+  \vspace{4pt}}
+
+% --- Cuadro único: Repaso (4 claves a la izquierda + esquema visual a la derecha) + Ejemplo + Fallos ---
+% \cuadrorepaso{\item ... (4 items cortos)}{esquema visual}{ejemplo paso a paso}{fallo 1 y fallo 2}
+\newlength{\wvista}
+\newcommand{\cuadrorepaso}[4]{%
+  \noindent\fcolorbox{mpnBorder}{mpnIce}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+      \small\textbf{\color{mpnNavy}REPASO RÁPIDO DE TEORÍA EN 4 CLAVES}\par\vspace{2pt}
+      \begin{minipage}[c]{0.585\linewidth}\raggedright
+        \begin{enumerate}[leftmargin=14pt, itemsep=2.5pt, topsep=0pt, parsep=0pt,
+                          label=\textbf{\color{mpnNavy}\arabic*.}]
+          #1
+        \end{enumerate}
+      \end{minipage}\hfill
+      {\setlength{\wvista}{\dimexpr0.385\linewidth-2pt\relax}%
+       \setlength{\fboxsep}{0pt}\setlength{\fboxrule}{1pt}%
+       \fcolorbox{mpnNavy}{white}{%
+        \begin{minipage}[c]{\wvista}
+          \colorbox{mpnNavy}{\parbox{\wvista}{\centering\footnotesize\bfseries\color{white}\strut EN UN VISTAZO}}\par\vspace{4pt}
+          \hspace*{4pt}\begin{minipage}{\dimexpr\wvista-8pt\relax}
+            \centering\small #2\par
+          \end{minipage}\vspace{4pt}
+        \end{minipage}}}\par
+      \vspace{5pt}
+      \noindent
+      \fcolorbox{mpnBorder}{white}{%
+        \begin{minipage}[t]{\dimexpr0.57\linewidth-2\fboxsep-2\fboxrule\relax}
+          \footnotesize\textbf{\color{mpnBlue}EJEMPLO RESUELTO PASO A PASO}\par\vspace{2pt}
+          #3
+        \end{minipage}}%
+      \hfill
+      \fcolorbox{mpnAmberBorder}{mpnAmberBg}{%
+        \begin{minipage}[t]{\dimexpr0.41\linewidth-2\fboxsep-2\fboxrule\relax}
+          \footnotesize\textbf{\color{mpnAmberText}¡OJO CON LOS DOS FALLOS TÍPICOS!}\par\vspace{2pt}
+          #4
+        \end{minipage}}%
+    }}\par}
+
+% --- Banda de nivel ---
+% \nivel{NIVEL 1 · BÁSICO}{Descripción breve de lo que se trabaja}
+\newcommand{\nivel}[2]{%
+  \needspace{8\baselineskip}%
+  \vspace{6pt}
+  {\noindent\color{mpnNavy}\rule{\linewidth}{0.8pt}}\par
+  \vspace{-1pt}
+  \noindent\colorbox{mpnIce}{\makebox[\dimexpr\linewidth-2\fboxsep\relax][s]{%
+    \small\textbf{\color{mpnNavy}#1}\hfill{\footnotesize\color{mpnBlue}\textit{#2}}}}\par
+  \vspace{3pt}}
+
+% --- Lista de ejercicios en 1, 2 o 3 columnas ---
+% Dos columnas:  \begin{ejercicios}{nº del primer ejercicio} ... \end{ejercicios}
+% Una columna:   \begin{ejercicios}[1]{nº del primer ejercicio} ... \end{ejercicios}
+% Tres columnas: \begin{ejercicios}[3]{nº del primer ejercicio} ... \end{ejercicios}
+%                (menos separación entre columnas y entre ejercicios)
+\newif\ifunacolumna
+\newenvironment{ejercicios}[2][2]{%
+  \ifnum#1=1 \unacolumnatrue\else\unacolumnafalse
+    \ifnum#1=3 \setlength{\columnsep}{5mm}\fi
+    \begin{multicols}{#1}\raggedcolumns\raggedright\fi
+  \ifnum#1=3
+    \begin{enumerate}[leftmargin=13pt, itemsep=3pt, topsep=1pt,
+                      label=\textbf{\color{mpnNavy}\arabic*.}, start=#2]
+  \else
+    \begin{enumerate}[leftmargin=16pt, itemsep=5pt, topsep=2pt,
+                      label=\textbf{\color{mpnNavy}\arabic*.}, start=#2]
+  \fi}{%
+  \end{enumerate}
+  \ifunacolumna\else\end{multicols}\fi}
+
+% --- Cuadro resumen de soluciones finales (solo resultados, 3 columnas por nivel) ---
+% \cuadroresumen{\item ... (ej. 1-6)}{\item ... (ej. 7-12)}{\item ... (ej. 13-18)}
+% Tamaño de los resultados: por defecto \small. Opcional: \cuadroresumen[\footnotesize]{...}{...}{...}
+\newcommand{\columnasol}[4]{%
+  {\footnotesize\bfseries\color{mpnNavy}#1}\par\vspace{-2pt}
+  {\color{mpnBorder}\rule{\linewidth}{0.6pt}}\par\vspace{-2pt}
+  \begin{enumerate}[leftmargin=16pt, itemsep=4pt, topsep=3pt, parsep=0pt,
+                    label=\textbf{\color{mpnNavy}\arabic*.}, start=#2]
+    #4\raggedright #3
+  \end{enumerate}}
+\newcommand{\cuadroresumen}[4][\small]{%
+  \vspace{8pt}\needspace{14\baselineskip}%
+  \noindent\fcolorbox{mpnNavy}{mpnIce}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+      \small\textbf{\color{mpnNavy}SOLUCIONES FINALES}
+      \hfill{\scriptsize\color{mpnBlue}\textit{Comprueba tu resultado; el desarrollo paso a paso está a continuación}}\par\vspace{4pt}
+      \begin{minipage}[t]{0.315\linewidth}\columnasol{NIVEL 1 · BÁSICO}{1}{#2}{#1}\end{minipage}\hfill
+      \begin{minipage}[t]{0.315\linewidth}\columnasol{NIVEL 2 · INTERMEDIO}{7}{#3}{#1}\end{minipage}\hfill
+      \begin{minipage}[t]{0.315\linewidth}\columnasol{NIVEL 3 · AVANZADO}{13}{#4}{#1}\end{minipage}
+    }}\par
+  \vspace{8pt}}
+
+% --- Cabecera del bloque de soluciones ---
+% Sin salto de página: las soluciones siguen al cuadro resumen. \needspace evita
+% que la cabecera quede sola al final de una página.
+\newcommand{\cabecerasoluciones}{%
+  \needspace{9\baselineskip}%
+  {\noindent\color{mpnNavy}\rule{\linewidth}{1.2pt}}\par
+  \vspace{2pt}
+  \noindent\colorbox{mpnNavy}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+    \small\textbf{\color{white}SOLUCIONES PASO A PASO POR NIVELES}
+    \hfill{\scriptsize\color{mpnBorder}\textit{Desarrollos completos y comprobados}}}}\par
+  \vspace{2pt}}
+
+% --- Lista de soluciones (una columna, paso a paso) ---
+% \begin{soluciones}{número del primer ejercicio} \item ... \end{soluciones}
+\newenvironment{soluciones}[1]{%
+  \footnotesize\setlength{\emergencystretch}{3em}%
+  \begin{enumerate}[leftmargin=16pt, rightmargin=0pt, itemsep=4pt, topsep=1pt,
+                    label=\textbf{\color{mpnNavy}\arabic*.}, start=#1]}{%
+  \end{enumerate}\normalsize}
+
+% =====================================================================
+%  FIN DEL PREÁMBULO FIJO
+% =====================================================================
+
+\begin{document}
+
+% =====================================================================
+%  ZONA EDITABLE: rellenar solo lo marcado con [ ... ]
+% =====================================================================
+% Organización interna (no se imprime): Ficha Nº 83 · aritmetica-03
+
+\datosficha
+  {Aritmética y Números}
+  {1º ESO}
+  {Sumas y restas de números enteros}
+  {Practica sumas y restas de números enteros, con y sin paréntesis, con resultados positivos y negativos, en 18 ejercicios con soluciones.}
+
+\cabecera
+
+\cuadrorepaso
+  {%
+    \item \textbf{Mismo signo:} se suman los números y se deja el signo que tienen ($-3 - 5 = -8$).
+    \item \textbf{Distinto signo:} se restan y se pone el signo del que tiene mayor valor absoluto ($-9 + 4 = -5$).
+    \item \textbf{Quitar paréntesis:} un $+$ delante deja el signo igual y un $-$ delante lo cambia: $-(-6) = +6$.
+    \item \textbf{Operaciones dentro:} se hacen primero. Si sale negativo, se deja entre paréntesis: $3 - (2 - 7) = 3 - (-5)$.
+  }
+  {%
+    {\footnotesize\textbf{Regla de los signos al quitar paréntesis}}\par\vspace{2pt}
+    {\footnotesize$\begin{array}{l@{\qquad}l} +(+3) = {\color{mpnGreen}+3} & -(+3) = {\color{mpnRed}-3} \\ +(-3) = {\color{mpnRed}-3} & -(-3) = {\color{mpnGreen}+3} \end{array}$}\par\vspace{5pt}
+    {\footnotesize\textbf{Sumar o restar dos enteros}}\par\vspace{2pt}
+    {\footnotesize Mismo signo, se suman: \ ${\color{mpnGreen}-}3 \mathbin{\color{mpnGreen}-} 5 = {\color{mpnGreen}-}8$}\par\vspace{2pt}
+    {\footnotesize Distinto signo, se restan y \\ se pone el signo del mayor: \ ${\color{mpnBlue}-9} + 4 = {\color{mpnBlue}-}5$}
+  }
+  {%
+    $(-5) - (-8) + (2 - 9) =$\par\vspace{2pt}
+    \textbf{1.} Paréntesis con operación: $2 - 9 = -7$.\par
+    \textbf{2.} Quitamos paréntesis: $-5 + 8 - 7$.\par
+    \textbf{3.} De izquierda a derecha: $-5 + 8 = 3$ y $3 - 7 = \res{-4}$.
+  }
+  {%
+    \textbf{1. Olvidar que menos por menos es más:}\par
+    en $7 - (-4)$ los dos signos menos se convierten en más: $7 + 4 = 11$, no $7 - 4 = 3$.\par\vspace{4pt}
+    \textbf{2. Restar cuando los dos son negativos:}\par
+    en $-3 - 5$ los dos números son negativos, así que se suman: $-8$, no $2$ ni $-2$.
+  }
+
+% Disposición: \begin{ejercicios}{n} = 2 columnas; [1]{n} = 1 columna; [3]{n} = 3 columnas
+\nivel{NIVEL 1 · BÁSICO}{Calcula · sumas y restas de dos números enteros, con y sin paréntesis}
+\begin{ejercicios}[3]{1}
+  \item $-9 + 13 =$
+  \item $3 - 2 =$
+  \item $9 - 3 =$
+  \item $(-5) - (-2) =$
+  \item $(-11) - (-12) =$
+  \item $(-9) - (-10) =$
+\end{ejercicios}
+
+\nivel{NIVEL 2 · INTERMEDIO}{Calcula · varios números seguidos, de izquierda a derecha o juntando positivos y negativos}
+\begin{ejercicios}[3]{7}
+  \item $11 + 9 - 2 =$
+  \item $-10 - 5 + 14 =$
+  \item $-3 + 13 - 10 - 5 =$
+  \item $(-5) - (+2) - (+4) =$
+  \item $(+9) + (+8) + (+3) =$
+  \item $(+14) - (+7) + (-12) - (+5) =$
+\end{ejercicios}
+
+\nivel{NIVEL 3 · AVANZADO}{Calcula · paréntesis y corchetes con operaciones dentro, de dentro hacia fuera}
+\begin{ejercicios}{13}
+  \item $15 + (-6 - 14) =$
+  \item $(4 - 10) + (-12 + 6) =$
+  \item $-(-13 + 11) + (-4 + 10) - 10 =$
+  \item $9 - \bigl[6 - (15 + 2)\bigr] =$
+  \item $-\bigl[-2 - (9 + 12)\bigr] - 4 =$
+  \item $(-4 - 13) - \bigl[9 + (-15 - 8)\bigr] + 15 =$
+\end{ejercicios}
+
+% Cuadro de soluciones finales, justo después del Nivel 3
+% SOLO el resultado de cada ejercicio, sin desarrollo
+\cuadroresumen
+  {%
+    \item $\res{4}$
+    \item $\res{1}$
+    \item $\res{6}$
+    \item $\res{-3}$
+    \item $\res{1}$
+    \item $\res{1}$
+  }
+  {%
+    \item $\res{18}$
+    \item $\res{-1}$
+    \item $\res{-5}$
+    \item $\res{-11}$
+    \item $\res{20}$
+    \item $\res{-10}$
+  }
+  {%
+    \item $\res{-5}$
+    \item $\res{-12}$
+    \item $\res{-2}$
+    \item $\res{20}$
+    \item $\res{19}$
+    \item $\res{12}$
+  }
+
+% Sin saltos de página manuales: las soluciones paso a paso siguen justo después del cuadro resumen
+\cabecerasoluciones
+
+\nivel{SOLUCIONES · NIVEL 1 · BÁSICO}{Ejercicios 1 al 6}
+\begin{multicols}{3}\raggedcolumns\raggedright\widowpenalty=10000 \clubpenalty=10000
+\begin{soluciones}{1}
+  \item
+      {\renewcommand{\arraystretch}{1.3}$\begin{array}[t]{@{}l@{}}
+        \textcolor{mpnBlue}{-9 + 13} = \res{4}\qquad {\scriptstyle\color{mpnBlue}\text{restamos y signo del 13}}
+      \end{array}$}
+\vspace{2pt}
+  \item
+      {\renewcommand{\arraystretch}{1.3}$\begin{array}[t]{@{}l@{}}
+        \textcolor{mpnBlue}{3 - 2} = \res{1}\qquad {\scriptstyle\color{mpnBlue}\text{restamos y signo del 3}}
+      \end{array}$}
+\vspace{2pt}
+  \item
+      {\renewcommand{\arraystretch}{1.3}$\begin{array}[t]{@{}l@{}}
+        \textcolor{mpnBlue}{9 - 3} = \res{6}\qquad {\scriptstyle\color{mpnBlue}\text{restamos y signo del 9}}
+      \end{array}$}
+\vspace{2pt}
+  \item
+      {\renewcommand{\arraystretch}{1.3}$\begin{array}[t]{@{}l@{}}
+        (-5) \mathbin{\textcolor{mpnBlue}{-}} (\textcolor{mpnBlue}{-}2)\qquad {\scriptstyle\color{mpnBlue}-(-) = +} \\[2pt]
+        = \textcolor{mpnGreen}{-5 + 2}\qquad {\scriptstyle\color{mpnGreen}\text{restamos y signo del 5}} \\[2pt]
+        = \res{-3}
+      \end{array}$}
+\vspace{2pt}
+  \item
+      {\renewcommand{\arraystretch}{1.3}$\begin{array}[t]{@{}l@{}}
+        (-11) \mathbin{\textcolor{mpnBlue}{-}} (\textcolor{mpnBlue}{-}12)\qquad {\scriptstyle\color{mpnBlue}-(-) = +} \\[2pt]
+        = \textcolor{mpnGreen}{-11 + 12}\qquad {\scriptstyle\color{mpnGreen}\text{restamos y signo del 12}} \\[2pt]
+        = \res{1}
+      \end{array}$}
+\vspace{2pt}
+  \item
+      {\renewcommand{\arraystretch}{1.3}$\begin{array}[t]{@{}l@{}}
+        (-9) \mathbin{\textcolor{mpnBlue}{-}} (\textcolor{mpnBlue}{-}10)\qquad {\scriptstyle\color{mpnBlue}-(-) = +} \\[2pt]
+        = \textcolor{mpnGreen}{-9 + 10}\qquad {\scriptstyle\color{mpnGreen}\text{restamos y signo del 10}} \\[2pt]
+        = \res{1}
+      \end{array}$}
+\vspace{2pt}
+\end{soluciones}
+\end{multicols}
+
+\nivel{SOLUCIONES · NIVEL 2 · INTERMEDIO}{Ejercicios 7 al 12}
+\begin{multicols}{2}\raggedcolumns\raggedright\widowpenalty=10000 \clubpenalty=10000
+\begin{soluciones}{7}
+  \item
+      {\renewcommand{\arraystretch}{1.3}$\begin{array}[t]{@{}l@{}}
+        \textcolor{mpnBlue}{11 + 9} - 2\qquad {\scriptstyle\color{mpnBlue}\text{de izquierda a derecha}} \\[2pt]
+        = \textcolor{mpnGreen}{20 - 2}\qquad {\scriptstyle\color{mpnGreen}\text{restamos y signo del 20}} \\[2pt]
+        = \res{18}
+      \end{array}$}
+\vspace{2pt}
+  \item
+      {\renewcommand{\arraystretch}{1.3}$\begin{array}[t]{@{}l@{}}
+        \textcolor{mpnBlue}{-10 - 5} + 14\qquad {\scriptstyle\color{mpnBlue}\text{de izquierda a derecha}} \\[2pt]
+        = \textcolor{mpnGreen}{-15 + 14}\qquad {\scriptstyle\color{mpnGreen}\text{restamos y signo del 15}} \\[2pt]
+        = \res{-1}
+      \end{array}$}
+\vspace{2pt}
+  \item
+      {\renewcommand{\arraystretch}{1.3}$\begin{array}[t]{@{}l@{}}
+        \textcolor{mpnBlue}{-3 + 13 - 10 - 5}\qquad {\scriptstyle\color{mpnBlue}\text{juntamos negativos}} \\[2pt]
+        = 13 - \textcolor{mpnGreen}{(3 + 10 + 5)}\qquad {\scriptstyle\color{mpnGreen}\text{sumamos los negativos}} \\[2pt]
+        = \textcolor{mpnAmberText}{13 - 18}\qquad {\scriptstyle\color{mpnAmberText}\text{restamos y signo del 18}} \\[2pt]
+        = \res{-5}
+      \end{array}$}
+\vspace{2pt}
+  \item
+      {\renewcommand{\arraystretch}{1.3}$\begin{array}[t]{@{}l@{}}
+        (-5) \mathbin{\textcolor{mpnBlue}{-}} (\textcolor{mpnBlue}{+}2) \mathbin{\textcolor{mpnBlue}{-}} (\textcolor{mpnBlue}{+}4)\qquad {\scriptstyle\color{mpnBlue}-(+) = -} \\[2pt]
+        = \textcolor{mpnGreen}{-5 - 2} - 4\qquad {\scriptstyle\color{mpnGreen}\text{de izquierda a derecha}} \\[2pt]
+        = \textcolor{mpnAmberText}{-7 - 4}\qquad {\scriptstyle\color{mpnAmberText}\text{mismo signo: sumamos}} \\[2pt]
+        = \res{-11}
+      \end{array}$}
+\vspace{2pt}
+  \item
+      {\renewcommand{\arraystretch}{1.3}$\begin{array}[t]{@{}l@{}}
+        (+9) \mathbin{\textcolor{mpnBlue}{+}} (\textcolor{mpnBlue}{+}8) \mathbin{\textcolor{mpnBlue}{+}} (\textcolor{mpnBlue}{+}3)\qquad {\scriptstyle\color{mpnBlue}+(+) = +} \\[2pt]
+        = \textcolor{mpnGreen}{9 + 8} + 3\qquad {\scriptstyle\color{mpnGreen}\text{de izquierda a derecha}} \\[2pt]
+        = \textcolor{mpnAmberText}{17 + 3}\qquad {\scriptstyle\color{mpnAmberText}\text{mismo signo: sumamos}} \\[2pt]
+        = \res{20}
+      \end{array}$}
+\vspace{2pt}
+  \item
+      {\renewcommand{\arraystretch}{1.3}$\begin{array}[t]{@{}l@{}}
+        (+14) \mathbin{\textcolor{mpnBlue}{-}} (\textcolor{mpnBlue}{+}7) \mathbin{\textcolor{mpnBlue}{+}} (\textcolor{mpnBlue}{-}12) \mathbin{\textcolor{mpnBlue}{-}} (\textcolor{mpnBlue}{+}5)\qquad {\scriptstyle\color{mpnBlue}-(+) = -\ \ \text{y}\ \ +(-) = -} \\[2pt]
+        = \textcolor{mpnGreen}{14 - 7 - 12 - 5}\qquad {\scriptstyle\color{mpnGreen}\text{juntamos negativos}} \\[2pt]
+        = 14 - \textcolor{mpnAmberText}{(7 + 12 + 5)}\qquad {\scriptstyle\color{mpnAmberText}\text{sumamos los negativos}} \\[2pt]
+        = \textcolor{mpnRed}{14 - 24}\qquad {\scriptstyle\color{mpnRed}\text{restamos y signo del 24}} \\[2pt]
+        = \res{-10}
+      \end{array}$}
+\vspace{2pt}
+\end{soluciones}
+\end{multicols}
+
+\nivel{SOLUCIONES · NIVEL 3 · AVANZADO}{Ejercicios 13 al 18}
+\begin{multicols}{2}\raggedcolumns\raggedright\widowpenalty=10000 \clubpenalty=10000
+\begin{soluciones}{13}
+  \item
+      {\renewcommand{\arraystretch}{1.3}$\begin{array}[t]{@{}l@{}}
+        15 + \textcolor{mpnBlue}{(-6 - 14)}\qquad {\scriptstyle\color{mpnBlue}\text{paréntesis primero}} \\[2pt]
+        = 15 \mathbin{\textcolor{mpnGreen}{+}} (\textcolor{mpnGreen}{-}20)\qquad {\scriptstyle\color{mpnGreen}+(-) = -} \\[2pt]
+        = \textcolor{mpnAmberText}{15 - 20}\qquad {\scriptstyle\color{mpnAmberText}\text{restamos y signo del 20}} \\[2pt]
+        = \res{-5}
+      \end{array}$}
+\vspace{2pt}
+  \item
+      {\renewcommand{\arraystretch}{1.3}$\begin{array}[t]{@{}l@{}}
+        \textcolor{mpnBlue}{(4 - 10)} + \textcolor{mpnBlue}{(-12 + 6)}\qquad {\scriptstyle\color{mpnBlue}\text{dentro de cada paréntesis}} \\[2pt]
+        = (-6) \mathbin{\textcolor{mpnGreen}{+}} (\textcolor{mpnGreen}{-}6)\qquad {\scriptstyle\color{mpnGreen}+(-) = -} \\[2pt]
+        = \textcolor{mpnAmberText}{-6 - 6}\qquad {\scriptstyle\color{mpnAmberText}\text{mismo signo: sumamos}} \\[2pt]
+        = \res{-12}
+      \end{array}$}
+\vspace{2pt}
+  \item
+      {\renewcommand{\arraystretch}{1.3}$\begin{array}[t]{@{}l@{}}
+        -\textcolor{mpnBlue}{(-13 + 11)} + \textcolor{mpnBlue}{(-4 + 10)} - 10\qquad {\scriptstyle\color{mpnBlue}\text{dentro de cada paréntesis}} \\[2pt]
+        = \textcolor{mpnGreen}{-}(\textcolor{mpnGreen}{-}2) + 6 - 10\qquad {\scriptstyle\color{mpnGreen}-(-) = +} \\[2pt]
+        = \textcolor{mpnAmberText}{2 + 6} - 10\qquad {\scriptstyle\color{mpnAmberText}\text{de izquierda a derecha}} \\[2pt]
+        = \textcolor{mpnRed}{8 - 10}\qquad {\scriptstyle\color{mpnRed}\text{restamos y signo del 10}} \\[2pt]
+        = \res{-2}
+      \end{array}$}
+\vspace{2pt}
+  \item
+      {\renewcommand{\arraystretch}{1.3}$\begin{array}[t]{@{}l@{}}
+        9 - \bigl[6 - \textcolor{mpnBlue}{(15 + 2)}\bigr]\qquad {\scriptstyle\color{mpnBlue}\text{paréntesis de dentro}} \\[2pt]
+        = 9 - \textcolor{mpnGreen}{\bigl[6 - 17\bigr]}\qquad {\scriptstyle\color{mpnGreen}\text{corchete}} \\[2pt]
+        = 9 \mathbin{\textcolor{mpnAmberText}{-}} \bigl[\textcolor{mpnAmberText}{-}11\bigr]\qquad {\scriptstyle\color{mpnAmberText}-(-) = +} \\[2pt]
+        = \textcolor{mpnRed}{9 + 11}\qquad {\scriptstyle\color{mpnRed}\text{mismo signo: sumamos}} \\[2pt]
+        = \res{20}
+      \end{array}$}
+\vspace{2pt}
+  \item
+      {\renewcommand{\arraystretch}{1.3}$\begin{array}[t]{@{}l@{}}
+        -\bigl[-2 - \textcolor{mpnBlue}{(9 + 12)}\bigr] - 4\qquad {\scriptstyle\color{mpnBlue}\text{paréntesis de dentro}} \\[2pt]
+        = -\textcolor{mpnGreen}{\bigl[-2 - 21\bigr]} - 4\qquad {\scriptstyle\color{mpnGreen}\text{corchete}} \\[2pt]
+        = \textcolor{mpnAmberText}{-}\bigl[\textcolor{mpnAmberText}{-}23\bigr] - 4\qquad {\scriptstyle\color{mpnAmberText}-(-) = +} \\[2pt]
+        = \textcolor{mpnRed}{23 - 4}\qquad {\scriptstyle\color{mpnRed}\text{restamos y signo del 23}} \\[2pt]
+        = \res{19}
+      \end{array}$}
+\vspace{2pt}
+  \item
+      {\renewcommand{\arraystretch}{1.3}$\begin{array}[t]{@{}l@{}}
+        \textcolor{mpnBlue}{(-4 - 13)} - \bigl[9 + \textcolor{mpnBlue}{(-15 - 8)}\bigr] + 15\qquad {\scriptstyle\color{mpnBlue}\text{dentro de cada paréntesis}} \\[2pt]
+        = (-17) - \bigl[9 \mathbin{\textcolor{mpnGreen}{+}} (\textcolor{mpnGreen}{-}23)\bigr] + 15\qquad {\scriptstyle\color{mpnGreen}+(-) = -} \\[2pt]
+        = (-17) - \textcolor{mpnAmberText}{\bigl[9 - 23\bigr]} + 15\qquad {\scriptstyle\color{mpnAmberText}\text{corchete}} \\[2pt]
+        = (-17) \mathbin{\textcolor{mpnRed}{-}} \bigl[\textcolor{mpnRed}{-}14\bigr] + 15\qquad {\scriptstyle\color{mpnRed}-(-) = +} \\[2pt]
+        = \textcolor{mpnBlue}{-17 + 14} + 15\qquad {\scriptstyle\color{mpnBlue}\text{de izquierda a derecha}} \\[2pt]
+        = \textcolor{mpnGreen}{-3 + 15}\qquad {\scriptstyle\color{mpnGreen}\text{restamos y signo del 15}} \\[2pt]
+        = \res{12}
+      \end{array}$}
+\vspace{2pt}
+\end{soluciones}
+\end{multicols}
+
+\end{document}

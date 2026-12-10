@@ -18,3 +18,7 @@ dist/
 Thumbs.db
 .vscode/
 *.log
+
+# Banco de ejercicios: la salida se regenera con banco/generar_banco.py
+banco/salida/
+__pycache__/

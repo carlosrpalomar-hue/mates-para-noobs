@@ -1,0 +1,26 @@
+# Banco de ejercicios (base del futuro generador de exámenes)
+
+Aquí cada ficha se convierte en **reglas** que inventan ejercicios nuevos, ya resueltos paso a paso y comprobados.
+No forma parte de la web todavía: la página `/generador` usará lo que salga de aquí.
+
+## Piezas
+
+- `motor_enteros.py`: resuelve sumas y restas de enteros con paréntesis y corchetes paso a paso, con las normas de las fichas:
+  - primero los paréntesis de dentro; si sale negativo, se queda entre paréntesis;
+  - al quitar paréntesis, solo se marcan los signos;
+  - un color por paso y una nota a la derecha.
+
+  Comprueba que cada línea vale lo mismo que el enunciado.
+- `recetas/aritmetica_03.py`: los 12 tipos de ejercicio de la ficha «Sumas y restas de números enteros» (1º ESO). Cada tipo tiene su regla para inventar números, y la ficha aprobada está en `FICHA_APROBADA`.
+- `generar_banco.py`: crea `salida/<ficha>.json` con 150 variantes de cada tipo. La salida se puede volver a generar, así que no se guarda en git.
+- `ficha_aritmetica_03.py`: escribe el `.tex` de la ficha desde el banco. Sin semilla da la ficha aprobada; con semilla da una ficha nueva con el mismo esquema.
+- `comparar_con_ficha.py`: compara los pasos del motor con los de la ficha hecha a mano.
+
+## Uso
+
+```
+python generar_banco.py aritmetica_03
+python ficha_aritmetica_03.py <tex_con_preambulo> salida.tex [semilla]
+```
+
+El preámbulo es el de una ficha aprobada, por ejemplo `Fichas PDF/TEX/aritmetica-02-...tex`. Se compila con `scripts/compilar_ficha.py` de la skill.
