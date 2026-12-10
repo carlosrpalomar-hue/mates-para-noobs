@@ -14,11 +14,16 @@ import sys
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
 sys.stdout.reconfigure(encoding="utf-8")
-from motor_enteros import a_latex, enunciado_latex, leer, nota_latex, resolver
-
 nombre = sys.argv[1]
 POR_TIPO = int(sys.argv[2]) if len(sys.argv) > 2 else 150
 R = importlib.import_module(f"recetas.{nombre}")
+M = importlib.import_module(getattr(R, "MOTOR", "motor_enteros"))   # cada ficha dice qué motor usa
+a_latex, enunciado_latex, leer, nota_latex, resolver = M.a_latex, M.enunciado_latex, M.leer, M.nota_latex, M.resolver
+
+
+def colores(lineas):
+    """Color de cada paso (una línea con dos cosas a la vez gasta dos colores)."""
+    return M.pasos_con_color(lineas) if hasattr(M, "pasos_con_color") else list(range(len(lineas)))
 
 
 def ejercicio(receta, texto):
@@ -26,15 +31,18 @@ def ejercicio(receta, texto):
     if R.forma(texto) not in receta["forma"]:
         return None
     try:
-        lineas, res = resolver(leer(texto), agrupar=receta.get("agrupar", False))
-    except AssertionError:          # algún paso daría 0 u otra cosa no permitida
+        extra = {"agrupar": receta["agrupar"]} if receta.get("agrupar") else {}
+        lineas, res = resolver(leer(texto), **extra)
+    except AssertionError:          # algún paso daría 0, una división no exacta u otra cosa no permitida
         return None
     if not R.valido(receta, texto, lineas, res):
         return None
+    cs = colores(lineas)
     return {
         "enunciado": enunciado_latex(texto),
         "resultado": res,
-        "pasos": [{"tex": a_latex(t, k), "nota": nota_latex(nt)} for k, (t, nt) in enumerate(lineas)],
+        "pasos": [{"tex": a_latex(t, cs[k]), "nota": nota_latex(nt, cs[k]) if hasattr(M, "pasos_con_color") else nota_latex(nt)}
+                  for k, (t, nt) in enumerate(lineas)],
     }
 
 

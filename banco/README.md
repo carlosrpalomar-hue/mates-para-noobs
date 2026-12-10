@@ -11,6 +11,8 @@ No forma parte de la web todavía: la página `/generador` usará lo que salga d
   - un color por paso y una nota a la derecha.
 
   Comprueba que cada línea vale lo mismo que el enunciado.
+- `motor_enteros_md.py`: lo mismo para multiplicaciones y divisiones de enteros. Va de izquierda a derecha y pone la regla de los signos de cada paso, del tipo «(−) · (+) = (−)». Si se hacen dos corchetes a la vez, cada uno va en un color.
+- `recetas/aritmetica_04.py` y `ficha_aritmetica_04.py`: los 6 tipos de ejercicio de la ficha «Multiplicaciones y divisiones de números enteros», y el script que escribe la ficha aprobada.
 - `recetas/aritmetica_03.py`: los 12 tipos de ejercicio de la ficha «Sumas y restas de números enteros» (1º ESO). Cada tipo tiene su regla para inventar números, y la ficha aprobada está en `FICHA_APROBADA`.
 - `generar_banco.py`: crea `salida/<ficha>.json` con 150 variantes de cada tipo. La salida se puede volver a generar, así que no se guarda en git.
 - `ficha_aritmetica_03.py`: escribe el `.tex` de la ficha desde el banco. Sin semilla da la ficha aprobada; con semilla da una ficha nueva con el mismo esquema.
