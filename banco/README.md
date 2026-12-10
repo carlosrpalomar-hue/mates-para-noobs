@@ -21,6 +21,10 @@ No forma parte de la web todavía: la página `/generador` usará lo que salga d
 
   Si en un paso se hacen dos cosas a la vez, cada una va en su color.
 - `recetas/aritmetica_05.py` y `ficha_aritmetica_05.py`: la ficha «Operaciones combinadas con números enteros». Cada tipo de ejercicio es un esquema de la ficha que se rellena con números al azar.
+- `recetas/aritmetica_18.py` y `ficha_aritmetica_18.py`: la ficha «Regla de tres directa» (2.ª de proporcionalidad).
+  - 18 plantillas de problema (`PLANTILLAS`) con tres datos; la x puede ir abajo a la derecha o a la izquierda (`buscar`).
+  - Esquema en dos filas: los números en cruz en azul y el que divide en verde; nota «más..., más...: directa».
+  - Pasos extra: pasar unidades (caracol), lo que sobra (libretas) y la hora de terminar (impresora).
 - `recetas/aritmetica_17.py` y `ficha_aritmetica_17.py`: la ficha «Magnitudes directamente proporcionales» (1.ª de proporcionalidad).
   - Tipos: prop (¿son proporcionales?, cocientes en verde o rojo, k), completa (huecos dentro de la tabla) y unidad (reducción a la unidad).
   - Números con Fraction y coma decimal (función `d`); los euros con 2 decimales.
