@@ -117,7 +117,7 @@ def sustituye(lado, x):
     for i, t in enumerate(lado):
         if t[0] == "p":
             k = t[1]
-            dentro = "".join(_sust_t(u, j == 0, xs) for j, u in enumerate(t[2]))
+            dentro = "".join(_sust_t(u, j == 0, d(x) if (j == 0 and u[1] == 1) else xs) for j, u in enumerate(t[2]))
             c = (d(abs(k)) if abs(k) != 1 else "") + f"({dentro})"
             c = ("-" if k < 0 else "") + c if i == 0 else (" - " if k < 0 else " + ") + c
             partes.append(c)
@@ -144,7 +144,7 @@ def solucion(izq, der):
     filas.append((eq_tex(izq, der), ""))
     ei, ed = list(expandir(izq)), list(expandir(der))
     if tiene_p:
-        filas.append((eq_tex(ei, ed), nota(GRIS, "quitamos el paréntesis")))
+        filas.append((eq_tex(ei, ed), nota(GRIS, "quitamos los paréntesis" if sum(t[0] == "p" for t in izq + der) > 1 else "quitamos el paréntesis")))
     # x a la izquierda, números a la derecha
     nuevo_i = [t for t in ei if t[0] == "x"] + [("x", -t[1]) for t in ed if t[0] == "x"]
     ci = [None] * sum(1 for t in ei if t[0] == "x") + [ROJO] * sum(1 for t in ed if t[0] == "x")

@@ -21,6 +21,9 @@ No forma parte de la web todavía: la página `/generador` usará lo que salga d
 
   Si en un paso se hacen dos cosas a la vez, cada una va en su color.
 - `recetas/aritmetica_05.py` y `ficha_aritmetica_05.py`: la ficha «Operaciones combinadas con números enteros». Cada tipo de ejercicio es un esquema de la ficha que se rellena con números al azar.
+- `recetas/ecuaciones_22.py` y `ficha_ecuaciones_22.py`: la ficha «Ecuaciones de primer grado con paréntesis» (1º ESO).
+  - Usa el motor de `ecuaciones_21` con notas más cortas, y la comprobación con cada lado en su línea.
+  - Niveles: un paréntesis sencillo; un menos delante o dos paréntesis; paréntesis en los dos lados y negativos.
 - `recetas/ecuaciones_21.py` y `ficha_ecuaciones_21.py`: la ficha «Ecuaciones de primer grado» (1º ESO), sin paréntesis ni denominadores.
   - Una ecuación es `(izquierda, derecha)` con términos `X(a)`, `N(b)` y `P(k, ...)` (el paréntesis ya lo resuelve el motor).
   - Pasos con nota: transponer (en rojo lo que cambia de lado), reducir términos semejantes y despejar (en azul lo que pasa dividiendo), y la comprobación.
