@@ -5,6 +5,14 @@ import { matchesQuery, matchesCourse } from '../utils/search.js';
 import FilterBar, { ChipRow } from './FilterBar.jsx';
 import VideoCard from './VideoCard.jsx';
 
+// Dónde busca el buscador de vídeos. Además del título y la descripción del vídeo,
+// mira los nombres de sus fichas: el título de YouTube no siempre dice el tema
+// («Ecuaciones con FRACCIONES y PARÉNTESIS» es de ecuaciones de primer grado).
+const camposVideo = (v) => [
+  v.title, v.desc, v.categoryLabel, v.level,
+  v.pdfTitle, ...(v.otherPdfs || []).map((o) => o.pdfTitle),
+];
+
 // Nº de vídeos por tema (para los chips)
 const VIDEO_COUNTS = VIDEO_DATABASE.reduce((acc, v) => {
   acc[v.category] = (acc[v.category] || 0) + 1;
@@ -43,7 +51,7 @@ export default function VideoGallery({ onSelectVideo, filtro }) {
     return RECENT_VIDEOS.filter((v) =>
       (category === 'all' || v.category === category) &&
       matchesCourse(v.level, course) &&
-      matchesQuery([v.title, v.desc, v.categoryLabel, v.level], query)
+      matchesQuery(camposVideo(v), query)
     );
   }, [listMode, query, course, category]);
 
