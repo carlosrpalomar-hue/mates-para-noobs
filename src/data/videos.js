@@ -50,9 +50,9 @@ export const VIDEO_DATABASE = [
 
   // Ecuaciones y Sistemas
   { id: '1U8-Euhk01g', date: '2024-02-25', title: 'Aprende a TACHAR DENOMINADORES en ecuaciones algebraicas', category: 'ecuaciones', categoryLabel: 'Ecuaciones y Sistemas', level: '3º/4º ESO', desc: 'Elimina denominadores multiplicando toda la ecuación por el m.c.m. sin perder ningún signo por el camino.', pdfUrl: '/ecuaciones-01-ecuaciones-fracciones-algebraicas.pdf', pdfTitle: 'Ecuaciones con fracciones algebraicas', pdfDesc: 'Resuelve ecuaciones racionales con la incógnita en el denominador calculando el m.c.m. y comprobando las soluciones válidas en 18 ejercicios graduales.', pdfInfo: 'Ejercicios + soluciones' },
-  { id: '6R1102jn7LI', date: '2024-02-20', title: '📘 Ecuaciones con FRACCIONES y PARÉNTESIS ✖️ Paso a paso para NOOBS 🧠💥', category: 'ecuaciones', categoryLabel: 'Ecuaciones y Sistemas', level: '2º/3º ESO', desc: 'Quita paréntesis, calcula el m.c.m. y vigila los signos menos delante de cada fracción.', pdfUrl: '/ecuaciones-02-ecuaciones-primer-grado-parentesis-fracciones.pdf', pdfTitle: 'Ecuaciones de primer grado con paréntesis y fracciones', pdfDesc: 'Practica ecuaciones de primer grado con paréntesis anidados y denominadores numéricos aplicando el m.c.m. y cuidando los signos en 18 ejercicios con soluciones.', pdfInfo: 'Ejercicios + soluciones' },
+  { id: '6R1102jn7LI', date: '2024-02-20', title: '📘 Ecuaciones con FRACCIONES y PARÉNTESIS ✖️ Paso a paso para NOOBS 🧠💥', category: 'ecuaciones', categoryLabel: 'Ecuaciones y Sistemas', level: '2º/3º ESO', desc: 'Quita paréntesis, calcula el m.c.m. y vigila los signos menos delante de cada fracción.', pdfUrl: '/ecuaciones-02-ecuaciones-primer-grado-parentesis-fracciones.pdf', pdfTitle: 'Ecuaciones de primer grado con paréntesis y fracciones', pdfDesc: 'Practica ecuaciones de primer grado con paréntesis anidados y denominadores numéricos aplicando el m.c.m. y cuidando los signos en 18 ejercicios con soluciones.', pdfInfo: 'Ejercicios + soluciones', otherPdfs: [{ pdfUrl: '/ecuaciones-21-ecuaciones-primer-grado.pdf', pdfLevel: '1º ESO', pdfTitle: 'Ecuaciones de primer grado', pdfDesc: 'Practica los tres pasos de las ecuaciones de primer grado: transponer, reducir términos semejantes y despejar la x, también con negativos, en 18 ejercicios con soluciones.', pdfInfo: 'Ejercicios + soluciones' }, { pdfUrl: '/ecuaciones-22-ecuaciones-primer-grado-parentesis.pdf', pdfLevel: '1º ESO', pdfTitle: 'Ecuaciones de primer grado con paréntesis', pdfDesc: 'Quita paréntesis cuidando los signos y resuelve ecuaciones de primer grado más completas, también con soluciones negativas, en 18 ejercicios con soluciones.', pdfInfo: 'Ejercicios + soluciones' }] },
   { id: 'vdbre01j-Zo', date: '2024-02-01', title: '🧠 Ecuaciones de Segundo Grado ✍️ Fórmula General + Incompletas EXPLICADAS FÁCIL 💡📐', category: 'ecuaciones', categoryLabel: 'Ecuaciones y Sistemas', level: '2º/3º ESO', desc: 'Resuelve ecuaciones cuadráticas completas con el discriminante y todos los casos de ecuaciones incompletas.', pdfUrl: '/ecuaciones-03-ecuaciones-segundo-grado.pdf', pdfTitle: 'Ecuaciones de segundo grado (completas e incompletas)', pdfDesc: 'Resuelve ecuaciones de segundo grado completas mediante la fórmula general e incompletas (puras y mixtas) analizando el discriminante en 18 ejercicios con soluciones.', pdfInfo: 'Ejercicios + soluciones' },
-  { id: 'o5KQYJgooZY', date: '2025-08-06', title: '🧓👦 ¿Cuántos años tienen? RESUELVE este problema de EDADES paso a paso 🧠', category: 'ecuaciones', categoryLabel: 'Ecuaciones y Sistemas', level: '2º/3º ESO', desc: 'Organiza pasado, presente y futuro en una tabla para plantear y resolver problemas de edades sin líos.', pdfUrl: '/ecuaciones-04-problemas-edades-ecuaciones.pdf', pdfTitle: 'Problemas de ecuaciones: edades', pdfDesc: 'Plantea y resuelve problemas de edades organizando los datos en tablas de pasado, presente y futuro mediante ecuaciones de primer grado en 18 ejercicios con soluciones.', pdfInfo: 'Ejercicios + soluciones' },
+  { id: 'o5KQYJgooZY', date: '2025-08-06', title: '🧓👦 ¿Cuántos años tienen? RESUELVE este problema de EDADES paso a paso 🧠', category: 'ecuaciones', categoryLabel: 'Ecuaciones y Sistemas', level: '2º/3º ESO', desc: 'Organiza pasado, presente y futuro en una tabla para plantear y resolver problemas de edades sin líos.', pdfUrl: '/ecuaciones-04-problemas-edades-ecuaciones.pdf', pdfTitle: 'Problemas de ecuaciones: edades', pdfDesc: 'Plantea y resuelve problemas de edades organizando los datos en tablas de pasado, presente y futuro mediante ecuaciones de primer grado en 18 ejercicios con soluciones.', pdfInfo: 'Ejercicios + soluciones', otherPdfs: [{ pdfUrl: '/ecuaciones-23-problemas-edades.pdf', pdfLevel: '1º ESO', pdfTitle: 'Problemas de ecuaciones: edades', pdfDesc: 'Plantea y resuelve problemas de edades con ecuaciones de primer grado: edades de hoy, tres personas y saltos al pasado y al futuro, en 18 ejercicios con soluciones.', pdfInfo: 'Ejercicios + soluciones' }] },
   { id: 'CgHhSmgV5zQ', date: '2025-05-30', title: '🍷 El famoso PROBLEMA de las TINAJAS explicado PASO A PASO 🧠💡 | ¡No caigas en la trampa!', category: 'ecuaciones', categoryLabel: 'Ecuaciones y Sistemas', level: '2º/3º ESO', desc: 'Plantea paso a paso el clásico problema de trasvase de litros entre recipientes mediante ecuaciones.', pdfUrl: '/ecuaciones-05-problema-tinajas-ecuaciones.pdf', pdfTitle: 'Problemas de ecuaciones: trasvase de líquidos (tinajas)', pdfDesc: 'Resuelve problemas de trasvase e igualación de cantidades entre recipientes planteando ecuaciones de primer grado paso a paso en 18 ejercicios con soluciones.', pdfInfo: 'Ejercicios + soluciones' },
   { id: 'uWYtNo97U7k', date: '2025-05-29', title: '⛽ ¿CUÁNTO CABE en el DEPÓSITO? 🧠 Ecuación con fracciones explicada paso a paso ✍️', category: 'ecuaciones', categoryLabel: 'Ecuaciones y Sistemas', level: '2º/3º ESO', desc: 'Traduce consumos fraccionarios sucesivos a una ecuación de primer grado para hallar la capacidad total.', pdfUrl: '/ecuaciones-06-problemas-depositos-fracciones.pdf', pdfTitle: 'Problemas de ecuaciones con fracciones: depósitos', pdfDesc: 'Calcula capacidades totales y consumos sucesivos planteando ecuaciones de primer grado con fracciones a partir de enunciados en 18 ejercicios con soluciones.', pdfInfo: 'Ejercicios + soluciones' },
   { id: 'pQbBWldcNE8', date: '2025-05-27', title: '🚰 ¿CUÁNTOS LITROS HABÍA EN EL DEPÓSITO? 🧠 Resuelve el problema paso a paso 💧📏', category: 'ecuaciones', categoryLabel: 'Ecuaciones y Sistemas', level: '2º/3º ESO', desc: 'Resuelve problemas de fracciones del resto planteando la ecuación correcta desde el enunciado.', pdfUrl: '/ecuaciones-07-problemas-fracciones-del-resto.pdf', pdfTitle: 'Problemas de ecuaciones: fracciones del resto', pdfDesc: 'Plantea y resuelve problemas de fracciones sucesivas sobre lo que queda (fracciones del resto) mediante ecuaciones lineales en 18 ejercicios graduales con soluciones.', pdfInfo: 'Ejercicios + soluciones' },
@@ -195,7 +195,7 @@ export const EXTRA_WORKSHEETS = [
     pdfUrl: '/aritmetica-02-operaciones-combinadas-fracciones.pdf',
     date: '2026-12-03',
   },
-  // 1º ESO, tanda 1 (Nº 83-107 del Excel)
+  // 1º ESO, tanda 1 (Nº 83-107 del Excel; las de ecuaciones van en sus vídeos)
   {
     title: 'Sumas y restas de números enteros',
     level: '1º ESO',
@@ -377,34 +377,7 @@ export const EXTRA_WORKSHEETS = [
     date: '2026-12-11',
   },
   {
-    title: 'Ecuaciones de primer grado (1º ESO)',
-    level: '1º ESO',
-    category: 'ecuaciones',
-    desc: 'Practica los tres pasos de las ecuaciones de primer grado: transponer, reducir términos semejantes y despejar la x, también con negativos, en 18 ejercicios con soluciones.',
-    info: 'Ficha PDF · Ejercicios + soluciones',
-    pdfUrl: '/ecuaciones-21-ecuaciones-primer-grado.pdf',
-    date: '2026-12-11',
-  },
-  {
-    title: 'Ecuaciones de primer grado con paréntesis (1º ESO)',
-    level: '1º ESO',
-    category: 'ecuaciones',
-    desc: 'Quita paréntesis cuidando los signos y resuelve ecuaciones de primer grado más completas, también con soluciones negativas, en 18 ejercicios con soluciones.',
-    info: 'Ficha PDF · Ejercicios + soluciones',
-    pdfUrl: '/ecuaciones-22-ecuaciones-primer-grado-parentesis.pdf',
-    date: '2026-12-11',
-  },
-  {
-    title: 'Problemas de ecuaciones: edades (adaptada a 1º ESO)',
-    level: '1º ESO',
-    category: 'ecuaciones',
-    desc: 'Plantea y resuelve problemas de edades con ecuaciones de primer grado: edades de hoy, tres personas y saltos al pasado y al futuro, en 18 ejercicios con soluciones.',
-    info: 'Ficha PDF · Ejercicios + soluciones',
-    pdfUrl: '/ecuaciones-23-problemas-edades.pdf',
-    date: '2026-12-11',
-  },
-  {
-    title: 'Significado de las fracciones y fracciones equivalentes (1º ESO)',
+    title: 'Significado de las fracciones y fracciones equivalentes',
     level: '1º ESO',
     category: 'aritmetica',
     desc: 'Pasa del dibujo a la fracción y al revés, escribe decimales exactos como fracción y obtén fracciones equivalentes amplificando y simplificando, en 18 ejercicios con soluciones.',
@@ -413,7 +386,7 @@ export const EXTRA_WORKSHEETS = [
     date: '2026-12-11',
   },
   {
-    title: 'Reducir a común denominador y comparar fracciones (1º ESO)',
+    title: 'Reducir a común denominador y comparar fracciones',
     level: '1º ESO',
     category: 'aritmetica',
     desc: 'Reduce fracciones a común denominador con el m.c.m., compáralas y ordénalas de menor a mayor, también con números enteros, en 18 ejercicios con soluciones.',
