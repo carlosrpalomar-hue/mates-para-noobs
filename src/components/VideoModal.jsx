@@ -119,19 +119,19 @@ export default function VideoModal({ video, onClose }) {
         {showFichas && fichas.length > 1 && (
           <ul id="fichas-del-video" className="px-6 pb-6 bg-slate-900 flex flex-col gap-2" aria-label="Fichas de ejercicios por curso">
             {fichas.map((o) => (
-              <li key={o.pdfUrl} className="flex items-center gap-3 p-3 rounded-xl bg-slate-950 border border-slate-800">
-                <span className="shrink-0 px-2.5 py-1 rounded-lg border text-xs font-mono font-bold text-cyan-300 bg-cyan-500/10 border-cyan-500/30">
-                  {o.pdfLevel}
-                </span>
-                <span className="min-w-0 flex-1 text-xs sm:text-sm text-slate-200 leading-snug">{o.pdfTitle}</span>
+              <li key={o.pdfUrl}>
+                {/* Toda la fila abre el PDF: no hace falta un botón aparte. */}
                 <a
                   href={o.pdfUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-500 transition-colors"
+                  className="group flex items-center gap-3 p-3 rounded-xl bg-slate-950 border border-slate-800 hover:border-indigo-500/60 hover:bg-slate-800/60 transition-colors"
                 >
-                  <BookOpen className="w-3.5 h-3.5" />
-                  <span>PDF</span>
+                  <span className="shrink-0 px-2.5 py-1 rounded-lg border text-xs font-mono font-bold text-cyan-300 bg-cyan-500/10 border-cyan-500/30">
+                    {o.pdfLevel}
+                  </span>
+                  <span className="min-w-0 flex-1 text-xs sm:text-sm text-slate-200 group-hover:text-white leading-snug">{o.pdfTitle}</span>
+                  <ExternalLink className="shrink-0 w-4 h-4 text-slate-500 group-hover:text-indigo-300 transition-colors" aria-hidden="true" />
                 </a>
               </li>
             ))}
