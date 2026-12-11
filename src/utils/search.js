@@ -17,13 +17,43 @@ export function normalize(text = '') {
     .replace(/[̀-ͯ]/g, '');
 }
 
-// Todas las palabras de la búsqueda deben aparecer en alguno de los campos.
+// Raíz aproximada de una palabra para que no importe el plural ni la forma:
+// "problemas" → "problema", "raices" → "raiz", "factorizacion" / "factorizar" → "factoriz",
+// "simplificar" → "simplific", "dividir" → "divid". Las palabras cortas se dejan igual
+// ("ecuacion", "funcion"), porque su raíz sería demasiado corta y encontraría de todo.
+function raiz(t) {
+  if (t.endsWith('ces') && t.length > 5) return `${t.slice(0, -3)}z`;
+  for (const suf of ['acion', 'cion']) {
+    if (t.endsWith(suf) && t.length - suf.length >= 6) return t.slice(0, -suf.length);
+  }
+  if (/(ar|er|ir)$/.test(t) && t.length >= 7) return t.slice(0, -2);
+  if (t.endsWith('es') && t.length > 5) return t.slice(0, -2);
+  if (t.endsWith('s') && t.length > 4) return t.slice(0, -1);
+  return t;
+}
+
+// Sin puntos, para que "mcm" encuentre "m.c.m.".
+const limpia = (text) => normalize(text).replace(/\./g, '');
+
+// Todas las palabras de la búsqueda deben aparecer (tal cual o su raíz) en alguno de los campos.
 // "ruffini polinomios" encuentra vídeos que mencionen ambas cosas.
 export function matchesQuery(fields, query) {
-  const terms = normalize(query).split(/\s+/).filter(Boolean);
+  const terms = limpia(query).split(/\s+/).filter(Boolean);
   if (terms.length === 0) return true;
-  const haystack = normalize(fields.filter(Boolean).join(' '));
-  return terms.every((term) => haystack.includes(term));
+  const haystack = limpia(fields.filter(Boolean).join(' '));
+  return terms.every((term) => haystack.includes(term) || haystack.includes(raiz(term)));
+}
+
+// Pone primero los resultados que nombran la búsqueda en sus campos propios (título,
+// descripción…), y después los que solo la cumplen por el nombre del bloque o el curso.
+// Así "sistemas de ecuaciones" no empieza por un problema de edades solo porque su
+// bloque se llama «Ecuaciones y Sistemas». Dentro de cada grupo se respeta el orden.
+export function byRelevance(list, ownFields, query) {
+  if (!query.trim()) return list;
+  const first = [];
+  const rest = [];
+  for (const item of list) (matchesQuery(ownFields(item), query) ? first : rest).push(item);
+  return [...first, ...rest];
 }
 
 // Los niveles se escriben como "3º/4º ESO", "4º ESO / 1º Bach", "2º Bachillerato"...

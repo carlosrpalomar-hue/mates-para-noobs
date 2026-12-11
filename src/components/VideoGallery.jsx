@@ -1,17 +1,17 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { Youtube, Search, Flame, Clock, ChevronDown } from 'lucide-react';
 import { VIDEO_DATABASE, RECENT_VIDEOS, POPULAR_VIDEOS } from '../data/videos.js';
-import { matchesQuery, matchesCourse } from '../utils/search.js';
+import { matchesQuery, matchesCourse, byRelevance } from '../utils/search.js';
 import FilterBar, { ChipRow } from './FilterBar.jsx';
 import VideoCard from './VideoCard.jsx';
 
 // Dónde busca el buscador de vídeos. Además del título y la descripción del vídeo,
 // mira los nombres de sus fichas: el título de YouTube no siempre dice el tema
 // («Ecuaciones con FRACCIONES y PARÉNTESIS» es de ecuaciones de primer grado).
-const camposVideo = (v) => [
-  v.title, v.desc, v.categoryLabel, v.level,
-  v.pdfTitle, ...(v.otherPdfs || []).map((o) => o.pdfTitle),
+const camposPropios = (v) => [
+  v.title, v.desc, v.pdfTitle, ...(v.otherPdfs || []).map((o) => o.pdfTitle),
 ];
+const camposVideo = (v) => [...camposPropios(v), v.categoryLabel, v.level];
 
 // Nº de vídeos por tema (para los chips)
 const VIDEO_COUNTS = VIDEO_DATABASE.reduce((acc, v) => {
@@ -48,11 +48,11 @@ export default function VideoGallery({ onSelectVideo, filtro }) {
 
   const results = useMemo(() => {
     if (!listMode) return [];
-    return RECENT_VIDEOS.filter((v) =>
+    return byRelevance(RECENT_VIDEOS.filter((v) =>
       (category === 'all' || v.category === category) &&
       matchesCourse(v.level, course) &&
       matchesQuery(camposVideo(v), query)
-    );
+    ), camposPropios, query);
   }, [listMode, query, course, category]);
 
   const clearAll = () => {

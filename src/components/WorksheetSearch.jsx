@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { BookOpen, Search, ChevronDown, Download, Play } from 'lucide-react';
 import { WORKSHEETS } from '../data/videos.js';
-import { matchesQuery, matchesCourse } from '../utils/search.js';
+import { matchesQuery, matchesCourse, byRelevance } from '../utils/search.js';
 import FilterBar, { ChipRow } from './FilterBar.jsx';
 import ShareClassroom from './ShareClassroom.jsx';
 
@@ -107,11 +107,11 @@ export default function WorksheetSearch({ onSelectVideo, filtro }) {
 
   const results = useMemo(() => {
     if (!listMode) return [];
-    return WORKSHEETS.filter((w) =>
+    return byRelevance(WORKSHEETS.filter((w) =>
       (category === 'all' || w.category === category) &&
       matchesCourse(w.level, course) &&
       matchesQuery([w.title, w.desc, w.categoryLabel, w.level], query)
-    );
+    ), (w) => [w.title, w.desc], query);
   }, [listMode, query, course, category]);
 
   const clearAll = () => {
