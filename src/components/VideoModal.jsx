@@ -48,7 +48,9 @@ export default function VideoModal({ video, onClose }) {
           ></iframe>
         </div>
 
-        <div className="p-6 bg-slate-900 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        {/* Título arriba y botones debajo: con 4 botones en la misma fila el título
+            quedaba en una columna estrechísima. */}
+        <div className="p-6 bg-slate-900 flex flex-col gap-4">
           <div>
             <h3 className="font-bold text-white text-lg leading-snug mb-1">
               {video.title}
@@ -58,7 +60,7 @@ export default function VideoModal({ video, onClose }) {
             </p>
           </div>
 
-          <div className="flex flex-col sm:flex-row items-center gap-3 shrink-0">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap items-center gap-3">
             {video.pdfUrl && (
               <a 
                 href={video.pdfUrl}
