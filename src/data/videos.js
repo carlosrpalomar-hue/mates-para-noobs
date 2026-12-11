@@ -13,7 +13,7 @@
 //     { pdfUrl: '/ecuaciones-03-...-4eso.pdf', pdfLevel: '4º ESO',
 //       pdfTitle: '...', pdfDesc: '...', pdfInfo: 'Ejercicios + soluciones' },
 //   ]
-//   · En el reproductor aparece el botón "Otros cursos" con estas fichas.
+//   · En el reproductor, «Ejercicios PDF» abre una lista con todas las fichas del vídeo.
 //   · En el buscador de fichas cada una sale como una ficha más (con su curso).
 //   · Cada ficha lleva su propio pdfLevel (el curso de ESA ficha).
 //

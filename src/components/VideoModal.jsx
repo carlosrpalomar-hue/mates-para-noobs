@@ -1,11 +1,26 @@
 import React, { useEffect, useState } from 'react';
 import { X, BookOpen, Youtube, ExternalLink, ChevronDown } from 'lucide-react';
 import ShareClassroom from './ShareClassroom.jsx';
+import { COURSES, matchesCourse } from '../utils/search.js';
 
-// Modal reproductor con botón de descarga de PDF condicional
+const BOTON_FICHAS = 'inline-flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-500 border border-indigo-400/30 px-5 py-2.5 rounded-xl text-xs font-bold text-white transition-colors w-full sm:w-auto shadow-md shadow-indigo-600/20';
+
+// Posición del primer curso al que sirve una ficha ("2º/3º ESO" → 2º ESO), para ordenarlas.
+const ordenCurso = (level) => {
+  const i = COURSES.findIndex((c) => matchesCourse(level, c));
+  return i === -1 ? COURSES.length : i;
+};
+
+// Modal reproductor. Si el vídeo tiene una sola ficha, «Ejercicios (PDF)» la abre directamente;
+// si tiene varias (otherPdfs), abre una lista con todas, de menor a mayor curso.
 export default function VideoModal({ video, onClose }) {
-  const [showOthers, setShowOthers] = useState(false);
-  const others = video.otherPdfs || [];
+  const [showFichas, setShowFichas] = useState(false);
+  const fichas = video.pdfUrl
+    ? [
+        { pdfUrl: video.pdfUrl, pdfLevel: video.level, pdfTitle: video.pdfTitle || 'Ejercicios' },
+        ...(video.otherPdfs || []),
+      ].sort((a, b) => ordenCurso(a.pdfLevel) - ordenCurso(b.pdfLevel))
+    : [];
 
   useEffect(() => {
     const handleKeyDown = (e) => {
@@ -61,26 +76,28 @@ export default function VideoModal({ video, onClose }) {
           </div>
 
           <div className="flex flex-col sm:flex-row sm:flex-wrap items-center gap-3">
-            {video.pdfUrl && (
-              <a 
-                href={video.pdfUrl}
+            {fichas.length === 1 && (
+              <a
+                href={fichas[0].pdfUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-500 border border-indigo-400/30 px-5 py-2.5 rounded-xl text-xs font-bold text-white transition-colors w-full sm:w-auto shadow-md shadow-indigo-600/20"
+                className={BOTON_FICHAS}
               >
                 <BookOpen className="w-4 h-4" />
                 <span>Ejercicios (PDF)</span>
               </a>
             )}
-            {others.length > 0 && (
+            {fichas.length > 1 && (
               <button
                 type="button"
-                onClick={() => setShowOthers((v) => !v)}
-                aria-expanded={showOthers}
-                className="inline-flex items-center justify-center gap-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 px-5 py-2.5 rounded-xl text-xs font-bold text-slate-100 transition-colors w-full sm:w-auto"
+                onClick={() => setShowFichas((v) => !v)}
+                aria-expanded={showFichas}
+                aria-controls="fichas-del-video"
+                className={BOTON_FICHAS}
               >
-                <span>Otros cursos ({others.length})</span>
-                <ChevronDown className={`w-4 h-4 transition-transform ${showOthers ? 'rotate-180' : ''}`} />
+                <BookOpen className="w-4 h-4" />
+                <span>Ejercicios PDF ({fichas.length})</span>
+                <ChevronDown className={`w-4 h-4 transition-transform ${showFichas ? 'rotate-180' : ''}`} />
               </button>
             )}
             <a 
@@ -99,9 +116,9 @@ export default function VideoModal({ video, onClose }) {
           </div>
         </div>
 
-        {showOthers && others.length > 0 && (
-          <ul className="px-6 pb-6 bg-slate-900 flex flex-col gap-2" aria-label="Fichas para otros cursos">
-            {others.map((o) => (
+        {showFichas && fichas.length > 1 && (
+          <ul id="fichas-del-video" className="px-6 pb-6 bg-slate-900 flex flex-col gap-2" aria-label="Fichas de ejercicios por curso">
+            {fichas.map((o) => (
               <li key={o.pdfUrl} className="flex items-center gap-3 p-3 rounded-xl bg-slate-950 border border-slate-800">
                 <span className="shrink-0 px-2.5 py-1 rounded-lg border text-xs font-mono font-bold text-cyan-300 bg-cyan-500/10 border-cyan-500/30">
                   {o.pdfLevel}
