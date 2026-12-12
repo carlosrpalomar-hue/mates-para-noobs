@@ -253,11 +253,12 @@ def ancho(tex):
     return cm
 
 
-def juntar(filas, maximo=None):
+def juntar(filas, maximo=None, medida=None):
     """Pone seguidas en la misma línea las operaciones que caben en media página."""
+    medida = medida or ancho
     out = []
     for f in filas:
-        if out and ancho(out[-1]) + ancho(f) <= (maximo or ANCHO_COLUMNA):
+        if out and medida(out[-1]) + medida(f) <= (maximo or ANCHO_COLUMNA):
             out[-1] += " " + f
         else:
             out.append(f)
