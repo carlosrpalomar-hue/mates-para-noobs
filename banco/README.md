@@ -33,6 +33,8 @@ No forma parte de la web todavía: la página `/generador` usará lo que salga d
 - `recetas/aritmetica_23.py` y `ficha_aritmetica_23.py`: la ficha «Significado de las fracciones y fracciones equivalentes» (1º ESO), 1.ª de las 5 de fracciones.
   - Los dibujos (círculo, barra, rejilla) son TikZ; cada ejercicio con dibujo guarda también `dibujo` (forma, partes, coloreadas) para la web.
   - Los resultados salen con denominador de 12 como mucho: por eso los decimales de dos cifras son solo ,25 y ,75.
+- `recetas/ecuaciones_25.py` y `ficha_ecuaciones_25.py`: la ficha «Problemas de trasvases (tinajas)» (1º ESO).
+  - Como la de edades: cada problema da el enunciado, una tabla «Al principio · Después», la ecuación y la respuesta. Sin fracciones se resuelve con el motor de `ecuaciones_22`; con fracciones, con el de `ecuaciones_24`.
 - `recetas/ecuaciones_24.py` y `ficha_ecuaciones_24.py`: la ficha «Ecuaciones de primer grado con denominadores» (1º ESO).
   - Una fracción es `Q(k, den, *términos)`. La solución escribe todo sobre el m.c.m. (el factor en verde; un número suelto cuenta con denominador 1), quita los denominadores y sigue con el motor de `ecuaciones_21`; la comprobación se hace con las fracciones del enunciado.
 

@@ -121,6 +121,8 @@ def _sin_den(t, m):
         if len(terms) == 1 or c == 1:          # sin paréntesis si no hace falta
             return [(u[0], c * u[1]) for u in terms]
         return [P(c, *terms)]
+    if t[0] == "p":                          # un paréntesis sin fracción (lo usan los problemas de la Nº 114)
+        return [P(t[1] * m, *t[2])]
     return [(t[0], t[1] * m)]
 
 
