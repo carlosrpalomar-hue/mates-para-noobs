@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { Youtube, Search, Flame, Clock, ChevronDown } from 'lucide-react';
 import { VIDEO_DATABASE, RECENT_VIDEOS, POPULAR_VIDEOS } from '../data/videos.js';
-import { matchesQuery, matchesCourse, byRelevance } from '../utils/search.js';
+import { matchesQuery, videoMatchesCourse, byRelevance } from '../utils/search.js';
 import FilterBar, { ChipRow } from './FilterBar.jsx';
 import VideoCard from './VideoCard.jsx';
 
@@ -50,7 +50,7 @@ export default function VideoGallery({ onSelectVideo, filtro }) {
     if (!listMode) return [];
     return byRelevance(RECENT_VIDEOS.filter((v) =>
       (category === 'all' || v.category === category) &&
-      matchesCourse(v.level, course) &&
+      videoMatchesCourse(v, course) &&
       matchesQuery(camposVideo(v), query)
     ), camposPropios, query);
   }, [listMode, query, course, category]);

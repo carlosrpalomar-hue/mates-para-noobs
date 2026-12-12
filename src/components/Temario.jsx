@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Map, Search, Play, FileText, ArrowRight } from 'lucide-react';
 import { CATEGORIES, VIDEO_DATABASE, WORKSHEETS } from '../data/videos.js';
-import { COURSES, matchesCourse } from '../utils/search.js';
+import { COURSES, matchesCourse, videoMatchesCourse } from '../utils/search.js';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // TEMARIO: mapa ligero de cursos y temas.
@@ -29,7 +29,7 @@ function cursoGuardado() {
 const MAPA = Object.fromEntries(COURSES.map((c) => {
   const temas = CATEGORIES.map((t) => ({
     ...t,
-    videos: VIDEO_DATABASE.filter((v) => v.category === t.id && matchesCourse(v.level, c)).length,
+    videos: VIDEO_DATABASE.filter((v) => v.category === t.id && videoMatchesCourse(v, c)).length,
     fichas: WORKSHEETS.filter((w) => w.category === t.id && matchesCourse(w.level, c)).length,
   })).filter((t) => t.videos + t.fichas > 0);
   return [c, { temas, fichas: temas.reduce((n, t) => n + t.fichas, 0) }];

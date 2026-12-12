@@ -76,3 +76,10 @@ export function matchesCourse(levelStr, course) {
       return false;
   }
 }
+
+// Un vídeo sirve a un curso si está marcado para él o si tiene una ficha de ese curso
+// (otherPdfs). Así un alumno de 1º encuentra el vídeo de 2º/3º que explica sus fichas.
+export function videoMatchesCourse(video, course) {
+  return matchesCourse(video.level, course)
+    || (video.otherPdfs || []).some((o) => matchesCourse(o.pdfLevel, course));
+}
