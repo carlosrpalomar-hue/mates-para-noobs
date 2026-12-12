@@ -22,6 +22,7 @@ No forma parte de la web todavía: la página `/generador` usará lo que salga d
   Si en un paso se hacen dos cosas a la vez, cada una va en su color.
 - `recetas/aritmetica_05.py` y `ficha_aritmetica_05.py`: la ficha «Operaciones combinadas con números enteros». Cada tipo de ejercicio es un esquema de la ficha que se rellena con números al azar.
 - `recetas/aritmetica_25.py` y `ficha_aritmetica_25.py`: la ficha «Suma y resta de fracciones» (1º ESO), 3.ª de las 5 de fracciones.
+- `recetas/aritmetica_26.py` y `ficha_aritmetica_26.py`: la ficha «Multiplicación y división de fracciones» (1º ESO), 4.ª de las 5 de fracciones. Sus funciones `ancho`, `juntar` y `simplificado` (soluciones en horizontal y simplificar al final, poco a poco con números grandes) las usa también `aritmetica_25`.
   - Los ejercicios se escriben como texto (`"-1/2 + 2/3 - (-3/4) - 1/6"`) y `cadena()` los resuelve: quita los paréntesis con la regla de los signos, pasa a común denominador con `flechas()`, opera los numeradores y simplifica.
   - Cada línea va en el color de su paso, con la cuenta de los numeradores en la nota, y se comprueba con `Fraction` que vale lo mismo que el enunciado.
 - `recetas/aritmetica_24.py` y `ficha_aritmetica_24.py`: la ficha «Reducir a común denominador y comparar fracciones» (1º ESO), 2.ª de las 5 de fracciones.

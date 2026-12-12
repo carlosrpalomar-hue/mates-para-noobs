@@ -14,6 +14,7 @@ from math import gcd, lcm
 
 from recetas.aritmetica_23 import fr, nota, PASO
 from recetas.aritmetica_24 import flechas
+from recetas.aritmetica_26 import ANCHO_COLUMNA, ETIQ, ancho, etiqueta, juntar, simplificado
 
 MOTOR = None
 MENOS = "$-$"   # dentro de \text{} de las notas: el «−» Unicode no sale en la fuente
@@ -113,7 +114,8 @@ def col(c, x):
 
 
 def tabla(filas):
-    return (r"{\renewcommand{\arraystretch}{2.1}$\begin{array}[t]{@{}l@{\quad}l@{}}" + r" \\[3pt] ".join(filas)
+    """En horizontal, como aritmetica-26: pocas líneas, sin columna de notas."""
+    return (r"{\renewcommand{\arraystretch}{2.2}$\begin{array}[t]{@{}l@{}}" + r" \\[4pt] ".join(filas)
             + r"\end{array}$}")
 
 
@@ -127,72 +129,67 @@ def numeradores(terms):
     return (" ".join(partes) + f" = {total}").replace("-", MENOS)
 
 
+def suma_numeradores(terms, m):
+    """(-9 + 10)/12: los numeradores con su signo, sobre el denominador común."""
+    partes = []
+    for i, (op, a, _, _) in enumerate(terms):
+        v = op * a
+        partes.append(str(v) if i == 0 else (f"+ {v}" if v >= 0 else f"- {-v}"))
+    return f"\\dfrac{{{' '.join(partes)}}}{{{m}}}"
+
+
 def cadena(terms):
-    """Filas de la tabla con la resolución de una suma/resta de fracciones. Devuelve (filas, (num, den))."""
+    """Resolución en horizontal (como aritmetica-26):
+        m.c.m.(6, 4) = 12:   5/6 ⇄ 10/12   1/4 ⇄ 3/12        (las flechas, en su propia línea)
+        5/6 + 1/4 = 10/12 + 3/12 = (10 + 3)/12 = 13/12
+    Los paréntesis se quitan con la regla de los signos encima del «=»; al final se simplifica con
+    flechas (poco a poco si los números son grandes). Entre dos «=», siempre la expresión entera.
+    Devuelve (filas, (num, den))."""
     v0 = valor(terms)
-    filas, paso = [], 0
-
-    def fila(expr, txt, primera=False):
-        nonlocal paso
-        c = PASO[paso % 4]
-        filas.append(f"{'' if primera else '= '}{col(c, expr)} & {nota(c, txt)}")
-        paso += 1
-
-    primera = True
+    trozos = [escribir(terms)]
+    flech_fila = None
     # 1. Paréntesis: regla de los signos
     if any(par for *_, par in terms):
-        reglas = []
-        nuevos = []
+        reglas, nuevos = [], []
         for op, a, b, par in terms:
             if par:
                 nop = op * (1 if a > 0 else -1)
-                reglas.append(f"{'+' if op > 0 else MENOS} $\\cdot$ {MENOS} = {'+' if nop > 0 else MENOS}")
+                reglas.append(f"{'+' if op > 0 else '-'} \\cdot - = {'+' if nop > 0 else '-'}")
                 nuevos.append((nop, abs(a), b, False))
             else:
                 nuevos.append((op, a, b, par))
-        c = PASO[paso % 4]
-        filas.append(f"{escribir(terms, c)} & {nota(c, 'quitamos el paréntesis: ' + ', '.join(reglas))}")
-        paso += 1
-        primera = False
         terms = nuevos
         assert valor(terms) == v0
-    # 2. Común denominador
+        trozos.append(etiqueta(ETIQ, "paréntesis", r",\; ".join(reglas)) + " " + escribir(terms))
+    # 2. Común denominador, con las flechas en su propia línea
     dens = [t[2] for t in terms]
     m = lcm(*dens)
     if len(set(dens)) > 1:
         reales = [b for b in dens if b != 1]
         if len(set(reales)) > 1:
-            txt = "m.c.m." + f"({', '.join(str(b) for b in dict.fromkeys(reales))}) = {m}"
+            txt = f"\\text{{m.c.m.}}({', '.join(str(b) for b in dict.fromkeys(reales))}) = {m}"
         else:
-            txt = f"denominador común = {m}"
-        fila(escribir(terms), txt, primera)
-        primera = False
+            txt = f"\\text{{denominador común}} = {m}"
         flech = []
         for op, a, b, _ in terms:
             if b == m:
                 continue
-            s = ""  # las flechas, sin el signo: el signo se queda delante en la cadena
-            pre = f"{s}{abs(a)} = {s}" if b == 1 else s
-            flech.append(pre + flechas(abs(a), b, m))
-        # Las flechas ocupan las dos columnas, para no empujar las notas hacia la derecha.
-        # Con 4 fracciones que cambian, van de dos en dos para que quepan en la columna.
-        trozo = 2 if len(flech) > 3 else 3
-        for i in range(0, len(flech), trozo):
-            filas.append(r"\multicolumn{2}{@{\qquad}l@{}}{" + r" \qquad ".join(flech[i:i + trozo]) + "}")
+            flech.append((f"{abs(a)} = " if b == 1 else "") + flechas(abs(a), b, m))
+        # Caben dos grupos de flechas detrás del m.c.m.; si hay más, siguen debajo, de dos en dos.
+        flech_fila = [txt + r":\;\; " + r" \qquad ".join(flech[:2])]
+        for i in range(2, len(flech), 2):
+            flech_fila.append(r"\qquad " + r" \qquad ".join(flech[i:i + 2]))
         terms = [(op, a * (m // b), m, False) for op, a, b, _ in terms]
         assert valor(terms) == v0
-    # 3. Operamos los numeradores
+        trozos.append("= " + escribir(terms))
+    # 3. Operamos los numeradores y 4. simplificamos al final
     num = sum(op * a for op, a, _, _ in terms)
-    txt = ("mismo denominador: " if primera else "") + numeradores(terms)
-    fila(escribir(terms), txt, primera)
-    # 4. Simplificamos
+    trozos.append("= " + suma_numeradores(terms, m))
+    trozos.append("= " + simplificado(abs(num), m, num < 0))
     g = gcd(abs(num), m)
-    if g > 1 and num != 0:
-        fila(ftex(num, m), f"simplificamos (: {g})")
     n, d = num // g, m // g
     assert Fraction(n, d) == v0
-    filas.append(f"= \\res{{{ftex_res(n, d)}}} & ")
-    return filas, (n, d)
+    return (flech_fila or []) + juntar(trozos, ANCHO_COLUMNA - 1.5), (n, d)
 
 
 def enunciado(tipo, dato):
