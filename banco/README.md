@@ -33,6 +33,8 @@ No forma parte de la web todavía: la página `/generador` usará lo que salga d
 - `recetas/aritmetica_23.py` y `ficha_aritmetica_23.py`: la ficha «Significado de las fracciones y fracciones equivalentes» (1º ESO), 1.ª de las 5 de fracciones.
   - Los dibujos (círculo, barra, rejilla) son TikZ; cada ejercicio con dibujo guarda también `dibujo` (forma, partes, coloreadas) para la web.
   - Los resultados salen con denominador de 12 como mucho: por eso los decimales de dos cifras son solo ,25 y ,75.
+- `recetas/ecuaciones_27.py` y `ficha_ecuaciones_27.py`: la ficha «Problemas de fracciones del resto» (1º ESO).
+  - Cada problema es una lista de pasos (fracción de lo que queda o un número fijo); `tabla` escribe «Se va · Queda» y `plantear` saca la ecuación (lo que queda, una parte o la diferencia de dos partes), que se resuelve con el motor de `ecuaciones_24`.
 - `recetas/ecuaciones_26.py` y `ficha_ecuaciones_26.py`: la ficha «Problemas de depósitos con fracciones» (1º ESO).
   - Solo fracciones de la capacidad x, escritas como `Q(1, b, X(a))` (a·x/b). Cada problema da el enunciado, los datos, la ecuación (motor de `ecuaciones_24`) y la respuesta; el generador elige x para que todos los litros salgan enteros.
 - `recetas/ecuaciones_25.py` y `ficha_ecuaciones_25.py`: la ficha «Problemas de trasvases (tinajas)» (1º ESO).
