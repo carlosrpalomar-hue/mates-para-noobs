@@ -106,7 +106,7 @@ def tabla(xs, ys, nx="x", ny="y", mate=False):
     return r"{\renewcommand{\arraystretch}{1.25}$" + cuerpo + "$}"
 
 
-def plano(xr, yr, curvas=(), puntos=(), w=2.8, h=2.2, paso=(1, 1), etiq=None, nombres=("x", "y"), extra=""):
+def plano(xr, yr, curvas=(), puntos=(), w=2.8, h=2.2, paso=(1, 1), etiq=None, nombres=("x", "y"), extra="", rejilla=(1, 1)):
     """Plano con cuadrícula, ejes y números. curvas: [(lista de puntos, color, estilo)];
     puntos: [(x, y, etiqueta, color, posición)]."""
     x0, x1 = xr
@@ -117,7 +117,7 @@ def plano(xr, yr, curvas=(), puntos=(), w=2.8, h=2.2, paso=(1, 1), etiq=None, no
     ey = (0 if y0 <= 0 <= y1 else y0)
     o = [r"\begin{tikzpicture}[baseline=(base), every node/.style={inner sep=1pt}]",
          rf"\coordinate (base) at (0,{h:.3f});",
-         rf"\draw[mpnMuted!22, very thin, xstep={sx:.4f}, ystep={sy:.4f}] (0,0) grid ({w:.3f},{h:.3f});",
+         rf"\draw[mpnMuted!22, very thin, xstep={sx * rejilla[0]:.4f}, ystep={sy * rejilla[1]:.4f}] (0,0) grid ({w:.3f},{h:.3f});",
          rf"\draw[->, mpnMuted, thin] {P(x0, ey)} -- ({w + 0.18:.3f},{(ey - y0) * sy:.3f}) node[right] {{\tiny ${nombres[0]}$}};",
          rf"\draw[->, mpnMuted, thin] {P(ex, y0)} -- ({(ex - x0) * sx:.3f},{h + 0.18:.3f}) node[above] {{\tiny ${nombres[1]}$}};"]
     px, py = paso
