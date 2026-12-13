@@ -1,283 +1,205 @@
-"""Ejercicios de la ficha aritmetica-19 · Regla de tres inversa (1º y 2º ESO).
+"""Ejercicios de la ficha aritmetica-19 · Proporcionalidad inversa (1º y 2º ESO).
 
-Solo proporcionalidad inversa (la mezcla con la directa irá en una ficha aparte).
-- tabla: ¿son inversamente proporcionales? El producto de cada pareja sale siempre igual.
-- problema: regla de tres inversa con el esquema de dos filas: se multiplican los dos números de la misma fila
-  (azul) y se divide entre el otro (verde). La x puede ir a la derecha o a la izquierda (buscar="arriba").
-  Algunos llevan un paso antes o después.
+Nueva Nº 99 (13-12-2026), con el mismo modelo que la Nº 98 (directa):
+- Nivel 1 · tabla: completar una tabla de proporcionalidad inversa (huecos arriba y abajo) y dar la constante k,
+  que es el producto de cada pareja.
+- Nivel 2 · unidad: problemas sencillos por reducción a la unidad: primero lo que corresponde a 1 (se multiplica)
+  y después se divide.
+- Nivel 3 · problema: regla de tres inversa más difícil: la x a la izquierda o un paso más
+  (recetas/regla_de_tres_inversa.py, motor de la primera versión de esta ficha).
 """
 from fractions import Fraction as F
 
-from recetas.aritmetica_17 import arr, col, d, nota
+from recetas import regla_de_tres_inversa as R3
+from recetas.proporcionalidad_directa import AZUL, GRIS, arr, col, d, nota, tabla
 
 MOTOR = None
 
 FICHA = {
     "id": "aritmetica-19",
-    "titulo": "Regla de tres inversa",
+    "titulo": "Proporcionalidad inversa",
     "curso": "1º/2º ESO",
     "bloque": "Aritmética y Números",
     "instruccion": "Resuelve",
 }
 
-AZUL, VERDE, ROJO, GRIS, AMBAR = "mpnBlue", "mpnGreen", "mpnRed", "mpnMuted", "mpnAmberText"
-EUROS = {"€"}
 
-# ── Nivel 1: tablas ──
-def tabla(nombres, xs, ys):
-    fila = lambda nombre, vs: f"\\text{{{nombre}}} & " + " & ".join(d(v) for v in vs)
-    return (r"{\renewcommand{\arraystretch}{1.25}$\begin{array}{|l|" + "c|" * len(xs) + r"}\hline "
-            + fila(nombres[0], xs) + r" \\ \hline " + fila(nombres[1], ys) + r" \\ \hline\end{array}$}")
+# ── Nivel 1: completa la tabla y halla la constante ──
+def constante(xs, ys):
+    i = next(j for j, (x, y) in enumerate(zip(xs, ys)) if x is not None and y is not None)
+    return i, F(xs[i]) * ys[i]
 
 
 def sol_tabla(nombres, xs, ys):
-    prods = [F(x) * y for x, y in zip(xs, ys)]
-    k = prods[0]
-    partes = [f"{d(x)} \\cdot {d(y)} = " + col(VERDE if p == k else ROJO, d(p)) for x, y, p in zip(xs, ys, prods)]
-    filas = [r",\ \ ".join(partes) + " &"]
-    if all(p == k for p in prods):
-        filas.append(f"\\textbf{{Sí}},\\ k = \\res{{{d(k)}}} & {nota(VERDE, 'producto siempre igual')}")
-        return arr(filas), f"\\textbf{{Sí}},\\ k = \\res{{{d(k)}}}"
-    filas.append(f"\\textbf{{No}} & {nota(ROJO, 'producto distinto')}")
-    return arr(filas), r"\textbf{No}"
+    i, k = constante(xs, ys)
+    filas = [f"k = {d(xs[i])} \\cdot {d(ys[i])} = \\res{{{d(k)}}} & {nota(AZUL, 'la constante: arriba por abajo')}"]
+    faltan = []
+    for x, y in zip(xs, ys):
+        if y is None:
+            v = k / x
+            filas.append(f"{col(AZUL, d(k))} : {d(x)} = \\res{{{d(v)}}} & {nota(GRIS, 'k entre el de arriba')}")
+            faltan.append(v)
+        elif x is None:
+            v = k / y
+            filas.append(f"{col(AZUL, d(k))} : {d(y)} = \\res{{{d(v)}}} & {nota(GRIS, 'k entre el de abajo')}")
+            faltan.append(v)
+    resumen = f"$k = \\res{{{d(k)}}}$; " + ", ".join(f"$\\res{{{d(v)}}}$" for v in faltan)
+    return arr(filas), resumen, k, faltan
 
 
-# ── Niveles 2 y 3: problemas ──
-def T(texto, ua, ub, nota_, tipo="inversa", buscar="abajo", extra=None):
-    return {"texto": texto, "ua": ua, "ub": ub, "nota": nota_, "tipo": tipo, "buscar": buscar, "extra": extra}
-
-
-def extra_se_van(a, b, c, x):
-    """c obreros se van: antes se calculan los que quedan; después, cuántos días más."""
-    quedan = a - c
-    return ([f"{a} - {c} = {quedan}\\,\\text{{obreros}} & {nota(AMBAR, 'primero, los que quedan')}"], quedan,
-            [f"{d(x)} - {d(b)} = \\res{{{d(x - b)}}}\\,\\text{{días más}} & {nota(AMBAR, 'lo que tardan de más')}"], d(x - b), "días más")
-
-
-def extra_se_unen(a, b, c, x):
-    total = a + c
-    return ([f"{a} + {c} = {total}\\,\\text{{personas}} & {nota(AMBAR, 'primero, cuántos son')}"], total, [], None, None)
-
-
-def extra_minutos(a, b, c, x):
-    return ([], c, [f"{d(x)}\\,\\text{{h}} = {d(x)} \\cdot 60 = \\res{{{d(x * 60)}}}\\,\\text{{min}} & {nota(AMBAR, '1 h son 60 min')}"],
-            d(x * 60), "min")
-
-
-PLANTILLAS = {
-    # Nivel 2: inversa
-    "obreros": T("Cuatro obreros construyen un muro en {b} días. ¿Cuántos días tardarían {c} obreros?", "obreros", "días",
-                 "más obreros, menos días"),
-    "grifos": T("Con {a} grifos, un depósito se llena en {b} horas. ¿Cuánto tarda en llenarse con {c} grifos?", "grifos", "h",
-                "más grifos, menos horas"),
-    "viaje": T("A {a}~km/h, un viaje dura {b} horas. ¿Cuánto dura el mismo viaje a {c}~km/h?", "km/h", "h",
-               "más velocidad, menos horas"),
-    "vacas": T("El pienso de una granja alcanza para {a} vacas durante {b} días. ¿Para cuántos días alcanza si hay {c} vacas?",
-               "vacas", "días", "más vacas, menos días"),
-    "regalo": T("Seis amigos pagan {b}~€ cada uno por un regalo. Si fueran {c} amigos, ¿cuánto pagaría cada uno?", "amigos", "€",
-                "más amigos, menos euros cada uno"),
-    "pintores": T("Tres pintores tardan {b} días en pintar un colegio. ¿Cuánto tardarían {c} pintores?", "pintores", "días",
-                  "más pintores, menos días"),
-    # Nivel 3: inversa con la x a la izquierda o con un paso más
-    "caudal": T("Echando {a} litros por minuto, un grifo llena un depósito en {b} minutos. ¿Cuánto tardaría echando {c} litros por minuto?",
-                "L/min", "min", "más L/min, menos minutos"),
-    "cajas": T("Para guardar unos libros, si se ponen {a} libros por caja hacen falta {b} cajas. ¿Cuántas cajas hacen falta con {c} libros por caja?",
-               "libros/caja", "cajas", "más libros por caja, menos cajas"),
-    "se-van": T("Cinco obreros tardan {b} días en arreglar una calle. Si se van {c} obreros, ¿cuántos días más que antes tardan?",
-                "obreros", "días", "menos obreros, más días", extra=extra_se_van),
-    "excursion": T("Ocho excursionistas tienen comida para {b} días. Si se unen {c} más, ¿para cuántos días tienen comida?",
-                   "personas", "días", "más personas, menos días", extra=extra_se_unen),
-    "ciclista": T("A {a}~km/h, un ciclista tarda {b} horas en hacer una ruta. ¿A qué velocidad tiene que ir para tardarla en {c} horas?",
-                  "km/h", "h", "menos horas, más velocidad", buscar="arriba"),
-    "tren": T("Un tren a {a}~km/h tarda {b} horas en un recorrido. ¿Cuántos minutos tarda a {c}~km/h?", "km/h", "h",
-              "más velocidad, menos horas", extra=extra_minutos),
+# ── Nivel 2: reducción a la unidad (inversa) ──
+# (enunciado con {a} {b} {c}, lo que es «1», plural de la magnitud de arriba, unidad del resultado, euros, a fijo)
+UNIDAD = {
+    "obreros": ("Cuatro obreros construyen un muro en {b} días. ¿Cuántos días tardarían {c} obreros?",
+                "1 obrero", "obreros", "días", False, 4),
+    "grifos": ("Con {a} grifos iguales, un depósito se llena en {b} horas. ¿Cuántas horas tarda en llenarse con {c} grifos?",
+               "1 grifo", "grifos", "h", False, None),
+    "pintores": ("Tres pintores tardan {b} días en pintar un colegio. ¿Cuántos días tardarían {c} pintores?",
+                 "1 pintor", "pintores", "días", False, 3),
+    "vacas": ("El pienso de una granja alcanza para {a} vacas durante {b} días. ¿Para cuántos días alcanza si hay {c} vacas?",
+              "1 vaca", "vacas", "días", False, None),
+    "regalo": ("Seis amigos pagan {b}~€ cada uno por un regalo. Si fueran {c} amigos, ¿cuánto pagaría cada uno?",
+               "1 amigo", "amigos", "€", True, 6),
+    "bizcocho": ("Un bizcocho se parte en {a} trozos iguales de {b}~g. ¿Cuánto pesaría cada trozo si se partiera en {c} trozos?",
+                 "1 trozo", "trozos", "g", False, None),
 }
-FIJO_A = {"obreros": 4, "regalo": 6, "pintores": 3, "se-van": 5, "excursion": 8}
 
 
-def c_real(p, a, c):
-    t = PLANTILLAS[p]
-    return t["extra"](a, 0, c, F(0))[1] if t["extra"] in (extra_se_van, extra_se_unen) else c
+def calc_unidad(p, a, b, c):
+    uno = F(a) * b
+    return uno, uno / c
 
 
-def calcula(p, a, b, c):
-    t = PLANTILLAS[p]
-    c2 = c_real(p, a, c)
-    if t["tipo"] == "inversa":
-        return F(a) * b / c2
-    return F(c2) * b / a
+def enunciado_unidad(p, a, b, c):
+    t = UNIDAD[p]
+    assert t[5] in (None, a)
+    return t[0].format(a=d(a), b=d(b, t[4]), c=d(c))
 
 
-def lab(v, u):
-    return f"{d(v, u in EUROS)}\\,\\text{{{u}}}"
-
-
-def pinta(v, u, c):
-    s = d(v, u in EUROS)
-    return f"{col(c, s)}\\,\\text{{{u}}}"
-
-
-def esquema(t, a, b, c2):
-    ua, ub = t["ua"], t["ub"]
-    if t["tipo"] == "inversa" and t["buscar"] == "arriba":
-        filas = [(pinta(a, ua, AZUL), pinta(b, ub, AZUL)), ("x", pinta(c2, ub, VERDE))]
-    elif t["tipo"] == "inversa":
-        filas = [(pinta(a, ua, AZUL), pinta(b, ub, AZUL)), (pinta(c2, ua, VERDE), "x")]
-    else:
-        filas = [(pinta(a, ua, VERDE), pinta(b, ub, AZUL)), (pinta(c2, ua, AZUL), "x")]
-    return r"\begin{array}[t]{@{}r@{\ \ \longrightarrow\ \ }l@{}}" + r" \\ ".join(f"{i} & {j}" for i, j in filas) + r"\end{array}"
-
-
-def solucion_p(p, a, b, c):
-    t = PLANTILLAS[p]
-    eur = t["ub"] in EUROS
-    x = calcula(p, a, b, c)
-    ux = t["ua"] if t["buscar"] == "arriba" else t["ub"]   # unidad de la x
-    pre, c2, post, final, uf = [], c, [], None, ux
-    if t["extra"]:
-        pre, c2, post, final, uf = t["extra"](a, b, c, x)
-    filas = list(pre)
-    filas.append(esquema(t, a, b, c2) + f" & {nota(AZUL if t['tipo'] == 'inversa' else VERDE, t['nota'] + ': ' + t['tipo'])}")
-    if t["tipo"] == "inversa":
-        arriba, abajo, n_ = (a, b), c2, "misma fila y se divide"
-    else:
-        arriba, abajo, n_ = (c2, b), a, "en cruz y se divide"
-    frac = f"\\dfrac{{{col(AZUL, d(arriba[0]))} \\cdot {col(AZUL, d(arriba[1], eur))}}}{{{col(VERDE, d(abajo))}}}"
-    medio = f" = \\dfrac{{{d(F(arriba[0]) * arriba[1], eur)}}}{{{d(abajo)}}}"
-    xs = d(x, eur)
-    if post:
-        filas.append(f"x = {frac}{medio} = {xs}\\,\\text{{{ux}}} & {nota(GRIS, n_)}")
-        filas += post
-    else:
-        filas.append(f"x = {frac}{medio} = \\res{{{xs}}}\\,\\text{{{ux}}} & {nota(GRIS, n_)}")
-        final, uf = xs, ux
-    return arr(filas), f"$\\res{{{final}}}\\,\\text{{{uf}}}$"
-
-
-def enunciado_p(p, a, b, c):
-    t = PLANTILLAS[p]
-    return t["texto"].format(a=d(a), b=d(b, t["ub"] in EUROS), c=d(c))
+def sol_unidad(p, a, b, c):
+    _, uno_txt, plural, u, eur, _ = UNIDAD[p]
+    uno, res = calc_unidad(p, a, b, c)
+    filas = [f"\\text{{{uno_txt}:}}\\ {d(a)} \\cdot {d(b, eur)} = {col(AZUL, d(uno, eur))}\\,\\text{{{u}}} & "
+             f"{nota(AZUL, 'primero, 1: se multiplica')}",
+             f"\\text{{{d(c)} {plural}:}}\\ {col(AZUL, d(uno, eur))} : {d(c)} = \\res{{{d(res, eur)}}}\\,\\text{{{u}}} & "
+             f"{nota(GRIS, 'después, se divide')}"]
+    return arr(filas), f"$\\res{{{d(res, eur)}}}\\,\\text{{{u}}}$"
 
 
 def solucion(tipo, *dato):
     if tipo == "tabla":
-        sol, res = sol_tabla(*dato)
-        return tabla(*dato), sol, f"${res}$"
-    sol, res = solucion_p(*dato)
-    return enunciado_p(*dato), sol, res
+        nombres, xs, ys = dato
+        sol, res, _, _ = sol_tabla(nombres, xs, ys)
+        return tabla(nombres, xs, ys), sol, res
+    if tipo == "unidad":
+        sol, res = sol_unidad(*dato)
+        return enunciado_unidad(*dato), sol, res
+    if tipo == "problema":
+        return R3.solucion("problema", *dato)
+    raise ValueError(tipo)
 
 
+OBR, GRI, PER, VEL, AMI, LIB = (("Obreros", "Días"), ("Grifos", "Horas"), ("Personas", "Días"),
+                                ("Velocidad (km/h)", "Tiempo (h)"), ("Amigos", "Euros cada uno"), ("Libros por caja", "Cajas"))
 EJERCICIOS = {
-    # Nivel 1: ¿son inversamente proporcionales? Si lo son, la constante
-    1: ("tabla", ("Obreros", "Días"), (2, 4, 8), (12, 6, 3)),
-    2: ("tabla", ("Grifos", "Horas"), (1, 2, 3), (12, 6, 4)),
-    3: ("tabla", ("Personas", "Días"), (2, 4, 5), (10, 5, 3)),
-    4: ("tabla", ("Velocidad (km/h)", "Tiempo (h)"), (30, 60, 90), (6, 3, 2)),
-    5: ("tabla", ("Amigos", "Euros cada uno"), (2, 3, 6), (30, 20, 10)),
-    6: ("tabla", ("Libros por caja", "Cajas"), (5, 10, 20), (8, 4, 3)),
-    # Nivel 2: regla de tres inversa
-    7: ("problema", "obreros", 4, 6, 8),
-    8: ("problema", "grifos", 3, 8, 4),
-    9: ("problema", "viaje", 60, 4, 80),
-    10: ("problema", "vacas", 20, 15, 30),
-    11: ("problema", "regalo", 6, 15, 9),
-    12: ("problema", "pintores", 3, 10, 4),
-    # Nivel 3: la x a la izquierda o un paso más
-    13: ("problema", "caudal", 12, 25, 20),
-    14: ("problema", "cajas", 12, 15, 20),
-    15: ("problema", "se-van", 5, 12, 2),
-    16: ("problema", "excursion", 8, 9, 4),
-    17: ("problema", "ciclista", 15, 4, 3),
-    18: ("problema", "tren", 90, 2, 120),
+    # Nivel 1: completa la tabla y halla la constante
+    1: ("tabla", OBR, (1, 2, None, 8), (24, None, 6, None)),
+    2: ("tabla", GRI, (2, 3, None, 9), (18, None, 6, None)),
+    3: ("tabla", PER, (3, 4, None, 12), (20, None, 10, None)),
+    4: ("tabla", VEL, (40, 60, None, 120), (6, None, 3, None)),
+    5: ("tabla", AMI, (2, None, 5, None), (30, 20, None, 10)),
+    6: ("tabla", LIB, (None, 10, 15, None), (18, None, 6, 3)),
+    # Nivel 2: problemas sencillos (reducción a la unidad)
+    7: ("unidad", "obreros", 4, 9, 6),
+    8: ("unidad", "grifos", 2, 12, 3),
+    9: ("unidad", "pintores", 3, 12, 4),
+    10: ("unidad", "vacas", 20, 30, 24),
+    11: ("unidad", "regalo", 6, 10, 4),
+    12: ("unidad", "bizcocho", 8, 60, 12),
+    # Nivel 3: regla de tres inversa, más difíciles
+    13: ("problema", "caudal", 15, 20, 12),
+    14: ("problema", "cajas", 24, 10, 20),
+    15: ("problema", "ciclista", 18, 5, 6),
+    16: ("problema", "se-van", 5, 6, 2),
+    17: ("problema", "excursion", 8, 15, 4),
+    18: ("problema", "tren", 80, 3, 120),
 }
 
 
 # ---------------------------------------------------------------------------
 # Recetas para el generador de exámenes
 # ---------------------------------------------------------------------------
-TABLAS = [("Obreros", "Días"), ("Grifos", "Horas"), ("Personas", "Días"), ("Velocidad (km/h)", "Tiempo (h)"), ("Amigos", "Euros cada uno")]
+PARES = [OBR, GRI, PER, VEL, AMI, LIB, ("Vacas", "Días")]
 
 
 def nivel1(r):
-    k = r.choice([12, 18, 24, 30, 36, 48, 60, 72])
-    divs = [n for n in range(1, k + 1) if k % n == 0 and n <= 12]
-    xs = tuple(sorted(r.sample(divs, 3)))
+    k = r.choice([12, 18, 24, 30, 36, 40, 48, 60, 72, 90, 120])
+    divs = [n for n in range(1, k + 1) if k % n == 0 and n <= 30]
+    xs = sorted(r.sample(divs, 4))
     ys = [k // x for x in xs]
-    if r.random() < 0.35:
-        ys[2] += r.choice([-1, 1])
-    return ("tabla", r.choice(TABLAS), xs, tuple(ys))
+    xs, ys = list(xs), list(ys)
+    completa = r.randrange(3)
+    for j in range(4):
+        if j == completa:
+            continue
+        if r.random() < 0.35:
+            xs[j] = None
+        else:
+            ys[j] = None
+    return ("tabla", r.choice(PARES), tuple(xs), tuple(ys))
 
 
-NIVEL = {2: ["obreros", "grifos", "viaje", "vacas", "regalo", "pintores"],
-         3: ["caudal", "cajas", "se-van", "excursion", "ciclista", "tren"]}
+def nivel2(r):
+    p = r.choice(list(UNIDAD))
+    a = UNIDAD[p][5] or {"vacas": r.randrange(10, 65, 5), "bizcocho": r.choice([6, 8, 10, 12])}.get(p, r.randrange(2, 7))
+    b = {"bizcocho": r.choice(range(20, 101, 10)), "regalo": r.randrange(5, 31)}.get(p, r.randrange(2, 31))
+    c = r.randrange(2, 13) if p != "vacas" else r.randrange(10, 65, 5)
+    return ("unidad", p, a, b, c)
 
 
-def problema(r, nivel):
-    p = r.choice(NIVEL[nivel])
-    a = FIJO_A.get(p) or {"viaje": r.randrange(40, 130, 10), "tren": r.randrange(60, 160, 10)}.get(p, r.randrange(2, 31))
-    b = r.randrange(2, 31)
-    if p in ("viaje", "tren"):
-        c = r.randrange(40, 160, 10)
-        b = r.randrange(1, 7)
-    elif p == "caudal":
-        a, b, c = r.randrange(5, 31), r.randrange(5, 61), r.randrange(5, 31)
-    elif p == "ciclista":
-        a, b, c = r.randrange(10, 31), r.randrange(2, 7), r.randrange(2, 7)
-    elif p == "se-van":
-        c = r.randrange(1, a - 1) if a > 2 else 1
-    elif p == "excursion":
-        c = r.randrange(1, 13)
-    elif p == "vacas":
-        a, c = r.randrange(10, 65, 5), r.randrange(10, 65, 5)
-    elif p == "grifos":
-        a, c = r.randrange(2, 7), r.randrange(2, 9)
-    elif p == "cajas":
-        a, c = r.randrange(5, 31), r.randrange(5, 31)
-    else:   # obreros, pintores, amigos: grupos pequeños
-        c = r.randrange(2, 13)
-    return ("problema", p, a, b, c)
+def nivel3(r):
+    return R3.problema(r, 3)
 
 
 RECETAS = [
-    {"id": "son-inversamente-proporcionales", "nivel": 1, "ejemplos": [1, 2, 3, 4, 5, 6],
-     "descripcion": "¿Son inversamente proporcionales? Constante de proporcionalidad inversa", "crear": nivel1},
-    {"id": "regla-de-tres-inversa", "nivel": 2, "ejemplos": [7, 8, 9, 10, 11, 12],
-     "descripcion": "Problemas de regla de tres inversa", "crear": lambda r: problema(r, 2)},
-    {"id": "inversa-x-izquierda-o-un-paso-mas", "nivel": 3, "ejemplos": [13, 14, 15, 16, 17, 18],
-     "descripcion": "Regla de tres inversa con la x a la izquierda o con un paso más", "crear": lambda r: problema(r, 3)},
+    {"id": "tabla-inversa-y-constante", "nivel": 1, "ejemplos": [1, 2, 3, 4, 5, 6],
+     "descripcion": "Completa la tabla de proporcionalidad inversa y halla la constante", "crear": nivel1},
+    {"id": "problemas-sencillos-inversa", "nivel": 2, "ejemplos": [7, 8, 9, 10, 11, 12],
+     "descripcion": "Problemas sencillos de proporcionalidad inversa (reducción a la unidad)", "crear": nivel2},
+    {"id": "regla-de-tres-inversa", "nivel": 3, "ejemplos": [13, 14, 15, 16, 17, 18],
+     "descripcion": "Regla de tres inversa: la x a la izquierda o un paso más", "crear": nivel3},
 ]
 
 
 def valido(receta, item, lineas=None, resultado=None):
-    if item[0] != "problema":
-        return True
-    _, p, a, b, c = item
-    if c == a and p not in ("se-van", "excursion"):
-        return False
+    tipo = item[0]
     try:
-        x = calcula(p, a, b, c)
-        solucion(*item)
-    except (ValueError, ZeroDivisionError):
+        if tipo == "tabla":
+            _, nombres, xs, ys = item
+            _, _, k, faltan = sol_tabla(nombres, xs, ys)
+            return len(faltan) >= 3 and all(v.denominator == 1 and v > 0 for v in faltan)
+        if tipo == "unidad":
+            _, p, a, b, c = item
+            uno, res = calc_unidad(p, a, b, c)
+            d(res, True)
+            if c == a or res <= 1:
+                return False
+            if UNIDAD[p][3] in ("días", "h"):
+                return (2 * res).denominator == 1
+            return res.denominator == 1 or UNIDAD[p][4]
+        return R3.valido(None, item)
+    except (ValueError, StopIteration, ZeroDivisionError):
         return False
-    if b < 2 or x <= 1:   # nada de «1 horas» ni «1 días»
-        return False
-    if PLANTILLAS[p]["ub"] == "cajas":
-        return x.denominator == 1
-    if p == "ciclista":
-        return x.denominator == 1 and x <= 40
-    if PLANTILLAS[p]["ub"] in ("h", "días", "min"):
-        return (2 * x).denominator == 1 and (p != "se-van" or x > b)   # enteros o y media
-    return x > 0
 
 
 def ejercicio(receta, item):
     if not valido(receta, item):
         return None
     try:
-        e, sol, res = solucion(*item)
+        enunciado, sol, resumen = solucion(*item)
     except ValueError:
         return None
-    return {"enunciado": e, "solucion": sol, "resumen": res}
+    return {"enunciado": enunciado, "solucion": sol, "resumen": resumen}
 
 
 FICHA_APROBADA = EJERCICIOS

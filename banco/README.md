@@ -66,7 +66,8 @@ No forma parte de la web todavía: la página `/generador` usará lo que salga d
   - Nivel 1: ¿directa, inversa o ninguna? Situaciones y tablas (primero el cociente; si no, el producto).
   - Problemas: la nota dice primero si es directa (verde) o inversa (azul); directa en cruz, inversa la misma fila.
   - Pasos extra con `pre` (horas a minutos, los que quedan) y `post` (lo que sobra, horas y minutos).
-- `recetas/aritmetica_19.py` y `ficha_aritmetica_19.py`: la ficha «Regla de tres inversa» (1º y 2º ESO), solo inversa.
+- `recetas/aritmetica_19.py` y `ficha_aritmetica_19.py`: la ficha «Proporcionalidad inversa» (1º/2º ESO), rehecha el 13-12-2026 con el modelo de la 98: tablas con huecos y constante (el producto), reducción a la unidad y regla de tres inversa (de `regla_de_tres_inversa`).
+- `recetas/regla_de_tres_inversa.py`: la primera versión de la Nº 99 («Regla de tres inversa»); sus plantillas dan el nivel 3 de la nueva.
   - Nivel 1: tablas, ¿el producto sale siempre igual? (con huecos). Niveles 2 y 3: problemas con el esquema de dos filas.
   - En la inversa se multiplica la misma fila (azul) y se divide entre el otro (verde); la x puede ir a la izquierda (`buscar="arriba"`).
   - Pasos extra: obreros que se van, personas que se unen, pasar horas a minutos.
