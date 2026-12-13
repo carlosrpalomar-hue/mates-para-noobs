@@ -21,6 +21,7 @@ No forma parte de la web todavía: la página `/generador` usará lo que salga d
 
   Si en un paso se hacen dos cosas a la vez, cada una va en su color.
 - `recetas/aritmetica_05.py` y `ficha_aritmetica_05.py`: la ficha «Operaciones combinadas con números enteros». Cada tipo de ejercicio es un esquema de la ficha que se rellena con números al azar.
+- `recetas/aritmetica_28.py` y `ficha_aritmetica_28.py`: la ficha «Potencias y raíces: propiedades» (2º ESO). El motor de la `aritmetica_14` generalizado a bases fraccionarias (`Fraction`); en el nivel 3, `reescribe` pone primero cada base como potencia de la base común (4 = 2², 4/9 = (2/3)²).
 - `recetas/aritmetica_25.py` y `ficha_aritmetica_25.py`: la ficha «Suma y resta de fracciones» (1º ESO), 3.ª de las 5 de fracciones.
 - `recetas/aritmetica_26.py` y `ficha_aritmetica_26.py`: la ficha «Multiplicación y división de fracciones» (1º ESO), 4.ª de las 5 de fracciones. Sus funciones `ancho`, `juntar` y `simplificado` (soluciones en horizontal y simplificar al final, poco a poco con números grandes) las usa también `aritmetica_25`.
 - `recetas/aritmetica_27.py` y `ficha_aritmetica_27.py`: la ficha «Operaciones combinadas con fracciones» (1º ESO), 5.ª y última de las de fracciones (adapta la Nº 82 sin potencias ni raíces). Lee la expresión como un árbol (paréntesis y corchetes) y la resuelve en vertical, un paso por línea con su color y su nota a la derecha.
