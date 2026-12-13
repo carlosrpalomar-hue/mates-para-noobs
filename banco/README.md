@@ -21,6 +21,7 @@ No forma parte de la web todavía: la página `/generador` usará lo que salga d
 
   Si en un paso se hacen dos cosas a la vez, cada una va en su color.
 - `recetas/aritmetica_05.py` y `ficha_aritmetica_05.py`: la ficha «Operaciones combinadas con números enteros». Cada tipo de ejercicio es un esquema de la ficha que se rellena con números al azar.
+- `recetas/aritmetica_30.py` y `ficha_aritmetica_30.py`: la ficha «Repartos proporcionales» (2º ESO). Directo: k = total / suma de partes (se simplifican antes las partes con divisor común) y a cada uno sus partes por k. Inverso: k = total / suma de las inversas (con el m.c.m.) y a cada uno k por su inversa. Nivel 3: `parte` (se sabe lo de uno; en el inverso k = lo que le toca · su número) y `dif` (la diferencia entre dos).
 - `recetas/aritmetica_29.py` y `ficha_aritmetica_29.py`: la ficha «Regla de tres compuesta» (2º ESO). Esquema con la fila de la x arriba; x/dato = producto de las otras fracciones de arriba a abajo, a la inversa se le da la vuelta, y se despeja. Plantillas con 3 o 4 magnitudes, paso previo (`pre`: llegan más) o posterior (`post`: cuántos días menos).
 - `recetas/aritmetica_28.py` y `ficha_aritmetica_28.py`: la ficha «Potencias y raíces: propiedades» (2º ESO). El motor de la `aritmetica_14` generalizado a bases fraccionarias (`Fraction`); en el nivel 3, `reescribe` pone primero cada base como potencia de la base común (4 = 2², 4/9 = (2/3)²).
 - `recetas/aritmetica_25.py` y `ficha_aritmetica_25.py`: la ficha «Suma y resta de fracciones» (1º ESO), 3.ª de las 5 de fracciones.
