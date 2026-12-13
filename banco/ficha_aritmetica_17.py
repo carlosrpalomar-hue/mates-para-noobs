@@ -1,5 +1,7 @@
-"""Escribe la ficha aritmetica-17 (Magnitudes directamente proporcionales, 1º ESO). Ficha 1 de las 3 de proporcionalidad.
+"""Escribe la ficha aritmetica-17 (Razón, proporción y magnitudes proporcionales, 1º y 2º ESO).
 
+Nueva Nº 97 (13-12-2026): introducción al bloque de proporcionalidad. La primera versión (tablas y reducción
+a la unidad) pasa a la ficha de proporcionalidad directa (Nº 98).
 Los ejercicios están elegidos a mano; las soluciones las calcula recetas/aritmetica_17.py.
 Uso: python ficha_aritmetica_17.py <tex_con_preambulo> <salida.tex>
 """
@@ -8,81 +10,96 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.stdout.reconfigure(encoding="utf-8")
-from recetas.aritmetica_17 import EJERCICIOS, hueco, solucion, tabla
+from recetas.aritmetica_17 import EJERCICIOS, hueco, solucion
 
 PREAMBULO, SALIDA = sys.argv[1], sys.argv[2]
 
 SOL = {i: solucion(*e) for i, e in EJERCICIOS.items()}
-EJ_DATO = ("completa", ("Kilos", "Precio (€)"), (2, 5, None), (6, None, 21))
-EJ_TABLA, EJ_SOL, _ = solucion(*EJ_DATO)
+EJ_ENUN, EJ_SOL, _ = solucion("termino", 2, 5, None, 15)
 
 
 def bloque(titulo, desc, ini, fin_, ncol=2):
-    cuerpo = "".join(f"  \\item \\begin{{minipage}}[t]{{\\linewidth}}\\raggedright {SOL[i][1]}\\end{{minipage}}\n\\vspace{{2pt}}\n" for i in range(ini, fin_ + 1))
+    cuerpo = "".join(f"  \\item \\begin{{minipage}}[t]{{\\linewidth}}\\raggedright {SOL[i][1]}\\end{{minipage}}\n\\vspace{{3pt}}\n"
+                     for i in range(ini, fin_ + 1))
     return (f"\\nivel{{{titulo}}}{{{desc}}}\n"
             f"\\begin{{multicols}}{{{ncol}}}\\raggedcolumns\\raggedright\\widowpenalty=10000 \\clubpenalty=10000\n"
             f"\\begin{{soluciones}}{{{ini}}}\n" + cuerpo + "\\end{soluciones}\n\\end{multicols}\n\n")
 
 
-HUECOS = {**{i: f"\\par\\vspace{{4pt}}¿Proporcionales? {hueco(1.2)} \\quad $k =$ {hueco(1.2)}" for i in range(1, 7)},
-          **{i: "" for i in range(7, 13)},
-          **{i: "" for i in range(13, 19)}}   # los problemas se resuelven en el cuaderno: sin hueco
-caja = lambda i: f"\\begin{{minipage}}[t]{{\\linewidth}}{SOL[i][0]}{HUECOS[i]}\\end{{minipage}}"
-items = lambda a, b: "".join(f"  \\item {caja(i)}\n\\vspace{{4pt}}\n" for i in range(a, b + 1))
-items_problema = lambda a, b: "".join(f"  \\item {SOL[i][0]}{HUECOS[i]}\n" for i in range(a, b + 1))
+def respuesta(i):
+    """Hueco para responder en la ficha (todas las respuestas son directas)."""
+    tipo = EJERCICIOS[i][0]
+    if tipo == "razon":
+        # al final de la línea, a la derecha; si no cabe, en la línea siguiente, también a la derecha (truco del TeXbook)
+        return (f"{{\\unskip\\nobreak\\hfil\\penalty50\\hskip1em\\hbox{{}}\\nobreak\\hfill"
+                f"\\mbox{{Razón: {hueco(1.4)}}}\\parfillskip=0pt\\par}}")
+    if tipo == "termino":
+        return f" \\enspace $x =$ {hueco(1.2)}"
+    if tipo == "ordena":
+        return f"\\par\\nobreak\\vspace{{3pt}}{hueco(3)}"
+    if tipo in ("forman", "serie"):
+        return f" \\enspace {hueco(1.6)}"
+    return f"\\par\\nobreak\\vspace{{2pt}}{hueco(2.4)}"
+
+
+items = lambda a, b: "".join(f"  \\item {SOL[i][0]}{respuesta(i)}\n" for i in range(a, b + 1))
+
+V, A, R = (lambda t: rf"{{\color{{mpnGreen}}{t}}}"), (lambda t: rf"{{\color{{mpnBlue}}{t}}}"), (lambda t: rf"{{\color{{mpnRed}}{t}}}")
+VISTAZO = (r"{\footnotesize\textbf{Proporción: productos en cruz}}\par\vspace{3pt}"
+           r"$\dfrac{2}{3} = \dfrac{4}{6} \;\Rightarrow\; 2 \cdot 6 = " + V("12") + r" = 3 \cdot 4$"
+           r"\par\vspace{6pt}{\footnotesize\textbf{¿Directa, inversa o ninguna?}}\par\vspace{3pt}"
+           r"{\footnotesize\renewcommand{\arraystretch}{1.25}\begin{tabular}{@{}l@{\;$\to$\;}l@{}}"
+           r"doble $\to$ doble & " + V(r"\textbf{directa}") + r"\\"
+           r"doble $\to$ mitad & " + A(r"\textbf{inversa}") + r"\\"
+           r"ni lo uno ni lo otro & " + R(r"\textbf{ninguna}") + r"\end{tabular}}")
 
 zona = r"""\begin{document}
 
 % =====================================================================
 %  ZONA EDITABLE: rellenar solo lo marcado con [ ... ]
 % =====================================================================
-% Organización interna (no se imprime): Ficha Nº 97 · aritmetica-17
+% Organización interna (no se imprime): Ficha Nº 97 · aritmetica-17 (nueva versión, 13-12-2026)
 
 \datosficha
   {Aritmética y Números}
-  {1º ESO}
-  {Magnitudes directamente proporcionales}
-  {Reconoce si dos magnitudes son directamente proporcionales, calcula la constante de proporcionalidad, completa tablas y resuelve problemas por reducción a la unidad, en 18 ejercicios con soluciones.}
+  {1º/2º ESO}
+  {Razón, proporción y magnitudes proporcionales}
+  {Escribe razones, comprueba proporciones, halla el término desconocido y la constante, y reconoce si dos magnitudes son directa o inversamente proporcionales, en 18 ejercicios con soluciones.}
 
 \cabecera
 
 \cuadrorepaso
   {%
-    \item \textbf{Directamente proporcionales:} si una se multiplica por $2$, por $3$... la otra también. Más kilos, más precio, y en la misma proporción.
-    \item \textbf{Constante de proporcionalidad $k$:} dividiendo cada valor de abajo entre el de arriba sale \textbf{siempre lo mismo}.
-    \item \textbf{Completar una tabla:} de arriba a abajo se \textbf{multiplica} por $k$; de abajo a arriba se \textbf{divide} entre $k$.
-    \item \textbf{Reducción a la unidad:} primero se calcula lo que vale $1$ (dividiendo) y luego se multiplica o se divide.
+    \item \textbf{Razón:} es el cociente entre dos cantidades, $\frac{a}{b}$. El primero que se nombra va arriba: chicos y chicas, $\frac{\text{chicos}}{\text{chicas}}$.
+    \item \textbf{Proporción:} es la igualdad de dos razones, $\frac{a}{b} = \frac{c}{d}$. Se cumple si los productos en cruz son iguales: $a \cdot d = b \cdot c$.
+    \item \textbf{Término desconocido y constante:} se multiplican en cruz los dos conocidos y se divide entre el otro. Lo que valen las razones iguales es la constante $k$.
+    \item \textbf{Magnitudes:} directamente proporcionales si al doble le corresponde el doble; inversamente, si al doble le corresponde la mitad.
   }
   {%
-    {\footnotesize\textbf{Tabla con $k = 3$}}\par\vspace{3pt}
-    {\footnotesize""" + tabla(("Kilos", "Precio (€)"), (1, 2, 4), (3, 6, 12)) + r"""}\par\vspace{4pt}
-    {\footnotesize ${\color{mpnBlue}\text{arriba} \cdot k = \text{abajo}}$\par
-    ${\color{mpnGreen}\text{abajo} : k = \text{arriba}}$}
+    """ + VISTAZO + r"""
   }
   {%
-    Completa la tabla:\par\vspace{2pt}
-    {\small """ + EJ_TABLA + r"""}\par\vspace{4pt}
-    """ + EJ_SOL + r"""
+    Halla $x$: \ """ + EJ_ENUN + r"""\par\vspace{3pt}
+    """ + EJ_SOL + r"""\par\vspace{2pt}
+    {\small Comprobación: $2 \cdot 15 = 30 = 5 \cdot 6$.}
   }
   {%
-    \textbf{1. Creer que todo lo que crece a la vez es proporcional:}\par
-    la edad y el peso crecen juntos, pero no en la misma proporción.\par\vspace{4pt}
-    \textbf{2. Dividir al revés:}\par
-    $k$ es abajo entre arriba: $6 : 2 = 3$, no $2 : 6$.
+    \textbf{1. Creer que todo lo que crece a la vez es proporcional:} la edad y la altura crecen juntas, pero con el doble de edad no se mide el doble: no son proporcionales.\par\vspace{5pt}
+    \textbf{2. Escribir la razón al revés:} la razón entre chicos y chicas es $\frac{\text{chicos}}{\text{chicas}}$, no $\frac{\text{chicas}}{\text{chicos}}$.
   }
 
 % Disposición: \begin{ejercicios}{n} = 2 columnas; [1]{n} = 1 columna; [3]{n} = 3 columnas
-\nivel{NIVEL 1 · BÁSICO}{¿Son directamente proporcionales? Si lo son, da la constante}
-\begin{ejercicios}{1}
+\nivel{NIVEL 1 · BÁSICO}{Razón entre dos cantidades: escríbela, simplifícala y di qué significa}
+\begin{ejercicios}[1]{1}
 """ + items(1, 6) + r"""\end{ejercicios}
 
-\nivel{NIVEL 2 · INTERMEDIO}{Completa la tabla de proporcionalidad directa}
+\nivel{NIVEL 2 · INTERMEDIO}{Proporciones: comprueba, halla el término desconocido y la constante}
 \begin{ejercicios}{7}
 """ + items(7, 12) + r"""\end{ejercicios}
 
-\nivel{NIVEL 3 · AVANZADO}{Resuelve por reducción a la unidad}
-\begin{ejercicios}[1]{13}
-""" + items_problema(13, 18) + r"""\end{ejercicios}
+\nivel{NIVEL 3 · AVANZADO}{¿Directamente proporcionales, inversamente o ninguna? Sin números: razónalo}
+\begin{ejercicios}{13}
+""" + items(13, 18) + r"""\end{ejercicios}
 
 % Cuadro de soluciones finales, justo después del Nivel 3
 % SOLO el resultado de cada ejercicio, sin desarrollo

@@ -74,7 +74,8 @@ No forma parte de la web todavía: la página `/generador` usará lo que salga d
   - 18 plantillas de problema (`PLANTILLAS`) con tres datos; la x puede ir abajo a la derecha o a la izquierda (`buscar`).
   - Esquema en dos filas: los números en cruz en azul y el que divide en verde; nota «más..., más...: directa».
   - Pasos extra: pasar unidades (caracol), lo que sobra (libretas) y la hora de terminar (impresora).
-- `recetas/aritmetica_17.py` y `ficha_aritmetica_17.py`: la ficha «Magnitudes directamente proporcionales» (1.ª de proporcionalidad).
+- `recetas/aritmetica_17.py` y `ficha_aritmetica_17.py`: la ficha «Razón, proporción y magnitudes proporcionales» (1º/2º ESO), rehecha el 13-12-2026 como introducción al bloque: razón, proporciones y ¿directa, inversa o ninguna? (solo magnitudes). Reexporta las funciones comunes (`d`, `col`, `nota`, `hueco`, `arr`, `tabla`) para las recetas que las importan de aquí.
+- `recetas/proporcionalidad_directa.py`: la primera versión de la Nº 97 (tablas, constante y reducción a la unidad) y las funciones comunes. Se reutilizará en la nueva ficha de proporcionalidad directa (Nº 98).
   - Tipos: prop (¿son proporcionales?, cocientes en verde o rojo, k), completa (huecos dentro de la tabla) y unidad (reducción a la unidad).
   - Números con Fraction y coma decimal (función `d`); los euros con 2 decimales.
   - Los problemas del nivel 3 no llevan hueco: se resuelven en el cuaderno.
