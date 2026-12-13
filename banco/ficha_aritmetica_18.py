@@ -1,84 +1,95 @@
-"""Escribe la ficha aritmetica-18 (Regla de tres directa, 1º ESO). Ficha 2 de las 3 de proporcionalidad.
+"""Escribe la ficha aritmetica-18 (Proporcionalidad directa, 1º y 2º ESO).
 
-Los problemas están elegidos a mano; las soluciones las calcula recetas/aritmetica_18.py.
-Los problemas se resuelven en el cuaderno: sin huecos.
+Nueva Nº 98 (13-12-2026): nivel 1 tablas con huecos y constante, nivel 2 problemas sencillos por reducción a la
+unidad, nivel 3 regla de tres directa con problemas más difíciles. La primera versión («Regla de tres directa»)
+queda como motor en recetas/regla_de_tres_directa.py.
+Los ejercicios están elegidos a mano; las soluciones las calcula recetas/aritmetica_18.py.
+Los problemas se resuelven en el cuaderno: solo las tablas llevan huecos.
 Uso: python ficha_aritmetica_18.py <tex_con_preambulo> <salida.tex>
 """
 import os
 import sys
-from fractions import Fraction as F
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.stdout.reconfigure(encoding="utf-8")
 from recetas.aritmetica_18 import EJERCICIOS, solucion
+from recetas.proporcionalidad_directa import hueco
 
 PREAMBULO, SALIDA = sys.argv[1], sys.argv[2]
 
 SOL = {i: solucion(*e) for i, e in EJERCICIOS.items()}
-EJ_ENUN, EJ_SOL, _ = solucion("cuadernos", 4, 10, 7)
+EJ_ENUN, EJ_SOL, _ = solucion("unidad", "cuadernos", 4, 10, 7)
 
 
 def bloque(titulo, desc, ini, fin_, ncol=2):
-    cuerpo = "".join(f"  \\item \\begin{{minipage}}[t]{{\\linewidth}}\\raggedright {SOL[i][1]}\\end{{minipage}}\n\\vspace{{3pt}}\n" for i in range(ini, fin_ + 1))
+    cuerpo = "".join(f"  \\item \\begin{{minipage}}[t]{{\\linewidth}}\\raggedright {SOL[i][1]}\\end{{minipage}}\n\\vspace{{3pt}}\n"
+                     for i in range(ini, fin_ + 1))
     return (f"\\nivel{{{titulo}}}{{{desc}}}\n"
             f"\\begin{{multicols}}{{{ncol}}}\\raggedcolumns\\raggedright\\widowpenalty=10000 \\clubpenalty=10000\n"
             f"\\begin{{soluciones}}{{{ini}}}\n" + cuerpo + "\\end{soluciones}\n\\end{multicols}\n\n")
 
 
-items = lambda a, b: "".join(f"  \\item {SOL[i][0]}\n" for i in range(a, b + 1))
+def item(i):
+    if EJERCICIOS[i][0] == "tabla":
+        return f"  \\item \\begin{{minipage}}[t]{{\\linewidth}}{SOL[i][0]}\\par\\vspace{{4pt}}$k =$ {hueco(1.2)}\\end{{minipage}}\n"
+    return f"  \\item {SOL[i][0]}\n"
+
+
+items = lambda a, b: "".join(item(i) for i in range(a, b + 1))
+
+VISTAZO = (r"{\footnotesize\textbf{La tabla: por $k$ y entre $k$}}\par\vspace{3pt}"
+           r"{\footnotesize$\renewcommand{\arraystretch}{1.2}\begin{array}{|c|c|c|}\hline 1 & 2 & 4 \\ \hline "
+           r"{\color{mpnBlue}3} & 6 & 12 \\ \hline\end{array}"
+           r"\quad k = 6 : 2 = {\color{mpnBlue}\boldsymbol{3}}$}\par\vspace{6pt}"
+           r"{\footnotesize\textbf{La regla de tres}}\par\vspace{3pt}"
+           r"{\footnotesize$\begin{array}{@{}r@{\ \ \longrightarrow\ \ }l@{}}"
+           r"{\color{mpnGreen}a} & {\color{mpnBlue}b} \\ {\color{mpnBlue}c} & x \end{array}"
+           r"\quad x = \dfrac{{\color{mpnBlue}c} \cdot {\color{mpnBlue}b}}{{\color{mpnGreen}a}}$}")
 
 zona = r"""\begin{document}
 
 % =====================================================================
 %  ZONA EDITABLE: rellenar solo lo marcado con [ ... ]
 % =====================================================================
-% Organización interna (no se imprime): Ficha Nº 98 · aritmetica-18
+% Organización interna (no se imprime): Ficha Nº 98 · aritmetica-18 (nueva versión, 13-12-2026)
 
 \datosficha
   {Aritmética y Números}
-  {1º ESO}
-  {Regla de tres directa}
-  {Plantea con el esquema de la regla de tres problemas de proporcionalidad directa (compras, recetas, velocidad, grifos, escalas) y resuélvelos, en 18 ejercicios con soluciones.}
+  {1º/2º ESO}
+  {Proporcionalidad directa}
+  {Completa tablas de proporcionalidad directa y halla la constante, resuelve problemas por reducción a la unidad y con la regla de tres directa, en 18 ejercicios con soluciones.}
 
 \cabecera
 
 \cuadrorepaso
   {%
-    \item \textbf{Cuándo se usa:} con magnitudes directamente proporcionales: \textbf{más} de una, \textbf{más} de la otra (y menos, menos).
-    \item \textbf{El esquema:} cada magnitud en su columna, con la misma unidad; la $x$ va donde está lo que se pregunta.
-    \item \textbf{El cálculo:} se multiplican los dos números en \textbf{diagonal} (en cruz) y se divide entre el que queda.
-    \item \textbf{Comprueba:} ¿tiene sentido? Si compras más, pagas más; si recorres más, tardas más.
+    \item \textbf{Constante:} si son directamente proporcionales, abajo entre arriba sale siempre lo mismo: es la constante $k$.
+    \item \textbf{Completar la tabla:} de arriba a abajo se multiplica por $k$; de abajo a arriba se divide entre $k$.
+    \item \textbf{Reducción a la unidad:} primero se calcula lo que corresponde a 1 y después se multiplica.
+    \item \textbf{Regla de tres directa:} cada magnitud en su columna; se multiplican los dos en cruz y se divide entre el otro.
   }
   {%
-    {\footnotesize\textbf{El esquema}}\par\vspace{3pt}
-    {\footnotesize$\begin{array}{@{}r@{\ \ \longrightarrow\ \ }l@{}}
-      {\color{mpnGreen}a} & {\color{mpnBlue}b} \\
-      {\color{mpnBlue}c} & x
-    \end{array}$}\par\vspace{4pt}
-    {\footnotesize$x = \dfrac{{\color{mpnBlue}c} \cdot {\color{mpnBlue}b}}{{\color{mpnGreen}a}}$}\par\vspace{2pt}
-    {\scriptsize en cruz y se divide}
+    """ + VISTAZO + r"""
   }
   {%
     """ + EJ_ENUN + r"""\par\vspace{3pt}
     """ + EJ_SOL + r"""
   }
   {%
-    \textbf{1. Multiplicar los que no están en cruz:}\par
-    $x = 4 \cdot 10 : 7$ está mal; es $x = 7 \cdot 10 : 4$.\par\vspace{4pt}
-    \textbf{2. Mezclar unidades:}\par
-    horas con minutos o cm con m: antes de empezar, pásalo todo a la misma unidad.
+    \textbf{1. Hallar $k$ al revés:} la constante es abajo entre arriba. En la tabla del vistazo, $k = 6 : 2 = 3$, no $2 : 6$.\par\vspace{5pt}
+    \textbf{2. Multiplicar los que no están en cruz:} con $4 \to 10$ y $7 \to x$, es $x = 7 \cdot 10 : 4$, no $4 \cdot 10 : 7$.
   }
 
 % Disposición: \begin{ejercicios}{n} = 2 columnas; [1]{n} = 1 columna; [3]{n} = 3 columnas
-\nivel{NIVEL 1 · BÁSICO}{Resuelve con una regla de tres · compras y recetas}
-\begin{ejercicios}[1]{1}
+\nivel{NIVEL 1 · BÁSICO}{Completa la tabla de proporcionalidad directa y halla la constante}
+\begin{ejercicios}{1}
 """ + items(1, 6) + r"""\end{ejercicios}
 
-\nivel{NIVEL 2 · INTERMEDIO}{Resuelve con una regla de tres · velocidad, gasolina, fotocopias y grifos}
+\nivel{NIVEL 2 · INTERMEDIO}{Resuelve · problemas sencillos (reducción a la unidad)}
 \begin{ejercicios}[1]{7}
 """ + items(7, 12) + r"""\end{ejercicios}
 
-\nivel{NIVEL 3 · AVANZADO}{Resuelve · escalas, cambio de unidades y un paso más}
+\nivel{NIVEL 3 · AVANZADO}{Resuelve con la regla de tres directa · escalas, unidades y un paso más}
 \begin{ejercicios}[1]{13}
 """ + items(13, 18) + r"""\end{ejercicios}
 

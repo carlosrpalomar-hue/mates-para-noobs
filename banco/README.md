@@ -70,7 +70,8 @@ No forma parte de la web todavía: la página `/generador` usará lo que salga d
   - Nivel 1: tablas, ¿el producto sale siempre igual? (con huecos). Niveles 2 y 3: problemas con el esquema de dos filas.
   - En la inversa se multiplica la misma fila (azul) y se divide entre el otro (verde); la x puede ir a la izquierda (`buscar="arriba"`).
   - Pasos extra: obreros que se van, personas que se unen, pasar horas a minutos.
-- `recetas/aritmetica_18.py` y `ficha_aritmetica_18.py`: la ficha «Regla de tres directa» (2.ª de proporcionalidad).
+- `recetas/aritmetica_18.py` y `ficha_aritmetica_18.py`: la ficha «Proporcionalidad directa» (1º/2º ESO), rehecha el 13-12-2026: tablas con huecos y constante, problemas por reducción a la unidad (de `proporcionalidad_directa`) y regla de tres directa (de `regla_de_tres_directa`).
+- `recetas/regla_de_tres_directa.py`: la primera versión de la Nº 98 («Regla de tres directa»); sus plantillas dan el nivel 3 de la nueva.
   - 18 plantillas de problema (`PLANTILLAS`) con tres datos; la x puede ir abajo a la derecha o a la izquierda (`buscar`).
   - Esquema en dos filas: los números en cruz en azul y el que divide en verde; nota «más..., más...: directa».
   - Pasos extra: pasar unidades (caracol), lo que sobra (libretas) y la hora de terminar (impresora).

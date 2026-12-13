@@ -1,241 +1,156 @@
-"""Ejercicios de la ficha aritmetica-18 · Regla de tres directa (1º ESO).
+"""Ejercicios de la ficha aritmetica-18 · Proporcionalidad directa (1º y 2º ESO).
 
-Cada problema sale de una plantilla con tres datos: «a ua → b ub» y «c ua → x» (o «x → c ub» si se busca lo de la
-izquierda). El esquema se escribe en dos filas; los dos números en diagonal (que se multiplican) van en azul y el
-que divide, en verde. Algunas plantillas tienen un paso antes (pasar unidades) o después (lo que sobra, la hora).
+Nueva Nº 98 (13-12-2026), con el modelo que pidió el usuario para directa e inversa:
+- Nivel 1 · tabla: completar una tabla de proporcionalidad directa (huecos arriba y abajo) y dar la constante k.
+- Nivel 2 · unidad: problemas sencillos por reducción a la unidad (recetas/proporcionalidad_directa.py).
+- Nivel 3 · regla: problemas más difíciles con la regla de tres directa: la x arriba, escalas, cambio de unidades
+  y un paso más (recetas/regla_de_tres_directa.py, motor de la primera versión de esta ficha).
 """
 from fractions import Fraction as F
 
-from recetas.aritmetica_17 import arr, col, d, nota
+from recetas import proporcionalidad_directa as PD
+from recetas import regla_de_tres_directa as R3
+from recetas.proporcionalidad_directa import AZUL, GRIS, arr, col, d, nota, tabla
 
 MOTOR = None
 
 FICHA = {
     "id": "aritmetica-18",
-    "titulo": "Regla de tres directa",
-    "curso": "1º ESO",
+    "titulo": "Proporcionalidad directa",
+    "curso": "1º/2º ESO",
     "bloque": "Aritmética y Números",
     "instruccion": "Resuelve",
 }
 
-AZUL, VERDE, GRIS, AMBAR = "mpnBlue", "mpnGreen", "mpnMuted", "mpnAmberText"
+
+# ── Nivel 1: completa la tabla y halla la constante ──
+def constante(xs, ys):
+    """k = abajo : arriba con la primera pareja completa."""
+    i = next(j for j, (x, y) in enumerate(zip(xs, ys)) if x is not None and y is not None)
+    return i, F(ys[i]) / xs[i]
 
 
-def T(texto, ua, ub, nota_, gen, buscar="abajo", extra=None):
-    return {"texto": texto, "ua": ua, "ub": ub, "nota": nota_, "gen": gen, "buscar": buscar, "extra": extra}
+def sol_tabla(nombres, xs, ys):
+    i, k = constante(xs, ys)
+    filas = [f"k = {d(ys[i])} : {d(xs[i])} = \\res{{{d(k)}}} & {nota(AZUL, 'la constante: abajo entre arriba')}"]
+    faltan = []
+    for x, y in zip(xs, ys):
+        if y is None:
+            v = F(x) * k
+            filas.append(f"{d(x)} \\cdot {col(AZUL, d(k))} = \\res{{{d(v)}}} & {nota(GRIS, 'abajo: arriba por k')}")
+            faltan.append(v)
+        elif x is None:
+            v = F(y) / k
+            filas.append(f"{d(y)} : {col(AZUL, d(k))} = \\res{{{d(v)}}} & {nota(GRIS, 'arriba: abajo entre k')}")
+            faltan.append(v)
+    resumen = f"$k = \\res{{{d(k)}}}$; " + ", ".join(f"$\\res{{{d(v)}}}$" for v in faltan)
+    return arr(filas), resumen, k, faltan
 
 
-# ── Pasos extra ──
-def extra_caracol(a, b, c, x):
-    """c viene en horas: antes se pasa a minutos; el resultado (cm) se pasa a metros."""
-    return ([f"{d(c)}\\,\\text{{h}} = {d(c * 60)}\\,\\text{{min}} & {nota(AMBAR, 'primero, todo en minutos')}"],
-            c * 60, [f"{d(x)}\\,\\text{{cm}} = \\res{{{d(x / 100)}}}\\,\\text{{m}} & {nota(AMBAR, '100 cm son 1 m')}"],
-            d(x / 100), "m")
+def solucion(tipo, *dato):
+    if tipo == "tabla":
+        nombres, xs, ys = dato
+        sol, res, _, _ = sol_tabla(nombres, xs, ys)
+        return tabla(nombres, xs, ys), sol, res
+    if tipo == "unidad":
+        return PD.solucion("unidad", *dato)
+    if tipo == "regla":
+        return R3.solucion(*dato)
+    raise ValueError(tipo)
 
 
-def extra_sobra(a, b, c, x, tiene=50):
-    return ([], c, [f"\\text{{le sobra:}}\\ {tiene} - {d(x, True)} = \\res{{{d(tiene - x, True)}}}\\,\\text{{€}} & "
-                    f"{nota(AMBAR, 'lo que tenía menos lo que gasta')}"], d(tiene - x, True), "€")
-
-
-def extra_hora(a, b, c, x):
-    h, m = 10 + int(x) // 60, int(x) % 60
-    hora = f"{h}{{:}}{m:02d}"
-    return ([], c, [f"\\text{{10:00 + {d(x)} min}} = \\res{{{hora}}}\\,\\text{{h}} & {nota(AMBAR, 'se suma a la hora de empezar')}"],
-            hora, "h")
-
-
-PLANTILLAS = {
-    # Nivel 1: compras y recetas
-    "cuadernos": T("Si {a} cuadernos cuestan {b}~€, ¿cuánto cuestan {c} cuadernos?", "cuadernos", "€",
-                   "más cuadernos, más euros", lambda r: (r.randrange(2, 7), None, r.randrange(2, 13))),
-    "tortillas": T("Para hacer {a} tortillas se necesitan {b} huevos. ¿Cuántos huevos hacen falta para {c} tortillas?",
-                   "tortillas", "huevos", "más tortillas, más huevos", None),
-    "manzanas": T("Por {a}~kg de manzanas se pagan {b}~€. ¿Cuánto se paga por {c}~kg?", "kg", "€",
-                  "más kilos, más euros", None),
-    "arroz": T("Una receta para {a} personas lleva {b}~g de arroz. ¿Cuánto arroz hace falta para {c} personas?",
-               "personas", "g", "más personas, más arroz", None),
-    "entradas": T("Cinco entradas de cine cuestan {b}~€. ¿Cuánto cuestan {c} entradas?", "entradas", "€",
-                  "más entradas, más euros", None),
-    "galletas": T("En {a} paquetes hay {b} galletas. ¿Cuántas galletas hay en {c} paquetes?", "paquetes", "galletas",
-                  "más paquetes, más galletas", None),
-    # Nivel 2: velocidad, gasolina, fotocopias, grifos; decimales y la x arriba
-    "coche": T("En {a} horas, un coche recorre {b}~km. A la misma velocidad, ¿cuántos kilómetros recorre en {c} horas?",
-               "h", "km", "más horas, más kilómetros", None),
-    "gasolina": T("Con {a} litros de gasolina, una moto recorre {b}~km. ¿Cuántos litros necesita para recorrer {c}~km?",
-                  "L", "km", "más kilómetros, más litros", None, buscar="arriba"),
-    "fotocopias": T("La fotocopiadora del instituto hace {b} copias en {a} minutos. ¿Cuántas copias hace en {c} minutos?",
-                    "min", "copias", "más minutos, más copias", None),
-    "grifo": T("Un grifo echa {b} litros en {a} minutos. ¿Cuántos minutos tarda en echar {c} litros?",
-               "min", "L", "más litros, más minutos", None, buscar="arriba"),
-    "boligrafos": T("Seis bolígrafos cuestan {b}~€. ¿Cuánto cuestan {c} bolígrafos?", "bolígrafos", "€",
-                    "más bolígrafos, más euros", None),
-    "patatas": T("Por {a}~kg de patatas se pagan {b}~€. ¿Cuántos kilos se compran con {c}~€?", "kg", "€",
-                 "más euros, más kilos", None, buscar="arriba"),
-    # Nivel 3: escalas, pasar unidades y un paso más
-    "mapa": T("En un mapa, {a}~cm equivalen a {b}~km reales. Dos pueblos están a {c}~cm en el mapa. ¿Qué distancia real hay entre ellos?",
-              "cm", "km", "más cm, más km", None),
-    "mapa-inverso": T("Sobre un mapa, {a}~cm representan {b}~km. Si dos ciudades están a {c}~km, ¿a cuántos centímetros estarán en el mapa?",
-                      "cm", "km", "más km, más cm", None, buscar="arriba"),
-    "plano": T("Según el plano de un piso, {a}~cm son {b}~m de verdad. Una habitación mide {c}~m de largo. ¿Cuánto mide en el plano?",
-               "cm", "m", "más m, más cm", None, buscar="arriba"),
-    "caracol": T("Un caracol avanza {b}~cm en {a} minutos. Si sigue igual, ¿cuántos metros avanza en {c} hora?",
-                 "min", "cm", "más minutos, más cm", None, extra=extra_caracol),
-    "libretas": T("Ana tiene 50~€. Si {a} libretas cuestan {b}~€, ¿cuánto dinero le sobra después de comprar {c} libretas?",
-                  "libretas", "€", "más libretas, más euros", None, extra=extra_sobra),
-    "impresora": T("Una impresora imprime {b} páginas en {a} minutos. Empieza un trabajo de {c} páginas a las 10:00. ¿A qué hora termina?",
-                   "min", "páginas", "más páginas, más minutos", None, buscar="arriba", extra=extra_hora),
-}
-EUROS = {"€"}
-
-
-def calcula(p, a, b, c):
-    t = PLANTILLAS[p]
-    c2 = c * 60 if t["extra"] is extra_caracol else c
-    return F(c2) * b / a if t["buscar"] == "abajo" else F(c2) * a / b
-
-
-def lab(v, u):
-    """Cantidad con su unidad para el esquema: «4 cuadernos», «12 €»."""
-    return f"{d(v, u in EUROS)}\\,\\text{{{u}}}"
-
-
-def esquema(t, a, b, c, x_sitio):
-    ua, ub = t["ua"], t["ub"]
-    if x_sitio == "abajo":
-        filas =[(lab(a, ua).replace(d(a), col(VERDE, d(a)), 1), lab(b, ub).replace(d(b, ub in EUROS), col(AZUL, d(b, ub in EUROS)), 1)),
-                 (lab(c, ua).replace(d(c), col(AZUL, d(c)), 1), "x")]
-    else:
-        filas = [(lab(a, ua).replace(d(a), col(AZUL, d(a)), 1), lab(b, ub).replace(d(b, ub in EUROS), col(VERDE, d(b, ub in EUROS)), 1)),
-                 ("x", lab(c, ub).replace(d(c, ub in EUROS), col(AZUL, d(c, ub in EUROS)), 1))]
-    return (r"\begin{array}[t]{@{}r@{\ \ \longrightarrow\ \ }l@{}}" + r" \\ ".join(f"{i} & {j}" for i, j in filas) + r"\end{array}")
-
-
-def solucion_p(p, a, b, c):
-    t = PLANTILLAS[p]
-    eur_x = (t["ub"] if t["buscar"] == "abajo" else t["ua"]) in EUROS
-    ux = t["ub"] if t["buscar"] == "abajo" else t["ua"]
-    pre, c2, post, final, uf = [], c, [], None, ux
-    x = calcula(p, a, b, c)
-    if t["extra"]:
-        pre, c2, post, final, uf = t["extra"](a, b, c, x)
-    filas = list(pre)
-    filas.append(esquema(t, a, b, c2, t["buscar"]) + f" & {nota(AZUL, t['nota'] + ': directa')}")
-    if t["buscar"] == "abajo":
-        num_, den = (c2, b), a
-    else:
-        num_, den = (c2, a), b
-    e = lambda v: d(v, True) if (v == b and t["ub"] in EUROS) or (v == c2 and t["buscar"] == "arriba" and t["ub"] in EUROS) else d(v)
-    frac = f"\\dfrac{{{col(AZUL, e(num_[0]))} \\cdot {col(AZUL, e(num_[1]))}}}{{{col(VERDE, e(den))}}}"
-    prod = F(num_[0]) * num_[1]
-    medio = f" = \\dfrac{{{d(prod)}}}{{{e(den)}}}" if den != 1 else ""
-    xs = d(x, eur_x)
-    if post:
-        filas.append(f"x = {frac}{medio} = {xs}\\,\\text{{{ux}}} & {nota(GRIS, 'en cruz y se divide')}")
-        filas += post
-    else:
-        filas.append(f"x = {frac}{medio} = \\res{{{xs}}}\\,\\text{{{ux}}} & {nota(GRIS, 'en cruz y se divide')}")
-        final = xs
-    return arr(filas), f"$\\res{{{final}}}\\,\\text{{{uf}}}$"
-
-
-def enunciado(p, a, b, c):
-    t = PLANTILLAS[p]
-    eb = t["ub"] in EUROS
-    return t["texto"].format(a=d(a), b=d(b, eb), c=d(c, eb and t["buscar"] == "arriba"))
-
-
-def solucion(p, a, b, c):
-    sol, res = solucion_p(p, a, b, c)
-    return enunciado(p, a, b, c), sol, res
-
-
+CUA, BOL, HOR, PER, LIT, KIL, MET = (("Cuadernos", "Precio (€)"), ("Bolsas", "Caramelos"), ("Horas", "Kilómetros"),
+                                     ("Personas", "Bocadillos"), ("Litros", "Kilómetros"), ("Kilos", "Precio (€)"),
+                                     ("Metros de tela", "Precio (€)"))
 EJERCICIOS = {
-    1: ("cuadernos", 4, 12, 7),
-    2: ("tortillas", 2, 6, 5),
-    3: ("manzanas", 3, 6, 8),
-    4: ("arroz", 4, 200, 10),
-    5: ("entradas", 5, 35, 3),
-    6: ("galletas", 3, 36, 7),
-    7: ("coche", 3, 240, 5),
-    8: ("gasolina", 20, 500, 350),
-    9: ("fotocopias", 3, 45, 8),
-    10: ("grifo", 6, 15, 40),
-    11: ("boligrafos", 6, F(9, 2), 10),
-    12: ("patatas", 4, F(18, 5), 9),
-    13: ("mapa", 2, 15, 7),
-    14: ("mapa-inverso", 3, 12, 30),
-    15: ("plano", 2, 3, F(9, 2)),
-    16: ("caracol", 4, 30, 1),
-    17: ("libretas", 3, F(15, 2), 8),
-    18: ("impresora", 2, 40, 300),
+    # Nivel 1: completa la tabla y halla la constante
+    1: ("tabla", CUA, (1, 2, None, 6), (3, None, 12, None)),
+    2: ("tabla", BOL, (2, 3, None, 10), (24, None, 60, None)),
+    3: ("tabla", HOR, (2, 4, None, 7), (180, None, 450, None)),
+    4: ("tabla", LIT, (5, 8, None, 20), (80, None, 224, None)),
+    5: ("tabla", PER, (2, 6, None, None), (5, None, 20, 30)),
+    6: ("tabla", KIL, (2, None, 7, None), (3, 6, None, 15)),
+    # Nivel 2: problemas sencillos (reducción a la unidad)
+    7: ("unidad", "naranjas", 5, 10, 3),
+    8: ("unidad", "coche", 2, 160, 5),
+    9: ("unidad", "harina", 4, 600, 6),
+    10: ("unidad", "cuadernos", 6, 9, 10),
+    11: ("unidad", "grifo", 3, 24, 56),
+    12: ("unidad", "entradas", 4, 26, 39),
+    # Nivel 3: regla de tres directa, más difíciles
+    13: ("regla", "mapa", 3, 12, 8),
+    14: ("regla", "gasolina", 15, 375, 200),
+    15: ("regla", "plano", 2, 3, 6),
+    16: ("regla", "caracol", 5, 40, 1),
+    17: ("regla", "libretas", 4, 10, 6),
+    18: ("regla", "impresora", 3, 45, 600),
 }
 
 
 # ---------------------------------------------------------------------------
-# Recetas para el generador de exámenes: los mismos problemas con otros números
+# Recetas para el generador de exámenes
 # ---------------------------------------------------------------------------
-PRECIOS = [F(n) for n in range(2, 13)] + [F(3, 2), F(5, 2), F(3, 4), F(6, 5)]
+PARES = [CUA, BOL, HOR, PER, LIT, KIL, MET, ("Entradas", "Precio (€)")]
+K_TABLA = [F(n) for n in range(2, 16)] + [F(3, 2), F(5, 2), F(7, 2), F(15, 2), F(1, 2)]
+NIVEL3 = ["gasolina", "grifo", "patatas", "mapa", "mapa-inverso", "plano", "caracol", "libretas", "impresora"]
 
 
-def nuevo(r, p):
-    if p == "entradas":
-        a = 5
-    elif p == "boligrafos":
-        a = 6
-    elif p == "caracol":
-        a, c = r.randrange(2, 7), 1
-    else:
-        a = r.randrange(2, 7)
-    k = {"coche": F(r.randrange(40, 130, 10)), "gasolina": F(r.randrange(15, 30)), "fotocopias": F(r.randrange(10, 31)),
-         "grifo": F(r.choice([2, 3, F(5, 2), 4, 5])), "mapa": F(r.choice([2, 3, 4, 5, 10])), "mapa-inverso": F(r.choice([2, 4, 5, 10])),
-         "plano": F(r.choice([3, 5]), 2),"caracol": F(r.choice([5, 6, 8, 10])), "arroz": F(r.choice([50, 75, 100])),
-         "tortillas": F(r.choice([2, 3, 4])), "galletas": F(r.choice([8, 10, 12, 15])),
-         "impresora": F(r.choice([10, 15, 20, 25]))}.get(p, r.choice(PRECIOS))   # lo que vale 1 de la izquierda
-    if p == "plano":
-        a = r.choice([2, 4])
-    b = k * a
-    if PLANTILLAS[p]["buscar"] == "arriba":
-        c = k * r.randrange(2, 16)
-    elif p != "caracol":
-        c = r.randrange(2, 13)
-    return (p, a, b, c)
+def nivel1(r):
+    k = r.choice(K_TABLA)
+    xs = sorted(r.sample(range(1, 21), 4))
+    ys = [x * k for x in xs]
+    xs, ys = list(xs), list(ys)
+    completa = r.randrange(2)          # la pareja entera: la primera o la segunda
+    for j in range(4):
+        if j == completa:
+            continue
+        if r.random() < 0.35:
+            xs[j] = None
+        else:
+            ys[j] = None
+    return ("tabla", r.choice(PARES), tuple(xs), tuple(ys))
 
 
-NIVEL = {1: ["cuadernos", "tortillas", "manzanas", "arroz", "entradas", "galletas"],
-         2: ["coche", "gasolina", "fotocopias", "grifo", "boligrafos", "patatas"],
-         3: ["mapa", "mapa-inverso", "plano", "caracol", "libretas", "impresora"]}
+def nivel2(r):
+    return PD.nivel3(r)
+
+
+def nivel3(r):
+    return ("regla",) + R3.nuevo(r, r.choice(NIVEL3))
+
+
 RECETAS = [
-    {"id": "regla-de-tres-compras-recetas", "nivel": 1, "ejemplos": [1, 2, 3, 4, 5, 6],
-     "descripcion": "Regla de tres directa: compras y recetas", "crear": lambda r: nuevo(r, r.choice(NIVEL[1]))},
-    {"id": "regla-de-tres-velocidad-grifos", "nivel": 2, "ejemplos": [7, 8, 9, 10, 11, 12],
-     "descripcion": "Regla de tres directa: velocidad, gasolina, fotocopias y grifos", "crear": lambda r: nuevo(r, r.choice(NIVEL[2]))},
-    {"id": "regla-de-tres-escalas-unidades", "nivel": 3, "ejemplos": [13, 14, 15, 16, 17, 18],
-     "descripcion": "Regla de tres directa: escalas, cambio de unidades y un paso más", "crear": lambda r: nuevo(r, r.choice(NIVEL[3]))},
+    {"id": "tabla-y-constante", "nivel": 1, "ejemplos": [1, 2, 3, 4, 5, 6],
+     "descripcion": "Completa la tabla de proporcionalidad directa y halla la constante", "crear": nivel1},
+    {"id": "problemas-sencillos", "nivel": 2, "ejemplos": [7, 8, 9, 10, 11, 12],
+     "descripcion": "Problemas sencillos de proporcionalidad directa (reducción a la unidad)", "crear": nivel2},
+    {"id": "regla-de-tres-directa", "nivel": 3, "ejemplos": [13, 14, 15, 16, 17, 18],
+     "descripcion": "Regla de tres directa: escalas, cambio de unidades y un paso más", "crear": nivel3},
 ]
 
 
 def valido(receta, item, lineas=None, resultado=None):
-    p, a, b, c = item
+    tipo = item[0]
     try:
-        x = calcula(p, a, b, c)
-        enunciado(p, a, b, c), solucion_p(p, a, b, c)
-    except ValueError:
+        if tipo == "tabla":
+            _, nombres, xs, ys = item
+            _, k, faltan = (lambda s: (s[0], s[2], s[3]))(sol_tabla(nombres, xs, ys))
+            return k != 1 and all(v > 0 and v.denominator in (1, 2, 4, 5, 10) for v in faltan) and len(faltan) >= 3
+        if tipo == "unidad":
+            return PD.valido(None, item)
+        return R3.valido(None, item[1:])
+    except (ValueError, StopIteration):
         return False
-    if p == "libretas":
-        return x < 50
-    if p == "impresora":
-        return x.denominator == 1 and x < 60
-    if PLANTILLAS[p]["ua"] in ("cuadernos", "tortillas", "entradas", "paquetes", "bolígrafos", "libretas", "personas"):
-        return c != a
-    return x > 0 and c != a
 
 
 def ejercicio(receta, item):
     if not valido(receta, item):
         return None
-    e, sol, res = solucion(*item)
-    return {"enunciado": e, "solucion": sol, "resumen": res}
+    try:
+        enunciado, sol, resumen = solucion(*item)
+    except ValueError:
+        return None
+    return {"enunciado": enunciado, "solucion": sol, "resumen": resumen}
 
 
 FICHA_APROBADA = EJERCICIOS
