@@ -37,11 +37,11 @@ def escribir(mod, cfg, preambulo, salida):
 % =====================================================================
 %  ZONA EDITABLE: rellenar solo lo marcado con [ ... ]
 % =====================================================================
-% resultados-irracionales-permitidos (en probabilidad salen denominadores como 36 o 40)
+""" + cfg.get("marca", "% resultados-irracionales-permitidos (en probabilidad salen denominadores como 36 o 40)") + r"""
 % Organización interna (no se imprime): """ + cfg["organizacion"] + r"""
 
 \datosficha
-  {Estadística y Probabilidad}
+  {""" + cfg.get("bloque", "Estadística y Probabilidad") + r"""}
   {""" + cfg["curso"] + r"""}
   {""" + cfg["titulo"] + r"""}
   {""" + cfg["subtitulo"] + r"""}
@@ -68,7 +68,7 @@ def escribir(mod, cfg, preambulo, salida):
         ini = 6 * k + 1
         op = "" if cols == 2 else f"[{cols}]"
         t += f"\\nivel{{{nom}}}{{{desc}}}\n\\begin{{ejercicios}}{op}{{{ini}}}\n" + items(ini, ini + 5) + "\\end{ejercicios}\n\n"
-    t += "% Cuadro de soluciones finales, justo después del Nivel 3\n% SOLO el resultado de cada ejercicio, sin desarrollo\n\\filbreak\n\\cuadroresumen\n"
+    t += "% Cuadro de soluciones finales, justo después del Nivel 3\n% SOLO el resultado de cada ejercicio, sin desarrollo\n\\filbreak\n\\cuadroresumen" + cfg.get("resumen", "") + "\n"
     for a, b in ((1, 6), (7, 12), (13, 18)):
         t += "  {%\n" + "".join(f"    \\item {SOL[i][2]}\n" for i in range(a, b + 1)) + "  }\n"
     t += "\n% Sin saltos de página manuales: las soluciones paso a paso siguen justo después del cuadro resumen\n\\filbreak\n\\cabecerasoluciones\n\n"
