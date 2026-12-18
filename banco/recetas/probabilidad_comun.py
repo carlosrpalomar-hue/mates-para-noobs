@@ -52,7 +52,7 @@ def rejilla_dados(cond, color=VERDE, c=0.24):
     return "\n".join(t)
 
 
-def arbol(ramas, marcadas=(), color=AMBAR, dx=1.5, dy=0.66):
+def arbol(ramas, marcadas=(), color=AMBAR, dx=1.35, dy=0.64):
     """ramas = [(etiqueta, probabilidad_tex, hijos)]; marcadas = caminos (tuplas de índices) que se pintan.
     Árbol horizontal: cada probabilidad encima (o debajo) de su rama, sin inclinar."""
     nodos, hojas = [], [0]
@@ -76,16 +76,19 @@ def arbol(ramas, marcadas=(), color=AMBAR, dx=1.5, dy=0.66):
         pos[pth] = (depth * dx, y)
     marca = lambda pth: any(m[:len(pth)] == pth for m in marcadas)
     t = [r"\begin{tikzpicture}[baseline={([yshift=-1.6ex]current bounding box.north)}]"]
-    t.append(rf"\fill[mpnNavy] (0,{y0:.2f}) circle (1.2pt);")
-    for pth, depth, y, lab, p in sorted(nodos, key=lambda n: marca(n[0])):
-        (x1, y1), (x2, y2) = pos[pth[:-1]], pos[pth]
+    nombre = lambda pth: "r" + "".join(str(k) for k in pth)
+    t.append(rf"\fill[mpnNavy] (0,{y0:.2f}) circle (1.2pt) coordinate (r);")
+    for pth, depth, y, lab, p in nodos:                       # primero los nodos (con su nombre)
+        x2, y2 = pos[pth]
+        t.append(rf"\node[font=\scriptsize, inner sep=1.5pt, text={color if marca(pth) else 'black'}] ({nombre(pth)}) at ({x2:.2f},{y2:.2f}) {{{lab}}};")
+    for pth, depth, y, lab, p in sorted(nodos, key=lambda n: marca(n[0])):   # luego las ramas, de borde a borde
+        y1, y2 = pos[pth[:-1]][1], pos[pth][1]
         m = marca(pth)
         estilo = f"{color}, very thick" if m else "mpnMuted"
-        xa = x1 + (0.2 if pth[:-1] else 0)
         lado = "above" if y2 >= y1 else "below"
-        t.append(rf"\draw[{estilo}] ({xa:.2f},{y1:.2f}) -- ({x2 - 0.2:.2f},{y2:.2f}) "
-                 + (rf"node[pos=0.55, {lado}, font=\scriptsize, inner sep=1.5pt, text={color if m else 'black'}] {{$\tfrac{{{p[0]}}}{{{p[1]}}}$}}" if p else "") + ";")
-        t.append(rf"\node[font=\scriptsize, text={color if m else 'black'}] at ({x2:.2f},{y2:.2f}) {{{lab}}};")
+        ini = "(r)" if len(pth) == 1 else f"({nombre(pth[:-1])}.east)"
+        t.append(rf"\draw[{estilo}] {ini} -- ({nombre(pth)}.west) "
+                 + (rf"node[midway, {lado}, font=\scriptsize, inner sep=1.5pt, text={color if m else 'black'}] {{${p[0] if p[1] == 1 else rf'\tfrac{{{p[0]}}}{{{p[1]}}}'}$}}" if p else "") + ";")
     t.append(r"\end{tikzpicture}")
     return "\n".join(t)
 
@@ -97,9 +100,12 @@ def al_lado(cuerpo, dibujo):
 
 
 def con_dibujo(cuerpo, dibujo):
-    """El dibujo debajo de los pasos, centrado (así los pasos tienen todo el ancho)."""
+    """El dibujo debajo de los pasos, a la derecha; «Solución» a su izquierda (así la fila es más baja)."""
     k = cuerpo.rindex(r"\par\nobreak\vspace{2pt}Solución")
-    return cuerpo[:k] + r"\par\nobreak\vspace{4pt}{\centering " + dibujo + r"\par}\nobreak" + cuerpo[k:]
+    sol = cuerpo[k + len(r"\par\nobreak\vspace{2pt}"):]
+    return (cuerpo[:k] + r"\par\nobreak\vspace{4pt}"
+            r"\begin{minipage}[c]{0.3\linewidth}\raggedright " + sol + r"\end{minipage}\hfill"
+            r"\begin{minipage}[c]{0.68\linewidth}\centering " + dibujo.replace("[baseline={([yshift=-1.6ex]current bounding box.north)}]", "[baseline=(current bounding box.center)]") + r"\end{minipage}")
 
 
 def cierre(v):
